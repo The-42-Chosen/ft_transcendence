@@ -34,7 +34,12 @@ export const {
         const parsed = loginSchema.safeParse(credentials);
 
         if (!parsed.success) {
-          log.warn({ service: "auth", msg: "login failed", reason: "invalid_input" });
+          log.warn({
+            service: "auth",
+            msg: "login failed",
+            reason: "invalid_input",
+          });
+
           return null;
         }
 
@@ -45,7 +50,13 @@ export const {
           .first();
 
         if (!user || !user.passwordHash) {
-	  log.warn({service: 'auth', msg: 'login failed', error: 'unknown_user', user_id: user?.id});
+          log.warn({
+            service: "auth",
+            msg: "login failed",
+            error: "unknown_user",
+            user_id: user?.id,
+          });
+
           return null;
         }
 
@@ -55,10 +66,22 @@ export const {
         );
 
         if (!passwordIsValid) {
-	  log.warn({service: 'auth', msg: 'login failed', error: 'bad_password', user_id: user.id});
+          log.warn({
+            service: "auth",
+            msg: "login failed",
+            error: "bad_password",
+            user_id: user.id,
+          });
+
           return null;
         }
-	log.info({service: 'auth', msg: 'login successful', user_id: user.id });
+
+        log.info({
+          service: "auth",
+          msg: "login successful",
+          user_id: user.id,
+        });
+
         return {
           id: String(user.id),
           email: user.email,
@@ -68,44 +91,58 @@ export const {
       },
     }),
   ],
+
   callbacks: {
-    // so every request can be checked for revocation (see lib/session.ts).
+    /*
+     * Au moment du login, on garde l'id de l'utilisateur
+     * dans le token Auth.js.
+     */
     async jwt({ token, user }) {
-      if (user) {
-        token.sessionVersion = (user as { sessionVersion?: number }).sessionVersion ?? 0;
+      if (user?.id) {
+        token.sub = user.id;
       }
+
       return token;
     },
-    // Expose the id and sessionVersion on the session so routes resolve the account by id
+
+    /*
+     * À chaque récupération de session, on relit
+     * l'utilisateur directement dans la base.
+     *
+     * Cela permet d'avoir les informations à jour
+     * même si le username, l'email ou l'avatar changent.
+     */
     async session({ session, token }) {
-      if (session.user) {
-        if (token.sub) {
-          session.user.id = token.sub;
-        }
-        session.user.sessionVersion =
-          typeof token.sessionVersion === "number" ? token.sessionVersion : 0;
+      if (!token.sub) {
+        return session;
       }
+
+      const currentUser = await db.orm.public.User
+        .where({
+          id: Number(token.sub),
+        })
+        .first();
+
+      if (!currentUser) {
+        return session;
+      }
+
+      session.user.name = currentUser.username;
+      session.user.email = currentUser.email;
+
+      /*
+       * On utilise le champ standard "image" de Auth.js.
+       *
+       * Le navigateur récupérera ensuite réellement
+       * l'image via notre route :
+       *
+       * /api/users/<id>/avatar
+       */
+      session.user.image = currentUser.avatarUrl
+        ? `/api/users/${currentUser.id}/avatar`
+        : null;
+
       return session;
-    },
-  },
-  events: {
-    async signOut(message) {
-      const token = "token" in message ? message.token : null;
-      const rawId = token?.sub;
-      if (!rawId) {
-        return;
-      }
-      const id = Number(rawId);
-      if (!Number.isInteger(id) || id <= 0) {
-        return;
-      }
-      const user = await db.orm.public.User.where({ id }).first();
-      if (user) {
-        await db.orm.public.User
-          .where({ id })
-          .update({ sessionVersion: (user.sessionVersion ?? 0) + 1 });
-        log.info({ service: "auth", msg: "session revoked on signout", user_id: id });
-      }
     },
   },
 });
