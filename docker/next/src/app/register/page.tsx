@@ -82,6 +82,7 @@ export default function RegisterPage() {
             label={t.auth.username}
             placeholder="Les Tontons Forkers"
             value={username}
+            maxLength={15}
             onChange={(event) => setUsername(event.target.value)}
             required
             minLength={3}
