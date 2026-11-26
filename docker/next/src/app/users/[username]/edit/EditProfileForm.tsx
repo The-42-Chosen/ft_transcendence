@@ -186,6 +186,7 @@ export default function EditProfileForm({
             label={t.editProfile.displayName}
             type="text"
             value={displayName}
+            maxLength={20}
             onChange={(event) => setDisplayName(event.target.value)}
           />
 
