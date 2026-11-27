@@ -511,5 +511,23 @@
     "title": "Page not found",
     "message": "The page or room you asked for does not exist.",
     "back": "Back to home"
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "loginSubmit": "Log in",
+    "noAccount": "Don't have an account yet?",
+    "createAccountLink": "Create an account",
+    "registerTitle": "Create your account",
+    "registerSubmit": "Create account",
+    "registerLoading": "Creating…",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Log in",
+    "email": "Email",
+    "username": "Username",
+    "password": "Password",
+    "backHome": "← Back to home",
+    "errorCredentials": "Invalid email or password",
+    "errorCreate": "Unable to create account",
+    "errorDefault": "Something went wrong"
   }
 }
