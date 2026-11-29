@@ -8,6 +8,8 @@ import { LanguageContext, type Language } from '@/i18n/LanguageContext';
 export default function Nav() {
   const context = useContext(LanguageContext);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLogged, setIsLogged] = useState(false);
+  const [user, setUser] = useState<{ name: string; avatarUrl: string | null } | null>(null);
   const [enableTransition, setEnableTransition] = useState(false);
 
   useEffect(() => {
@@ -15,6 +17,23 @@ export default function Nav() {
       setEnableTransition(true);
     });
     return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((player) => {
+        if (!cancelled) {
+          const logged = Boolean(player && !player.guest);
+          setIsLogged(logged);
+          setUser(logged ? player : null);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const changeLanguage = (lang: Language) => {
@@ -53,7 +72,13 @@ export default function Nav() {
     }`;
 
   return (
-    <nav className="relative flex min-w-0 items-center justify-end">
+    <nav className="relative flex min-w-0 items-center justify-end gap-2">
+      {isLogged && user && (
+        <Link href="/login" onClick={closeMenu} aria-label={user.name} className="flex rounded-full md:hidden">
+          <UserCard username={user.name} avatarUrl={user.avatarUrl} size={40} />
+        </Link>
+      )}
+
       <button
         type="button"
         onClick={toggleMenu}
@@ -75,11 +100,13 @@ export default function Nav() {
             {t.ranking}
           </Link>
         </li>
-        <li>
-          <Link href="#friends" className={navLinkClass}>
-            {t.friends}
-          </Link>
-        </li>
+        {isLogged && (
+          <li>
+            <Link href="#friends" className={navLinkClass}>
+              {t.friends}
+            </Link>
+          </li>
+        )}
         <li>
           <ul className="flex items-center gap-1 rounded-full border border-(--color-border-default) bg-(--color-bg-surface) px-2 py-1">
             <li>
@@ -102,9 +129,11 @@ export default function Nav() {
         <li>
           <Link
             href="/login"
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-3 py-1 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
+            className="flex h-10.5 min-w-44 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-3 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
           >
-            <UserCard username={t.login} size={32} />
+            {isLogged && user && (
+              <UserCard username={user.name} avatarUrl={user.avatarUrl} size={32} />
+            )}
             <span className="pr-1 font-agent text-sm">{t.login}</span>
           </Link>
         </li>
@@ -132,13 +161,15 @@ export default function Nav() {
               </Link>
             </li>
             <li>
-              <Link
+              {isLogged && (
+                <Link
                 href="#friends"
                 onClick={closeMenu}
                 className="block w-full rounded-lg px-3 py-2 font-sans font-semibold text-sm uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
               >
                 {t.friends}
               </Link>
+              )}
             </li>
 
             <hr className="my-1 border-(--color-border-default)" />
@@ -163,7 +194,9 @@ export default function Nav() {
                 onClick={closeMenu}
                 className="flex items-center justify-center gap-2 rounded-xl border border-(--color-border-default) bg-(--color-bg-elevated) py-2 font-sans font-semibold text-sm transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
               >
-                <UserCard username={t.login} size={28} />
+                {isLogged && (
+                  <UserCard username={t.login} size={28} />
+                )}
                 <span>{t.login}</span>
               </Link>
             </li>
