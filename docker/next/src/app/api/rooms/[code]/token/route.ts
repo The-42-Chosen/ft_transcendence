@@ -12,6 +12,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
     return NextResponse.json({ error: "Room not found" }, { status: 404 });
   }
 
+  if (room.status !== "playing") {
+    return NextResponse.json({ error: "Game not started" }, { status: 409 });
+  }
+
   const player = await getPlayer();
   const playerId = player?.id ?? null;
   const token = signRealtimeToken({
