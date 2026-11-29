@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Footer from '@/components/commons/Footer';
+import Header from '@/components/commons/Header';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -54,84 +56,88 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <form
-        onSubmit={handleSubmit}
-        className="flex w-full max-w-sm flex-col gap-4"
-      >
-        <h1 className="text-2xl font-semibold">
-          Register
-        </h1>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email">
-            Email
-          </label>
-
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(event) =>
-              setEmail(event.target.value)
-            }
-            required
-            className="rounded border px-3 py-2"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="username">
-            Username
-          </label>
-
-          <input
-            id="username"
-            type="text"
-            value={username}
-            onChange={(event) =>
-              setUsername(event.target.value)
-            }
-            required
-            minLength={3}
-            className="rounded border px-3 py-2"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="password">
-            Password
-          </label>
-
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) =>
-              setPassword(event.target.value)
-            }
-            required
-            minLength={8}
-            className="rounded border px-3 py-2"
-          />
-        </div>
-
-        {error && (
-          <p className="text-sm text-red-500">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded border px-4 py-2"
+    <div className="flex min-h-dvh flex-col">
+      <Header />
+      <main className="flex flex-1 items-center justify-center px-4 pt-6">
+        <form
+          onSubmit={handleSubmit}
+          className="flex w-full max-w-sm flex-col gap-4"
         >
-          {loading
-            ? "Creating account..."
-            : "Register"}
-        </button>
-      </form>
-    </main>
+          <h1 className="text-2xl font-semibold">
+            Register
+          </h1>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="email">
+              Email
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(event) =>
+                setEmail(event.target.value)
+              }
+              required
+              className="rounded border px-3 py-2"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username">
+              Username
+            </label>
+
+            <input
+              id="username"
+              type="text"
+              value={username}
+              onChange={(event) =>
+                setUsername(event.target.value)
+              }
+              required
+              minLength={3}
+              className="rounded border px-3 py-2"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password">
+              Password
+            </label>
+
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(event) =>
+                setPassword(event.target.value)
+              }
+              required
+              minLength={8}
+              className="rounded border px-3 py-2"
+            />
+          </div>
+
+          {error && (
+            <p className="text-sm text-red-500">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded border px-4 py-2"
+          >
+            {loading
+              ? "Creating account..."
+              : "Register"}
+          </button>
+        </form>
+      </main>
+      <Footer />
+    </div>
   );
 }
