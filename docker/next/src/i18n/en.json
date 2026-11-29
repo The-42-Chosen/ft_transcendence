@@ -506,5 +506,10 @@
   "commons": {
     "lastUpdated": "Last updated:",
     "tableOfContents": "Table of Contents"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page or room you asked for does not exist.",
+    "back": "Back to home"
   }
 }

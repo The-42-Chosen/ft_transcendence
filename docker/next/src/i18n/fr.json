@@ -506,5 +506,10 @@
   "commons": {
     "lastUpdated": "Dernière mise à jour :",
     "tableOfContents": "Table des matières"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "message": "La page ou la salle demandée n'existe pas.",
+    "back": "Retour à l'accueil"
   }
 }

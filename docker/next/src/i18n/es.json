@@ -506,5 +506,10 @@
   "commons": {
     "lastUpdated": "Última actualización:",
     "tableOfContents": "Tabla de contenido"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "message": "La página o la sala que buscas no existe.",
+    "back": "Volver al inicio"
   }
 }
