@@ -7,15 +7,18 @@ MAKEFLAGS += --no-print-directory
 COMPOSE_FILE := docker-compose.yml
 PROJECT      := transcendence
 
-# podman-compose --in-pod=false : chaque service tourne dans son propre
-# conteneur sur le reseau bridge partage (modele docker)
-COMPOSE := podman-compose --in-pod=false
+# Pas de --in-pod ici : le reglage est porte par la cle x-podman du
+# docker-compose.yml (voir le commentaire en tete de ce fichier), pour rester
+# correct avec podman-compose 1.0.6 comme 1.6.0.
+COMPOSE := podman-compose
 DC      := $(COMPOSE) -p $(PROJECT) -f $(COMPOSE_FILE)
 
 #################################################################
 ################ PREPARATION  FOR STORAGE #######################
 #################################################################
  
+POSTGRES_USER ?= $(or $(shell sed -n 's/^POSTGRES_USER=//p' .env 2>/dev/null),transcendence)
+POSTGRES_DB ?= $(or $(shell sed -n 's/^POSTGRES_DB=//p' .env 2>/dev/null),transcendence)
 NEXT_DEV_PORT ?= $(or $(shell sed -n 's/^NEXT_DEV_PORT=//p' .env 2>/dev/null),3000)
 NGINX_SSL_PORT ?= $(or $(shell sed -n 's/^NGINX_SSL_PORT=//p' .env 2>/dev/null),8443)
 SERVER_IP ?= $(or $(shell ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<NF;i++) if($$i=="src") {print $$(i+1); exit}}'),127.0.0.1)
@@ -77,9 +80,31 @@ up: check_env auth_secret kibana_encryption_key storage
 		echo "Next image has changed : container recreated"; \
 		$(NEXT_RECREATE); \
 	fi
+	@$(MAKE) migrate
 	$(DC) up -d --remove-orphans
 	@printf '\e[1;42mPublic IP: https://%b:%s\e[m\n' '$(SERVER_IP)' '$(NGINX_SSL_PORT)'
 	@$(MAKE) tor-url
+
+# prisma-migrate est un one-shot : il ne peut pas figurer dans le depends_on des
+# autres services (podman-compose le traduit en --requires, et podman 4.x casse
+# le graphe de dependances quand ce maillon est sorti). On le lance donc ici, et
+# on attend reellement sa fin -- ce que `condition: service_completed_successfully`
+# ne garantit pas avec podman-compose 1.0.6.
+migrate: storage
+	$(DC) up -d postgres
+	@printf 'Attente de PostgreSQL...\n'
+	@until $(DC) exec -T postgres pg_isready -U $(POSTGRES_USER) -d $(POSTGRES_DB) >/dev/null 2>&1; do \
+		sleep 1; \
+	done
+	$(DC) up -d --no-deps prisma-migrate
+	@printf 'Migrations Prisma en cours...\n'
+	@code=$$(podman wait prisma-migrate); \
+	if [ "$$code" != "0" ]; then \
+		printf '\033[1;101mErreur : migrations Prisma echouees (exit %s)\033[0m\n' "$$code"; \
+		podman logs --tail=40 prisma-migrate; \
+		exit 1; \
+	fi
+	@printf '\033[1;102mMigrations Prisma OK\033[0m\n'
 
 tor-url: storage
 	@i=0; \

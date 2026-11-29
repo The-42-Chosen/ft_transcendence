@@ -1,5 +1,16 @@
 name: transcendence
 
+# Chaque service tourne dans son propre conteneur sur le reseau bridge partage
+# (modele docker), sans pod podman.
+# Ce reglage vit ici et non dans le Makefile car le defaut de podman-compose a
+# change : 1.0.6 (Ubuntu 24.04) = pas de pod, 1.6.0 (Fedora 44) = pod cree.
+# `--in-pod=false` en ligne de commande n'est pas portable : la 1.0.6 declare
+# l'argument avec type=bool, donc bool("false") == True et le pod est cree quand
+# meme. La cle x-podman est lue par les versions recentes et ignoree par 1.0.6,
+# dont le defaut est deja le bon.
+x-podman:
+  in_pod: false
+
 services:
   postgres:
     build:
@@ -102,19 +113,20 @@ services:
       AUTH_SECRET: "${AUTH_SECRET}"
       AUTH_TRUST_HOST: "true"
       DATABASE_URL: "postgresql://${POSTGRES_USER:-transcendence}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-transcendence}"
+    # Pas de depends_on sur prisma-migrate (one-shot, restart: "no") :
+    # podman-compose traduit depends_on en `--requires` et ignore la condition,
+    # or podman 4.x refuse de construire le graphe de dependances des qu'un
+    # maillon intermediaire est sorti ("depends on container ... not found in
+    # input list"). Les migrations sont lancees et attendues par la cible
+    # `migrate` du Makefile, avant le reste de la stack.
     depends_on:
-      prisma-migrate:
-        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
     volumes:
       - avatars_data:/app/public/uploads/avatars
+    # Voir la remarque sur le healthcheck du service realtime.
     healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
-        ]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -141,9 +153,15 @@ services:
       SERVER_IP: "${SERVER_IP:-}"
       AUTH_TRUST_HOST: "true"
       DATABASE_URL: "postgresql://${POSTGRES_USER:-transcendence}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-transcendence}"
+    # Pas de depends_on sur prisma-migrate (one-shot, restart: "no") :
+    # podman-compose traduit depends_on en `--requires` et ignore la condition,
+    # or podman 4.x refuse de construire le graphe de dependances des qu'un
+    # maillon intermediaire est sorti ("depends on container ... not found in
+    # input list"). Les migrations sont lancees et attendues par la cible
+    # `migrate` du Makefile, avant le reste de la stack.
     depends_on:
-      prisma-migrate:
-        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
     ports:
       - "${NEXT_DEV_PORT:-3000}:3000"
     volumes:
@@ -168,14 +186,11 @@ services:
       PORT: "3001"
       AUTH_SECRET: "${AUTH_SECRET}"
       CORS_ORIGINS: "http://localhost:${NEXT_DEV_PORT:-3000},http://${SERVER_IP:-localhost}:${NEXT_DEV_PORT:-3000}"
+    # NB: healthcheck en CMD-SHELL sans parentheses ni quotes imbriquees :
+    # podman-compose aplatit les tableaux "CMD" dans un /bin/sh -c mal quote,
+    # et sh echoue alors sur le JS ('syntax error: unexpected "("').
     healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3001/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
-        ]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3001/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5
