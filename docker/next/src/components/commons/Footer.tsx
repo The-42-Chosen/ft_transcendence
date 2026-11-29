@@ -40,7 +40,7 @@ export default function Footer() {
     };
   }, [legalOpen]);
 
-  const footerLinkClass = "cursor-pointer rounded-lg px-3 py-1.5 text-sm uppercase tracking-wider text-(--color-text-primary) transition-colors hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold) font-agent";
+  const footerLinkClass = "cursor-pointer rounded-lg px-3 py-0.5 text-sm uppercase tracking-wider text-(--color-text-primary) transition-colors hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold) font-agent";
   const legalLinks = [
     { href: "/terms", label: t.terms },
     { href: "/policy", label: t.privacy },
@@ -49,7 +49,7 @@ export default function Footer() {
 
 
   return (
-    <footer className="text fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-1 center">
+    <footer className="text fixed inset-x-0 bottom-0 z-40 flex flex-col items-center center">
       <ul className="grid w-full max-w-3xl grid-cols-2">
         <li className="text-center">
           <Link
