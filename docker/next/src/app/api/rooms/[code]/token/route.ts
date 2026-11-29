@@ -17,11 +17,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
   }
 
   const player = await getPlayer();
-  const playerId = player?.id ?? null;
+  const member = player && room.players.has(player.id) ? player : null;
+  const playerId = member?.id ?? null;
   const token = signRealtimeToken({
     code: room.code,
     playerId,
-    name: player?.name ?? null,
+    name: member?.name ?? null,
     seat: room.seatOf(playerId),
   });
 
