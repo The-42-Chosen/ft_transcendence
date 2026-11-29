@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import { Server } from "socket.io";
 
@@ -286,7 +286,7 @@ io.on("connection", (socket) => {
     const cleanName = name?.trim().slice(0, CHAT_NAME_MAX) || "Anonymous";
 
     const message: ChatMessage = {
-      id: `${Date.now()}-${socket.id}`,
+      id: randomUUID(),
       channel: chat,
       playerId,
       name: cleanName,
