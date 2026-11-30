@@ -19,6 +19,8 @@ type ChatMessage = {
 };
 
 const CHAT_MAX_LENGTH = 200;
+const UNREAD_MAX = 99;
+const STICK_DISTANCE = 40;
 
 const EMPTY: Record<ChatChannel, ChatMessage[]> = { room: [], spymasters: [] };
 
@@ -50,6 +52,7 @@ export default function Chat({ className }: ChatProps) {
   const [text, setText] = useState("");
   const listRef = useRef<HTMLUListElement>(null);
   const activeRef = useRef(active);
+  const stickRef = useRef(true);
   const inputId = useId();
 
   const readOnly = active === "room" && isSpymaster;
@@ -84,13 +87,23 @@ export default function Chat({ className }: ChatProps) {
 
   const shown = messages[active];
 
-  // Scroll to  display the new message
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    const list = listRef.current;
+    if (list && stickRef.current) {
+      list.scrollTop = list.scrollHeight;
+    }
   }, [shown]);
+
+  function onScroll() {
+    const list = listRef.current;
+    if (list) {
+      stickRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < STICK_DISTANCE;
+    }
+  }
 
   function selectTab(channel: ChatChannel) {
     activeRef.current = channel;
+    stickRef.current = true;
     setActive(channel);
     setUnread((current) => ({ ...current, [channel]: 0 }));
   }
@@ -130,28 +143,30 @@ export default function Chat({ className }: ChatProps) {
                   aria-label={c.unread.replace("{count}", String(unread[channel]))}
                   className="absolute -top-1.5 -right-1 min-w-5 rounded-full bg-(--color-brand-red) px-1.5 text-xs leading-5 text-white"
                 >
-                  {unread[channel]}
+                  {unread[channel] > UNREAD_MAX ? `${UNREAD_MAX}+` : unread[channel]}
                 </span>
               )}
             </button>
           ))}
         </div>
       )}
-      <ul ref={listRef} role={channels.length > 1 ? "tabpanel" : undefined} aria-live="polite" className="mb-3 flex h-48 flex-col gap-1 overflow-y-auto rounded-xl bg-white/70 p-3 xl:h-0 xl:min-h-48 xl:flex-1">
-        {shown.length === 0 ? (
-          <li className="m-auto text-sm text-amber-900/40">{c.empty}</li>
-        ) : (
-          shown.map((message) => (
-            <li key={message.id} className="break-words text-sm text-amber-950">
-              <span className={cn("font-semibold", seatColor(message.seat))}>
-                {message.playerId === playerId ? c.you : message.name}
-              </span>
-              {" : "}
-              {message.text}
-            </li>
-          ))
-        )}
-      </ul>
+      <div className="relative mb-3 h-48 xl:h-auto xl:min-h-48 xl:flex-1">
+        <ul ref={listRef} onScroll={onScroll} role={channels.length > 1 ? "tabpanel" : undefined} aria-live="polite" className="absolute inset-0 flex flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl bg-white/70 p-3">
+          {shown.length === 0 ? (
+            <li className="m-auto text-sm text-amber-900/40">{c.empty}</li>
+          ) : (
+            shown.map((message) => (
+              <li key={message.id} className="break-words text-sm text-amber-950">
+                <span className={cn("font-semibold", seatColor(message.seat))}>
+                  {message.playerId === playerId ? c.you : message.name}
+                </span>
+                {" : "}
+                {message.text}
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
       {readOnly ? (
         <p className="rounded-full bg-white/50 px-4 py-3 text-center text-xs text-amber-900/60">{c.readOnly}</p>
       ) : (
