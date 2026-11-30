@@ -87,6 +87,9 @@
     "gameOverTitle": "Fin de la partie",
     "assassinFound": "Mot assassin découvert",
     "allWordsRevealed": "Tous les mots ont été révélés",
+    "teamForfeit": "L'équipe {team} n'a plus de joueur à un poste, elle déclare forfait",
+    "leave": "Quitter",
+    "leaveConfirm": "Quitter la partie ?",
     "wordDiscovered": "Le mot {word} a été découvert",
     "close": "Fermer",
     "chat": {
