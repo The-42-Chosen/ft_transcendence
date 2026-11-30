@@ -429,7 +429,7 @@ Each Major add 2 points and Minor 1 point.
 * **Major: Allow users to interact with other users.**
 
   A social game needs players to find each other outside of a match. Users can search for other players, view their profile, and add or remove friends.
-  #a completer : le chat n'est pas encore dans le code
+  A chat allowed player to communicate within the game.
 
   *Team member(s): gpollast, fmotte*
 
@@ -503,6 +503,9 @@ Implementation of Next, Next-dev and Tailwind. In charge of front and game compo
 
 ### Florent Motte
 
+Developing an AI capable of playing as the Spymaster, starting with embeddings. Designing an AI that behaves and makes decisions like a human player. I was also in charge of developping a chat system for spymaster and a global one.
+
+**Challenges**: Learning a new programming language and exploring web development technologies. Implementing a very fast IA that propose pertinent clues was not easy at all.
 
 ### Benjamin Suger
 
