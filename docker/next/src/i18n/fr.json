@@ -529,5 +529,23 @@
     "errorCredentials": "Email ou mot de passe invalide",
     "errorCreate": "Impossible de créer le compte",
     "errorDefault": "Une erreur est survenue"
+  },
+  "editProfile": {
+    "title": "Modifier le profil",
+    "backToProfile": "Retour au profil",
+    "username": "Nom d'utilisateur",
+    "email": "Email",
+    "displayName": "Nom affiché",
+    "avatar": "Avatar",
+    "selectedFile": "Fichier sélectionné :",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "errorAvatar": "Impossible d'envoyer l'avatar",
+    "errorUpdate": "Impossible de mettre à jour le profil",
+    "errorGeneric": "Une erreur est survenue",
+    "reconnectTitle": "Email modifié",
+    "reconnectConfirm": "Se reconnecter",
+    "reconnectCancel": "Annuler",
+    "reconnectAction": "Continuer"
   }
 }

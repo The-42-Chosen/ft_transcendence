@@ -529,5 +529,23 @@
     "errorCredentials": "Invalid email or password",
     "errorCreate": "Unable to create account",
     "errorDefault": "Something went wrong"
+  },
+  "editProfile": {
+    "title": "Edit profile",
+    "backToProfile": "Back to profile",
+    "username": "Username",
+    "email": "Email",
+    "displayName": "Display name",
+    "avatar": "Avatar",
+    "selectedFile": "Selected:",
+    "save": "Save",
+    "saving": "Saving…",
+    "errorAvatar": "Unable to upload avatar",
+    "errorUpdate": "Unable to update profile",
+    "errorGeneric": "Something went wrong",
+    "reconnectTitle": "Email changed",
+    "reconnectConfirm": "Log in again",
+    "reconnectCancel": "Cancel",
+    "reconnectAction": "Continue"
   }
 }
