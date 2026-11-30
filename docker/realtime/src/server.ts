@@ -187,7 +187,7 @@ const httpServer = createServer(async (req, res) => {
     const view = body.views.ai;
 
     // Check if IA must play
-    const shouldPlay = view?.agent_fmotte_teams?.includes(view.current_turn) && !body.views.spymaster?.clue;
+    const shouldPlay = view?.agent_fmotte_teams?.includes(view.current_turn) && !body.views.spymaster?.clue && !body.views.spymaster?.gameOver;
 
     if (shouldPlay) {
 
