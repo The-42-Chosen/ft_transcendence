@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { Game, GameError, audienceOf } from "@/lib/game";
 import { generateRoomCode, type Language, type Seat } from "@/lib/lobby";
 import { log } from "@/lib/log";
-import { sendStats } from "@/lib/stats";
+// TODO: Stats disabled for now, uncomment to send them again
+// import { sendStats } from "@/lib/stats";
 import { PlayerError, getPlayer, requirePlayer, type SessionPlayer } from "@/lib/player";
 
 const store = globalThis as unknown as { rooms?: Map<string, Game> };
@@ -95,6 +96,21 @@ export async function lobbyRoute(code: string, action: LobbyAction, { hostOnly =
 	}
 }
 
+// During the game, everybody must see the player leave (and the forfeit if a spymaster left)
+export async function leaveRoom(room: Game, playerId: string) {
+	// const wasOver = room.isOver();
+	room.leave(playerId);
+	log.info({ service: "game", msg: "player left", room_code: room.code, player_id: playerId, status: room.status, forfeit: room.forfeit });
+	if (room.status !== "playing") {
+		return;
+	}
+	await publish(room);
+	// SEND STATS TO NETWORK FOR STATS DESACTIVATED
+	// if (!wasOver && room.isOver()) {
+	// 	void sendStats(room);
+	// }
+}
+
 export function publicRoom({ code, language, status }: Game) {
 	return { code, language, status };
 }
@@ -130,12 +146,13 @@ export async function publish(room: Game) {
 
 export async function playMove(room: Game, seat: Seat, move: () => object) {
 	try {
-		const wasOver = room.isOver();
+		// const wasOver = room.isOver();
 		const result = move();
 		await publish(room);
-		if (!wasOver && room.isOver()) {
-			void sendStats(room);
-		}
+		// SEND STATS TO NETWORK FOR STATS DESACTIVATED
+		// if (!wasOver && room.isOver()) {
+		// 	void sendStats(room);
+		// }
 		return NextResponse.json({ ...result, state: room.viewFor(audienceOf(seat)) });
 	} catch (error) {
 		if (error instanceof GameError) {
