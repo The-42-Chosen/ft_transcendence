@@ -87,6 +87,9 @@
     "gameOverTitle": "Game Over",
     "assassinFound": "Assassin word found",
     "allWordsRevealed": "All words revealed",
+    "teamForfeit": "Team {team} has no players left in a role, it forfeits",
+    "leave": "Leave",
+    "leaveConfirm": "Leave the game?",
     "wordDiscovered": "The word {word} has been discovered",
     "close": "Close",
     "chat": {
