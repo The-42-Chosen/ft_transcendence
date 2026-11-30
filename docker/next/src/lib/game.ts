@@ -606,10 +606,6 @@ export class Game {
 		return this.colors.filter((c, i) => c === color && this.found[i]).length;
 	}
 
-	wordsFound(color: CardColor): number {
-		return this.colors.filter((c, i) => c === color && this.found[i]).length;
-	}
-
 	remaining(
 		color: CardColor
 	): number {
@@ -618,10 +614,6 @@ export class Game {
 				c === color &&
 				!this.found[i]
 		).length;
-	}
-
-	assassinFound(): boolean {
-		return this.colors.some((c, i) => c === "assassin" && this.found[i]);
 	}
 
 	assassinFound(): boolean {

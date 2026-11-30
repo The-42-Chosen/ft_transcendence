@@ -22,8 +22,6 @@ export default function Nav() {
   const pathname = usePathname();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isLogged, setIsLogged] = useState(false);
-  const [user, setUser] = useState<{ name: string; avatarUrl: string | null } | null>(null);
   const [enableTransition, setEnableTransition] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
 
@@ -86,6 +84,8 @@ export default function Nav() {
     login: "Login",
   };
 
+  const isLogged = Boolean(user?.name && user.id);
+
   const navLinkClass =
     "cursor-pointer rounded-lg px-3 py-1.5 text-sm uppercase tracking-wider text-(--color-text-primary) transition-colors hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold) font-agent";
 
@@ -101,13 +101,7 @@ export default function Nav() {
     }`;
 
   return (
-    <nav className="relative flex min-w-0 items-center justify-end gap-2">
-      {isLogged && user && (
-        <Link href="/login" onClick={closeMenu} aria-label={user.name} className="flex rounded-full md:hidden">
-          <UserCard username={user.name} avatarUrl={user.avatarUrl} size={40} />
-        </Link>
-      )}
-
+    <nav className="relative flex min-w-0 items-center justify-end">
       <button
         type="button"
         onClick={toggleMenu}
@@ -132,11 +126,13 @@ export default function Nav() {
           </Link>
         </li>
 
-        <li>
-          <Link href="#friends" className={navLinkClass}>
-            {t.friends}
-          </Link>
-        </li>
+        {isLogged && (
+          <li>
+            <Link href="#friends" className={navLinkClass}>
+              {t.friends}
+            </Link>
+          </li>
+        )}
 
         <li>
           <ul className="flex items-center gap-1 rounded-full border border-(--color-border-default) bg-(--color-bg-surface) px-2 py-1">
@@ -173,10 +169,10 @@ export default function Nav() {
         </li>
 
         <li>
-          {user?.name && user.id ? (
+          {isLogged && user?.name && user.id ? (
             <Link
               href={`/users/${user.name}`}
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-3 py-1 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
+              className="flex h-10.5 w-44 cursor-pointer items-center justify-center gap-2 rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-3 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
             >
               <Avatar
                 userId={Number(user.id)}
@@ -185,14 +181,17 @@ export default function Nav() {
                 size={32}
               />
 
-              <span className="pr-1 font-agent text-sm">
+              <span
+                className="min-w-0 truncate font-agent text-sm"
+                title={user.name}
+              >
                 {user.name}
               </span>
             </Link>
           ) : (
             <Link
               href="/login"
-              className="flex cursor-pointer items-center rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-4 py-2 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
+              className="flex h-10.5 w-44 cursor-pointer items-center justify-center rounded-full border border-(--color-border-default) bg-(--color-bg-elevated) px-3 text-(--color-text-primary) transition hover:border-(--color-accent-gold) hover:text-(--color-accent-gold)"
             >
               <span className="font-agent text-sm">
                 {t.login}
@@ -226,17 +225,17 @@ export default function Nav() {
               </Link>
             </li>
 
-            <li>
-              {isLogged && (
+            {isLogged && (
+              <li>
                 <Link
-                href="#friends"
-                onClick={closeMenu}
-                className="block w-full rounded-lg px-3 py-2 font-sans text-sm font-semibold uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
-              >
-                {t.friends}
-              </Link>
-              )}
-            </li>
+                  href="#friends"
+                  onClick={closeMenu}
+                  className="block w-full rounded-lg px-3 py-2 font-sans text-sm font-semibold uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
+                >
+                  {t.friends}
+                </Link>
+              </li>
+            )}
 
             <hr className="my-1 border-(--color-border-default)" />
 
@@ -269,7 +268,7 @@ export default function Nav() {
             <hr className="my-1 border-(--color-border-default)" />
 
             <li>
-              {user?.name && user.id ? (
+              {isLogged && user?.name && user.id ? (
                 <Link
                   href={`/users/${user.name}`}
                   onClick={closeMenu}
@@ -282,7 +281,9 @@ export default function Nav() {
                     size={28}
                   />
 
-                  <span>{user.name}</span>
+                  <span className="min-w-0 truncate">
+                    {user.name}
+                  </span>
                 </Link>
               ) : (
                 <Link
