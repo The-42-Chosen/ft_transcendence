@@ -16,7 +16,7 @@ const colors = [
   "bg-orange-500",
 ];
 
-function getAvatarColor(username: string) {
+export function getAvatarColor(username: string) {
   let sum = 0;
 
   for (const char of username) {

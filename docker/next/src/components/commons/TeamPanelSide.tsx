@@ -3,7 +3,9 @@
 import { useRef } from "react";
 import Image from "next/image";
 
-import Avatar from "@/app/components/User/Avatar";
+import Avatar, {
+  getAvatarColor,
+} from "@/app/components/User/Avatar";
 import TeamPanelBoard, {
   type TeamMember,
 } from "@/components/reusables/TeamPanelBoard";
@@ -143,8 +145,7 @@ export default function TeamPanelSide({
                 key={member.id}
                 className="rounded-full ring-2 ring-amber-100"
               >
-                {member.name ===
-                AI_PLAYER ? (
+                {member.name === AI_PLAYER ? (
                   <Image
                     src="/assets/images/agent_fmotte.png"
                     alt="Agent Fmotte avatar"
@@ -156,13 +157,13 @@ export default function TeamPanelSide({
                   <Avatar
                     userId={member.userId}
                     username={member.name}
-                    avatarUrl={
-                      member.avatarUrl
-                    }
+                    avatarUrl={member.avatarUrl}
                     size={28}
                   />
                 ) : (
-                  <div className="flex size-7 items-center justify-center rounded-full bg-slate-500 text-[10px] font-semibold text-white">
+                  <div
+                    className={`flex size-7 items-center justify-center rounded-full text-[10px] font-semibold text-white ${getAvatarColor(member.name)}`}
+                  >
                     {member.name
                       .slice(0, 2)
                       .toUpperCase()}

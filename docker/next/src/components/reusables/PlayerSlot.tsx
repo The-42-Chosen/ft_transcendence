@@ -1,7 +1,10 @@
 import Image from "next/image";
-import Avatar from "@/app/components/User/Avatar";
 import { cn } from "@/lib/cn";
 import { AI_PLAYER } from "@/lib/lobby";
+
+import Avatar, {
+  getAvatarColor,
+} from "@/app/components/User/Avatar";
 
 type Parameters = {
   userId?: number;
@@ -52,7 +55,9 @@ export default function PlayerSlot({
             size={56}
           />
         ) : (
-          <div className="flex size-14 items-center justify-center rounded-full bg-slate-500 font-bold text-white">
+          <div
+            className={`flex size-14 items-center justify-center rounded-full font-bold text-white ${getAvatarColor(name)}`}
+          >
             {name.slice(0, 2).toUpperCase()}
           </div>
         )}
