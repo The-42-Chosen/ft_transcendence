@@ -529,5 +529,23 @@
     "errorCredentials": "Correo o contraseña inválidos",
     "errorCreate": "No se pudo crear la cuenta",
     "errorDefault": "Algo salió mal"
+  },
+  "editProfile": {
+    "title": "Editar perfil",
+    "backToProfile": "Volver al perfil",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "displayName": "Nombre visible",
+    "avatar": "Avatar",
+    "selectedFile": "Archivo seleccionado:",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "errorAvatar": "No se pudo subir el avatar",
+    "errorUpdate": "No se pudo actualizar el perfil",
+    "errorGeneric": "Algo salió mal",
+    "reconnectTitle": "Correo modificado",
+    "reconnectConfirm": "Volver a iniciar sesión",
+    "reconnectCancel": "Cancelar",
+    "reconnectAction": "Continuar"
   }
 }
