@@ -90,6 +90,8 @@
     "teamForfeit": "El equipo {team} se quedó sin jugador en un puesto, pierde por abandono",
     "leave": "Salir",
     "leaveConfirm": "¿Salir de la partida?",
+    "leaveSpymaster": "Actualmente eres el espía maestro. Si abandonas la partida, terminará y tu equipo perderá por abandono.",
+    "leaveLastOperative": "Actualmente eres el último agente del equipo {team}. Si abandonas la partida, terminará y tu equipo perderá por abandono.",
     "turn": "Turno",
     "turnSpymaster": "Espía maestro",
     "yourTurn": "¡Tu turno!",

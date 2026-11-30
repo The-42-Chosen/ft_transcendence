@@ -90,6 +90,8 @@
     "teamForfeit": "Team {team} has no players left in a role, it forfeits",
     "leave": "Leave",
     "leaveConfirm": "Leave the game?",
+    "leaveSpymaster": "You are currently the spymaster. If you leave, the game will end and your team will lose by forfeit.",
+    "leaveLastOperative": "You are currently the last operative of team {team}. If you leave, the game will end and your team will lose by forfeit.",
     "turn": "Turn",
     "turnSpymaster": "Spymaster",
     "yourTurn": "Your turn!",
