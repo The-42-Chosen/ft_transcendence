@@ -2,12 +2,13 @@ import Word from '@/components/commons/Word';
 import ClueBar from '@/components/reusables/ClueBar';
 import ClueForm from '@/components/reusables/ClueForm';
 import BoardTeam from '@/components/reusables/BoardTeam';
-import EndTurnButton from '@/components/reusables/EndTurnButton';
+import BoardFooter from '@/components/reusables/BoardFooter';
 import RemainingWords from '@/components/reusables/RemainingWords';
 import SpymasterCard from '@/components/reusables/SpymasterCard';
 import type { CardColor } from '@/lib/words';
 
 type Parameters = {
+	roomCode: string;
 	type: "agent" | "spymaster" | "spectator";
 	team: "red" | "blue" | "spectator";
 	words: string[];
@@ -16,7 +17,7 @@ type Parameters = {
 
 const boardClass = "min-w-0 flex-1 rounded-2xl bg-amber-100 p-6";
 
-export default function Board({ type, team, words, colors }: Parameters) {
+export default function Board({ roomCode, type, team, words, colors }: Parameters) {
 	return (
 		<>
 			{type === "agent" && (
@@ -26,8 +27,8 @@ export default function Board({ type, team, words, colors }: Parameters) {
 						{words.map((word, i) => (<Word key={word} index={i} text={word.toUpperCase()} />))}
 					</div>
 					<ClueBar />
-					<EndTurnButton team={team} />
 					<RemainingWords className="xl:hidden" />
+					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 			)}
 			{type === "spectator" && (
@@ -38,6 +39,7 @@ export default function Board({ type, team, words, colors }: Parameters) {
 					</div>
 					<ClueBar />
 					<RemainingWords className="xl:hidden" />
+					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 
 			)}
@@ -52,6 +54,7 @@ export default function Board({ type, team, words, colors }: Parameters) {
 					<ClueBar />
 					<ClueForm />
 					<RemainingWords className="xl:hidden" />
+					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 			)}
 		</>
