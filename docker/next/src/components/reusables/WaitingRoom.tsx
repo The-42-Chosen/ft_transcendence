@@ -6,6 +6,7 @@ import TeamPanel from '@/components/reusables/TeamPanel';
 import RoleSection from '@/components/reusables/RoleSection';
 import RoomCode from '@/components/reusables/RoomCode';
 import Button from './Button';
+import Leave from './Leave';
 import { cn } from '@/lib/cn';
 import type { LobbyView } from '@/lib/game';
 import { AI_PLAYER, TEAM_COLORS, teamStyles, type Seat, type TeamColor, type Teams } from '@/lib/lobby';
@@ -179,6 +180,7 @@ export default function WaitingRoom({ roomCode, meId, initialLobby }: Parameters
                         )}
                     </>
                 )}
+                <Leave roomCode={roomCode} className="mt-2"/>
             </footer>
         </section>
     );
