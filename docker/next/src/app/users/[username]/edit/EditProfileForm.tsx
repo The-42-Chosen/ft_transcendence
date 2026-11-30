@@ -4,6 +4,10 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import GameModal from "@/components/reusables/GameModal";
+import AuthCard from "@/components/reusables/AuthCard";
+import AuthInput from "@/components/reusables/AuthInput";
+import Button from "@/components/reusables/Button";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 type EditProfileFormProps = {
   id: number;
@@ -19,6 +23,7 @@ export default function EditProfileForm({
   displayName: initialDisplayName,
 }: EditProfileFormProps) {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const [username, setUsername] = useState(initialUsername);
   const [email, setEmail] = useState(initialEmail);
@@ -56,7 +61,7 @@ export default function EditProfileForm({
           const data = await avatarResponse.json();
 
           setError(
-            data.error ?? "Unable to upload avatar"
+            data.error ?? t.editProfile.errorAvatar
           );
 
           setLoading(false);
@@ -80,7 +85,7 @@ export default function EditProfileForm({
         const data = await response.json();
 
         setError(
-          data.error ?? "Unable to update profile"
+          data.error ?? t.editProfile.errorUpdate
         );
 
         setLoading(false);
@@ -95,7 +100,7 @@ export default function EditProfileForm({
     } catch (error) {
       console.error(error);
 
-      setError("Something went wrong");
+      setError(t.editProfile.errorGeneric);
       setLoading(false);
 
       return null;
@@ -103,14 +108,13 @@ export default function EditProfileForm({
   }
 
   async function handleReconnectChoice(choice: string) {
-
-    if (choice === "Annuler") {
+    if (choice === t.editProfile.reconnectCancel) {
       setEmail(initialEmail);
       setShowReconnectModal(false);
       return;
     }
 
-    if (choice === "Se reconnecter") {
+    if (choice === t.editProfile.reconnectConfirm) {
       setShowReconnectModal(false);
 
       const updatedUser = await updateProfile();
@@ -153,103 +157,89 @@ export default function EditProfileForm({
 
   return (
     <>
-      <form
-        onSubmit={handleSubmit}
-        className="flex w-full max-w-md flex-col gap-4"
+      <AuthCard
+        title={t.editProfile.title}
+        footerText=""
+        footerLinkText={t.editProfile.backToProfile}
+        footerHref={`/users/${initialUsername}`}
       >
-        <div className="flex flex-col gap-1">
-          <label htmlFor="username">
-            Username
-          </label>
-
-          <input
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <AuthInput
             id="username"
+            label={t.editProfile.username}
             type="text"
             value={username}
-            onChange={(event) =>
-              setUsername(event.target.value)
-            }
-            className="rounded border px-3 py-2"
+            onChange={(event) => setUsername(event.target.value)}
           />
-        </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email">
-            Email
-          </label>
-
-          <input
+          <AuthInput
             id="email"
+            label={t.editProfile.email}
             type="email"
             value={email}
-            onChange={(event) =>
-              setEmail(event.target.value)
-            }
-            className="rounded border px-3 py-2"
+            onChange={(event) => setEmail(event.target.value)}
           />
-        </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="displayName">
-            Display name
-          </label>
-
-          <input
+          <AuthInput
             id="displayName"
+            label={t.editProfile.displayName}
             type="text"
             value={displayName}
-            onChange={(event) =>
-              setDisplayName(event.target.value)
-            }
-            className="rounded border px-3 py-2"
+            onChange={(event) => setDisplayName(event.target.value)}
           />
-        </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="avatar">
-            Avatar
-          </label>
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="avatar"
+              className="font-agent text-sm uppercase tracking-widest text-amber-800"
+            >
+              {t.editProfile.avatar}
+            </label>
 
-          <input
-            id="avatar"
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={(event) => {
-              const file =
-                event.target.files?.[0] ?? null;
+            <input
+              id="avatar"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={(event) => {
+                const file = event.target.files?.[0] ?? null;
+                setAvatar(file);
+              }}
+              className="w-full cursor-pointer rounded-2xl border-2 border-dashed border-amber-400 bg-white/70 px-4 py-3 font-sans text-sm text-amber-900 outline-none transition file:mr-4 file:cursor-pointer file:rounded-xl file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:font-agent file:text-xs file:uppercase file:tracking-wider file:text-white hover:file:bg-amber-600 focus:border-solid focus:border-amber-600 focus:bg-white"
+            />
 
-              setAvatar(file);
-            }}
-          />
-        </div>
+            {avatar && (
+              <p className="font-agent text-xs text-amber-800/80">
+                {t.editProfile.selectedFile} {avatar.name}
+              </p>
+            )}
+          </div>
 
-        {avatar && (
-          <p className="text-sm text-gray-500">
-            Selected: {avatar.name}
-          </p>
-        )}
+          {error && (
+            <p
+              role="alert"
+              className="text-center font-agent text-xs text-(--color-brand-red)"
+            >
+              {error}
+            </p>
+          )}
 
-        {error && (
-          <p className="text-sm text-red-500">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded border px-4 py-2"
-        >
-          {loading ? "Saving..." : "Save"}
-        </button>
-      </form>
+          <Button
+            type="submit"
+            variant="action"
+            disabled={loading}
+            className="mt-2 w-full uppercase"
+          >
+            {loading ? t.editProfile.saving : t.editProfile.save}
+          </Button>
+        </form>
+      </AuthCard>
 
       {showReconnectModal && (
         <GameModal
-          title="Email modifié"
-          text1="Se reconnecter"
-          text2="Annuler"
-          action="Continuer"
+          title={t.editProfile.reconnectTitle}
+          text1={t.editProfile.reconnectConfirm}
+          text2={t.editProfile.reconnectCancel}
+          action={t.editProfile.reconnectAction}
           onConfirm={handleReconnectChoice}
         />
       )}
