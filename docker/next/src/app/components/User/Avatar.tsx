@@ -35,7 +35,7 @@ export default function Avatar({
   if (avatarUrl) {
     return (
       <img
-        src={`/api/users/${userId}/avatar`}
+        src={`/api/users/${userId}/avatar?v=${encodeURIComponent(avatarUrl)}`}
         alt={`${username} avatar`}
         width={size}
         height={size}

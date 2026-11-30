@@ -1,189 +1,462 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import TeamPanel from '@/components/reusables/TeamPanel';
-import RoleSection from '@/components/reusables/RoleSection';
-import RoomCode from '@/components/reusables/RoomCode';
-import Button from './Button';
-import Leave from './Leave';
-import { cn } from '@/lib/cn';
-import type { LobbyView } from '@/lib/game';
-import { AI_PLAYER, TEAM_COLORS, teamStyles, type Seat, type TeamColor, type Teams } from '@/lib/lobby';
-import { useLanguage } from '@/i18n/LanguageContext';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+import TeamPanel from "@/components/reusables/TeamPanel";
+import RoleSection from "@/components/reusables/RoleSection";
+import RoomCode from "@/components/reusables/RoomCode";
+import Button from "./Button";
+import Leave from "./Leave";
+
+import { cn } from "@/lib/cn";
+import type { LobbyView } from "@/lib/game";
+import {
+  AI_PLAYER,
+  TEAM_COLORS,
+  teamStyles,
+  type LobbyPlayer,
+  type Seat,
+  type TeamColor,
+  type Teams,
+} from "@/lib/lobby";
+
+import { useLanguage } from "@/i18n/LanguageContext";
 
 type Parameters = {
-    roomCode: string;
-    meId: string;
-    initialLobby: LobbyView;
-}
+  roomCode: string;
+  meId: string;
+  initialLobby: LobbyView;
+};
 
 // TODO: Replace polling with the "lobby" event of the realtime service
 const POLL_INTERVAL = 2000;
 
-const toolButtonClass = "flex h-9 items-center gap-2 rounded-full bg-transparent px-4 font-agent text-sm text-amber-950 transition-colors hover:bg-amber-100 active:bg-amber-200";
-const aiSegmentClass: Record<TeamColor, { on: string; off: string }> = {
-    red: {
-        on: "bg-(--color-brand-red) text-white shadow-sm hover:bg-(--color-brand-red-dark)",
-        off: "text-(--color-brand-red) hover:bg-red-50",
-    },
-    blue: {
-        on: "bg-(--color-brand-blue) text-white shadow-sm hover:bg-(--color-brand-blue-dark)",
-        off: "text-(--color-brand-blue) hover:bg-blue-50",
-    },
+const toolButtonClass =
+  "flex h-9 items-center gap-2 rounded-full bg-transparent px-4 font-agent text-sm text-amber-950 transition-colors hover:bg-amber-100 active:bg-amber-200";
+
+const aiSegmentClass: Record<
+  TeamColor,
+  {
+    on: string;
+    off: string;
+  }
+> = {
+  red: {
+    on: "bg-(--color-brand-red) text-white shadow-sm hover:bg-(--color-brand-red-dark)",
+    off: "text-(--color-brand-red) hover:bg-red-50",
+  },
+  blue: {
+    on: "bg-(--color-brand-blue) text-white shadow-sm hover:bg-(--color-brand-blue-dark)",
+    off: "text-(--color-brand-blue) hover:bg-blue-50",
+  },
 };
 
-export default function WaitingRoom({ roomCode, meId, initialLobby }: Parameters) {
-    const router = useRouter();
-    const { t } = useLanguage();
-    const wr = t.waitingRoom;
+export default function WaitingRoom({
+  roomCode,
+  meId,
+  initialLobby,
+}: Parameters) {
+  const router = useRouter();
+  const { t } = useLanguage();
+  const wr = t.waitingRoom;
 
-    const [lobby, setLobby] = useState<LobbyView>(initialLobby);
-    const [starting, setStarting] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+  const [lobby, setLobby] =
+    useState<LobbyView>(initialLobby);
 
-    const me = lobby.players.find((p) => p.id === meId);
-    const seat: Seat = me?.seat ?? "spectator";
-    const isHost = lobby.hostId === meId;
-    const others = lobby.players.filter((p) => p.id !== meId);
-    const namesAt = (s: Seat) => others.filter((p) => p.seat === s).map((p) => p.name);
-    const teams = Object.fromEntries(TEAM_COLORS.map((team) => [team, {
-        spymasters: [...(lobby.aiTeams.includes(team) ? [AI_PLAYER] : []), ...namesAt(`${team}-spymaster`)],
-        operatives: namesAt(`${team}-operative`),
-    }])) as Teams;
-    const hasSpymaster = (team: TeamColor) => teams[team].spymasters.length > 0 || seat === `${team}-spymaster`;
+  const [starting, setStarting] =
+    useState(false);
 
-    function applyLobby(next: LobbyView) {
-        setLobby((current) => (next.version >= current.version ? next : current));
-    }
+  const [error, setError] =
+    useState<string | null>(null);
 
-    useEffect(() => {
-        const id = setInterval(async () => {
-            const res = await fetch(`/api/rooms/${roomCode}/lobby`, { cache: "no-store" }).catch(() => null);
-            if (res?.ok) {
-                applyLobby(await res.json());
-            } else if (res?.status === 404) {
-                clearInterval(id);
-                router.replace("/");
-            }
-        }, POLL_INTERVAL);
-        return () => clearInterval(id);
-    }, [roomCode, router]);
+  const me = lobby.players.find(
+    (player) => player.id === meId
+  );
 
-    useEffect(() => {
-        if (lobby.status === "playing") {
-            router.push(`/room/${roomCode}/game`);
-        }
-    }, [lobby.status, roomCode, router]);
+  const seat: Seat =
+    me?.seat ?? "spectator";
 
-    async function send(action: string, body?: object): Promise<boolean> {
-        setError(null);
-        const res = await fetch(`/api/rooms/${roomCode}/${action}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body ?? {}),
-        }).catch(() => null);
-        const data = res ? await res.json().catch(() => null) : null;
-        if (!res?.ok || !data) {
-            setError(action === "start" ? wr.errorStart : wr.errorAction);
-            return false;
-        }
-        applyLobby(data);
-        return true;
-    }
+  const isHost =
+    lobby.hostId === meId;
 
-    function pickSeat(next: Seat) {
-        void send("seat", { seat: next });
-    }
+  const others = lobby.players.filter(
+    (player) => player.id !== meId
+  );
 
-    function toggleAi(team: TeamColor) {
-        const aiTeams = lobby.aiTeams.includes(team)
-            ? lobby.aiTeams.filter((t) => t !== team)
-            : [...lobby.aiTeams, team];
-        void send("ai", { aiTeams });
-    }
+  const playersAt = (
+    selectedSeat: Seat
+  ): LobbyPlayer[] =>
+    others
+      .filter(
+        (player) =>
+          player.seat === selectedSeat
+      )
+      .map((player) => ({
+        id: player.userId ?? undefined,
+        name: player.name,
+        avatarUrl: player.avatarUrl,
+      }));
 
-    function shuffleSeats() {
-        void send("shuffle");
-    }
+  const teams = Object.fromEntries(
+    TEAM_COLORS.map((team) => [
+      team,
+      {
+        spymasters: [
+          ...(lobby.aiTeams.includes(team)
+            ? [
+                {
+                  name: AI_PLAYER,
+                },
+              ]
+            : []),
 
-    async function startGame() {
-        setStarting(true);
-        if (!(await send("start"))) {
-            setStarting(false);
-        }
-    }
+          ...playersAt(
+            `${team}-spymaster`
+          ),
+        ],
 
-    return (
-        <section className="page-wide my-4 bg-amber-100 rounded-2xl p-6 shadow-xl">
-            <h2 className="mb-4 font-display text-5xl text-black tracking-wide">{wr.title}</h2>
-            <RoomCode code={roomCode}/>
-            <article className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <TeamPanel team="red" roster={teams.red} seat={seat} playerName={me?.name} onJoin={pickSeat}/>
-                <TeamPanel team="blue" roster={teams.blue} seat={seat} playerName={me?.name} onJoin={pickSeat}/>
-            </article>
-            <aside className={cn("mt-4 rounded-2xl border-2 p-4 text-left", teamStyles.spectator.panel)}>
-                <RoleSection
-                    title={wr.spectators}
-                    team="spectator"
-                    players={namesAt("spectator")}
-                    isYou={seat === "spectator"}
-                    playerName={me?.name}
-                    onJoin={() => pickSeat("spectator")}
-                />
-            </aside>
-            <footer className="mt-8 border-t border-amber-300/60 pt-6">
-                <div className="flex flex-col items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-                    <Leave roomCode={roomCode} className="order-3 lg:order-none lg:justify-self-start"/>
-                    {isHost ? (
-                        <div role="toolbar" className="flex h-11 items-center gap-1 rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-amber-300/70">
-                            <button type="button" className={toolButtonClass} onClick={shuffleSeats}>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
-                                </svg>
-                                <span className="sr-only sm:not-sr-only">{wr.shuffle}</span>
-                            </button>
-                            <span aria-hidden="true" className="mx-1 h-5 w-px bg-amber-300"/>
-                            <span className="hidden px-2 font-agent text-xs uppercase tracking-widest text-amber-900/60 sm:inline">{AI_PLAYER}</span>
-                            {TEAM_COLORS.map((team) => {
-                                const active = lobby.aiTeams.includes(team);
-                                const label = (active ? wr.removeAi : wr.addAiTo + " {team}").replace("{name}", AI_PLAYER).replace("{team}", wr[team]);
-                                return (
-                                    <button
-                                        key={team}
-                                        type="button"
-                                        aria-pressed={active}
-                                        aria-label={label}
-                                        title={label}
-                                        disabled={!active && hasSpymaster(team)}
-                                        onClick={() => toggleAi(team)}
-                                        className={cn(
-                                            "h-9 w-20 rounded-full font-display text-base tracking-widest capitalize transition-colors disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent",
-                                            active ? aiSegmentClass[team].on : aiSegmentClass[team].off,
-                                        )}
-                                    >
-                                        {wr[team]}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    ) : (
-                        <p className="flex h-11 items-center font-agent text-sm text-amber-900/60">
-                            {seat !== "spectator" ? wr.waitingMaster : wr.pickWhileReady}
-                        </p>
-                    )}
-                    {isHost ? (
-                        <Button variant="action" className="order-2 h-11 px-8 py-0 text-xl lg:order-none lg:justify-self-end" disabled={!lobby.canStart || starting} onClick={startGame}>
-                            {wr.play}
-                        </Button>
-                    ) : (
-                        <span aria-hidden="true" className="hidden lg:block"/>
-                    )}
-                </div>
-                <p role={error ? "alert" : undefined} className={cn("mt-3 min-h-4 text-center font-agent text-xs", error ? "text-(--color-brand-red)" : "text-black/45")}>
-                    {error ?? (isHost && !lobby.canStart ? wr.needRoles : "")}
-                </p>
-            </footer>
-        </section>
+        operatives: playersAt(
+          `${team}-operative`
+        ),
+      },
+    ])
+  ) as Teams;
+
+  const hasSpymaster = (
+    team: TeamColor
+  ) =>
+    teams[team].spymasters.length > 0 ||
+    seat === `${team}-spymaster`;
+
+  function applyLobby(next: LobbyView) {
+    setLobby((current) =>
+      next.version >= current.version
+        ? next
+        : current
     );
+  }
+
+  useEffect(() => {
+    const id = setInterval(async () => {
+      const res = await fetch(
+        `/api/rooms/${roomCode}/lobby`,
+        {
+          cache: "no-store",
+        }
+      ).catch(() => null);
+
+      if (res?.ok) {
+        applyLobby(await res.json());
+      } else if (res?.status === 404) {
+        clearInterval(id);
+        router.replace("/");
+      }
+    }, POLL_INTERVAL);
+
+    return () => clearInterval(id);
+  }, [roomCode, router]);
+
+  useEffect(() => {
+    if (lobby.status === "playing") {
+      router.push(
+        `/room/${roomCode}/game`
+      );
+    }
+  }, [
+    lobby.status,
+    roomCode,
+    router,
+  ]);
+
+  async function send(
+    action: string,
+    body?: object
+  ): Promise<boolean> {
+    setError(null);
+
+    const res = await fetch(
+      `/api/rooms/${roomCode}/${action}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body: JSON.stringify(
+          body ?? {}
+        ),
+      }
+    ).catch(() => null);
+
+    const data = res
+      ? await res
+          .json()
+          .catch(() => null)
+      : null;
+
+    if (!res?.ok || !data) {
+      setError(
+        action === "start"
+          ? wr.errorStart
+          : wr.errorAction
+      );
+
+      return false;
+    }
+
+    applyLobby(data);
+
+    return true;
+  }
+
+  function pickSeat(next: Seat) {
+    void send("seat", {
+      seat: next,
+    });
+  }
+
+  function toggleAi(team: TeamColor) {
+    const aiTeams =
+      lobby.aiTeams.includes(team)
+        ? lobby.aiTeams.filter(
+            (currentTeam) =>
+              currentTeam !== team
+          )
+        : [
+            ...lobby.aiTeams,
+            team,
+          ];
+
+    void send("ai", {
+      aiTeams,
+    });
+  }
+
+  function shuffleSeats() {
+    void send("shuffle");
+  }
+
+  async function startGame() {
+    setStarting(true);
+
+    if (!(await send("start"))) {
+      setStarting(false);
+    }
+  }
+
+  return (
+    <section className="page-wide my-4 rounded-2xl bg-amber-100 p-6 shadow-xl">
+      <h2 className="mb-4 font-display text-5xl tracking-wide text-black">
+        {wr.title}
+      </h2>
+
+      <RoomCode code={roomCode} />
+
+      <article className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <TeamPanel
+          team="red"
+          roster={teams.red}
+          seat={seat}
+          playerId={me?.userId ?? undefined}
+          playerName={me?.name}
+          playerAvatarUrl={me?.avatarUrl}
+          onJoin={pickSeat}
+        />
+
+        <TeamPanel
+          team="blue"
+          roster={teams.blue}
+          seat={seat}
+          playerId={me?.userId ?? undefined}
+          playerName={me?.name}
+          playerAvatarUrl={me?.avatarUrl}
+          onJoin={pickSeat}
+        />
+      </article>
+
+      <aside
+        className={cn(
+          "mt-4 rounded-2xl border-2 p-4 text-left",
+          teamStyles.spectator.panel
+        )}
+      >
+        <RoleSection
+          title={wr.spectators}
+          team="spectator"
+          players={playersAt(
+            "spectator"
+          )}
+          isYou={
+            seat === "spectator"
+          }
+          playerId={
+            me?.userId ?? undefined
+          }
+          playerName={me?.name}
+          playerAvatarUrl={
+            me?.avatarUrl
+          }
+          onJoin={() =>
+            pickSeat("spectator")
+          }
+        />
+      </aside>
+
+      <footer className="mt-8 border-t border-amber-300/60 pt-6">
+        <div className="flex flex-col items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+          <Leave
+            roomCode={roomCode}
+            className="order-3 lg:order-none lg:justify-self-start"
+          />
+
+          {isHost ? (
+            <div
+              role="toolbar"
+              className="flex h-11 items-center gap-1 rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-amber-300/70"
+            >
+              <button
+                type="button"
+                className={toolButtonClass}
+                onClick={shuffleSeats}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                </svg>
+
+                <span className="sr-only sm:not-sr-only">
+                  {wr.shuffle}
+                </span>
+              </button>
+
+              <span
+                aria-hidden="true"
+                className="mx-1 h-5 w-px bg-amber-300"
+              />
+
+              <span className="hidden px-2 font-agent text-xs uppercase tracking-widest text-amber-900/60 sm:inline">
+                {AI_PLAYER}
+              </span>
+
+              {TEAM_COLORS.map(
+                (team) => {
+                  const active =
+                    lobby.aiTeams.includes(
+                      team
+                    );
+
+                  const label = (
+                    active
+                      ? wr.removeAi
+                      : wr.addAiTo +
+                        " {team}"
+                  )
+                    .replace(
+                      "{name}",
+                      AI_PLAYER
+                    )
+                    .replace(
+                      "{team}",
+                      wr[team]
+                    );
+
+                  return (
+                    <button
+                      key={team}
+                      type="button"
+                      aria-pressed={
+                        active
+                      }
+                      aria-label={
+                        label
+                      }
+                      title={label}
+                      disabled={
+                        !active &&
+                        hasSpymaster(
+                          team
+                        )
+                      }
+                      onClick={() =>
+                        toggleAi(
+                          team
+                        )
+                      }
+                      className={cn(
+                        "h-9 w-20 rounded-full font-display text-base tracking-widest capitalize transition-colors disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent",
+                        active
+                          ? aiSegmentClass[
+                              team
+                            ].on
+                          : aiSegmentClass[
+                              team
+                            ].off
+                      )}
+                    >
+                      {wr[team]}
+                    </button>
+                  );
+                }
+              )}
+            </div>
+          ) : (
+            <p className="flex h-11 items-center font-agent text-sm text-amber-900/60">
+              {seat !==
+              "spectator"
+                ? wr.waitingMaster
+                : wr.pickWhileReady}
+            </p>
+          )}
+
+          {isHost ? (
+            <Button
+              variant="action"
+              className="order-2 h-11 px-8 py-0 text-xl lg:order-none lg:justify-self-end"
+              disabled={
+                !lobby.canStart ||
+                starting
+              }
+              onClick={startGame}
+            >
+              {wr.play}
+            </Button>
+          ) : (
+            <span
+              aria-hidden="true"
+              className="hidden lg:block"
+            />
+          )}
+        </div>
+
+        <p
+          role={
+            error
+              ? "alert"
+              : undefined
+          }
+          className={cn(
+            "mt-3 min-h-4 text-center font-agent text-xs",
+            error
+              ? "text-(--color-brand-red)"
+              : "text-black/45"
+          )}
+        >
+          {error ??
+            (isHost &&
+            !lobby.canStart
+              ? wr.needRoles
+              : "")}
+        </p>
+      </footer>
+    </section>
+  );
 }
