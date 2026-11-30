@@ -90,6 +90,9 @@
     "teamForfeit": "Team {team} has no players left in a role, it forfeits",
     "leave": "Leave",
     "leaveConfirm": "Leave the game?",
+    "turn": "Turn",
+    "turnSpymaster": "Spymaster",
+    "yourTurn": "Your turn!",
     "wordDiscovered": "The word {word} has been discovered",
     "close": "Close",
     "chat": {
