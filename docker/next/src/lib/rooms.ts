@@ -71,27 +71,66 @@ export async function currentSeat(room: Game): Promise<Seat> {
 
 type LobbyAction = (room: Game, player: SessionPlayer) => void | Promise<void>;
 
-export async function lobbyRoute(code: string, action: LobbyAction, { hostOnly = false } = {}) {
+export async function lobbyRoute(
+	code: string,
+	action: LobbyAction,
+	{ hostOnly = false } = {}
+) {
 	const room = getRoom(code);
+
 	if (!room) {
-		return NextResponse.json({ error: "Room not found" }, { status: 404 });
+		return NextResponse.json(
+			{ error: "Room not found" },
+			{ status: 404 }
+		);
 	}
+
 	try {
 		const player = await requirePlayer();
+
 		if (!room.players.has(player.id)) {
-			throw new GameError("Not in this room", 403);
+			throw new GameError(
+				"Not in this room",
+				403
+			);
 		}
-		if (hostOnly && !room.isHost(player.id)) {
-			throw new GameError("Only the host can do this", 403);
+		room.join(player);
+
+		if (
+			hostOnly &&
+			!room.isHost(player.id)
+		) {
+			throw new GameError(
+				"Only the host can do this",
+				403
+			);
 		}
+
 		await action(room, player);
+
 		// TODO: Send the lobby through the realtime service instead of polling
-		return NextResponse.json(room.lobbyView());
+		return NextResponse.json(
+			room.lobbyView()
+		);
 	} catch (error) {
-		if (error instanceof GameError || error instanceof PlayerError) {
-			log.info({ service: "game", msg: "lobby action refused", room_code: room.code, reason: error.message, status: error.status });
-			return NextResponse.json({ error: error.message }, { status: error.status });
+		if (
+			error instanceof GameError ||
+			error instanceof PlayerError
+		) {
+			log.info({
+				service: "game",
+				msg: "lobby action refused",
+				room_code: room.code,
+				reason: error.message,
+				status: error.status,
+			});
+
+			return NextResponse.json(
+				{ error: error.message },
+				{ status: error.status }
+			);
 		}
+
 		throw error;
 	}
 }

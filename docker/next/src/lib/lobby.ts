@@ -2,9 +2,15 @@ import type { CardColor } from "@/lib/words";
 
 export type TeamColor = "red" | "blue";
 
+export type LobbyPlayer = {
+	id?: number;
+	name: string;
+	avatarUrl?: string | null;
+};
+
 export type TeamRoster = {
-	spymasters: string[];
-	operatives: string[];
+	spymasters: LobbyPlayer[];
+	operatives: LobbyPlayer[];
 };
 
 export type Teams = Record<TeamColor, TeamRoster>;
@@ -24,21 +30,51 @@ export type Position = "spymaster" | "operative";
 
 export type Seat = `${TeamColor}-${Position}` | "spectator";
 
-const SEATS: Seat[] = ["red-spymaster", "red-operative", "blue-spymaster", "blue-operative", "spectator"];
+const SEATS: Seat[] = [
+	"red-spymaster",
+	"red-operative",
+	"blue-spymaster",
+	"blue-operative",
+	"spectator",
+];
 
 export function parseSeat(value?: string | null): Seat {
-	return SEATS.includes(value as Seat) ? (value as Seat) : "spectator";
+	return SEATS.includes(value as Seat)
+		? (value as Seat)
+		: "spectator";
 }
 
-export function seatBoard(seat: Seat): { type: "agent" | "spymaster" | "spectator"; team: Side } {
+export function seatBoard(
+	seat: Seat
+): {
+	type: "agent" | "spymaster" | "spectator";
+	team: Side;
+} {
 	if (seat === "spectator") {
-		return { type: "spectator", team: "spectator" };
+		return {
+			type: "spectator",
+			team: "spectator",
+		};
 	}
-	const [team, position] = seat.split("-") as [TeamColor, Position];
-	return { type: position === "spymaster" ? "spymaster" : "agent", team };
+
+	const [team, position] = seat.split("-") as [
+		TeamColor,
+		Position,
+	];
+
+	return {
+		type: position === "spymaster"
+			? "spymaster"
+			: "agent",
+		team,
+	};
 }
 
-export const ROLES: Role[] = ["game_master", "player", "spectator"];
+export const ROLES: Role[] = [
+	"game_master",
+	"player",
+	"spectator",
+];
 
 export type Language = "en" | "fr" | "es";
 
@@ -50,31 +86,60 @@ export const LANGUAGE_FLAGS: Record<string, Language> = {
 };
 
 // No 0/O or 1/I/L so the code is easy to read out loud
-const ROOM_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const ROOM_CODE_ALPHABET =
+	"ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
 export const ROOM_CODE_LENGTH = 6;
 
 export const GUEST_NAME_MAX = 16;
 
 export function generateRoomCode(): string {
-	const bytes = crypto.getRandomValues(new Uint8Array(ROOM_CODE_LENGTH));
-	return Array.from(bytes, (b) => ROOM_CODE_ALPHABET[b % ROOM_CODE_ALPHABET.length]).join("");
+	const bytes = crypto.getRandomValues(
+		new Uint8Array(ROOM_CODE_LENGTH)
+	);
+
+	return Array.from(
+		bytes,
+		(b) =>
+			ROOM_CODE_ALPHABET[
+				b % ROOM_CODE_ALPHABET.length
+			]
+	).join("");
 }
 
-export const teamStyles: Record<Side, { panel: string; label: string; slot: string }> = {
+export const teamStyles: Record<
+	Side,
+	{
+		panel: string;
+		label: string;
+		slot: string;
+	}
+> = {
 	red: {
-		panel: "border-(--color-brand-red)/30 bg-(--color-brand-red)/5",
-		label: "text-(--color-brand-red)",
-		slot: "border-(--color-brand-red)/40 text-(--color-brand-red)/60 hover:bg-(--color-brand-red)/10",
+		panel:
+			"border-(--color-brand-red)/30 bg-(--color-brand-red)/5",
+		label:
+			"text-(--color-brand-red)",
+		slot:
+			"border-(--color-brand-red)/40 text-(--color-brand-red)/60 hover:bg-(--color-brand-red)/10",
 	},
+
 	blue: {
-		panel: "border-(--color-brand-blue)/30 bg-(--color-brand-blue)/5",
-		label: "text-(--color-brand-blue)",
-		slot: "border-(--color-brand-blue)/40 text-(--color-brand-blue)/60 hover:bg-(--color-brand-blue)/10",
+		panel:
+			"border-(--color-brand-blue)/30 bg-(--color-brand-blue)/5",
+		label:
+			"text-(--color-brand-blue)",
+		slot:
+			"border-(--color-brand-blue)/40 text-(--color-brand-blue)/60 hover:bg-(--color-brand-blue)/10",
 	},
+
 	spectator: {
-		panel: "border-amber-400/40 bg-amber-200/30",
-		label: "text-amber-800",
-		slot: "border-amber-500/40 text-amber-700/60 hover:bg-amber-500/10",
+		panel:
+			"border-amber-400/40 bg-amber-200/30",
+		label:
+			"text-amber-800",
+		slot:
+			"border-amber-500/40 text-amber-700/60 hover:bg-amber-500/10",
 	},
 };
 
@@ -87,34 +152,89 @@ export const cardColorClasses: Record<CardColor, string> = {
 
 function shuffle<T>(items: T[]): T[] {
 	const copy = [...items];
+
 	for (let i = copy.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[copy[i], copy[j]] = [copy[j], copy[i]];
+		const j = Math.floor(
+			Math.random() * (i + 1)
+		);
+
+		[copy[i], copy[j]] = [
+			copy[j],
+			copy[i],
+		];
 	}
+
 	return copy;
 }
 
 export type ShuffledLobby<P> = {
-	teams: Record<TeamColor, { spymasters: P[]; operatives: P[] }>;
+	teams: Record<
+		TeamColor,
+		{
+			spymasters: P[];
+			operatives: P[];
+		}
+	>;
 	aiTeams: TeamColor[];
 };
 
-export function shuffleLobby<P>(players: P[], aiCount: number): ShuffledLobby<P> {
+export function shuffleLobby<P>(
+	players: P[],
+	aiCount: number
+): ShuffledLobby<P> {
 	const pool = shuffle(players);
-	const aiTeams = shuffle(TEAM_COLORS).slice(0, Math.min(aiCount, TEAM_COLORS.length));
+
+	const aiTeams = shuffle(TEAM_COLORS).slice(
+		0,
+		Math.min(
+			aiCount,
+			TEAM_COLORS.length
+		)
+	);
+
 	const teams: ShuffledLobby<P>["teams"] = {
-		red: { spymasters: [], operatives: [] },
-		blue: { spymasters: [], operatives: [] },
+		red: {
+			spymasters: [],
+			operatives: [],
+		},
+
+		blue: {
+			spymasters: [],
+			operatives: [],
+		},
 	};
+
 	for (const team of shuffle(TEAM_COLORS)) {
-		if (!aiTeams.includes(team) && pool.length > 0) {
-			teams[team].spymasters.push(pool.pop()!);
+		if (
+			!aiTeams.includes(team) &&
+			pool.length > 0
+		) {
+			teams[team].spymasters.push(
+				pool.pop()!
+			);
 		}
 	}
-	const size = (team: TeamColor) => teams[team].spymasters.length + teams[team].operatives.length;
+
+	const size = (team: TeamColor) =>
+		teams[team].spymasters.length +
+		teams[team].operatives.length;
+
 	for (const player of pool) {
-		const [first, second] = shuffle(TEAM_COLORS);
-		teams[size(second) < size(first) ? second : first].operatives.push(player);
+		const [first, second] =
+			shuffle(TEAM_COLORS);
+
+		teams[
+			size(second) < size(first)
+				? second
+				: first
+		].operatives.push(player);
 	}
-	return { teams, aiTeams: TEAM_COLORS.filter((team) => aiTeams.includes(team)) };
+
+	return {
+		teams,
+
+		aiTeams: TEAM_COLORS.filter(
+			(team) => aiTeams.includes(team)
+		),
+	};
 }
