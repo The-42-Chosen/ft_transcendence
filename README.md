@@ -494,6 +494,9 @@ Implementation of Next, Next-dev and Tailwind. In charge of front and game compo
 
 ### Salomé Brochard
 
+Implemented Tor to enable gameplay across multiple devices not on the same network, which, among other things, allows for playing on mobile phones. Set up the site's translation system and developed the front-end for the login, registration, and friends pages.
+
+**Challenges**: Not being familiar with Tor, I had to do a lot of research to understand the concept of "The Onion Router." I also explored web development from scratch, which meant learning entirely new programming languages.
 
 ### Florent Motte
 
