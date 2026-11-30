@@ -498,6 +498,10 @@ Implementation of Next, Next-dev and Tailwind. In charge of front and game compo
 
 ### Guillaume Pollastri
 
+Implemented the authentification and user management system, including (registration, login, logout, profile editing, avatar upload and persistence).
+I also worked on integrating user information and avatars throughout the application, especially in the navigation bar, waiting room, and game interface.
+
+**Challenges**:
 
 ### Salomé Brochard
 
