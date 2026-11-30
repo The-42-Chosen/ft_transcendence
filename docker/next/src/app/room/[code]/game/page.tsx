@@ -6,7 +6,6 @@ import Chat from '@/components/reusables/Chat';
 import { ClueProvider } from '@/components/reusables/ClueContext';
 import GameOverModal from '@/components/reusables/GameOverModal';
 import GameOverSetup from '@/components/reusables/GameOverSetup';
-import Leave from '@/components/reusables/Leave';
 import TeamPanelSide from '@/components/commons/TeamPanelSide';
 import { audienceOf } from '@/lib/game';
 import { seatBoard } from '@/lib/lobby';
@@ -42,11 +41,8 @@ export default async function GamePage({ params }: Parameters) {
             players={players}
             aiTeams={aiTeams}
           />
-          <Board type={board.type} team={board.team} words={room.words} colors={room.colors}/>
+          <Board roomCode={room.code} type={board.type} team={board.team} words={room.words} colors={room.colors}/>
           <Chat className="xl:w-80 xl:shrink-0"/>
-        </div>
-        <div className="mb-4 flex justify-center">
-          <Leave roomCode={room.code}/>
         </div>
         <GameOverSetup/>
         <GameOverModal words={room.words}/>
