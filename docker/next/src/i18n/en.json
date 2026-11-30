@@ -107,7 +107,10 @@
       "tabRoom": "General",
       "tabSpymasters": "Spymasters",
       "readOnly": "Spymasters can't talk to their operatives",
-      "unread": "{count} new messages"
+      "unread": "{count} new messages",
+      "playerLeft": "{username} ({role} team {team}) has left the Game",
+      "roleSpymaster": "Spymaster",
+      "roleOperative": "Operative"
     }
   },
   "footer": {

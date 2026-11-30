@@ -16,6 +16,7 @@ type ChatMessage = {
   seat: string;
   text: string;
   at: number;
+  event?: "left";
 };
 
 const CHAT_MAX_LENGTH = 200;
@@ -54,6 +55,14 @@ export default function Chat({ className }: ChatProps) {
   const activeRef = useRef(active);
   const stickRef = useRef(true);
   const inputId = useId();
+
+  function leftText({ name, seat }: ChatMessage): string {
+    const [team, position] = seat.split("-");
+    return c.playerLeft
+      .replace("{role}", position === "spymaster" ? c.roleSpymaster : c.roleOperative)
+      .replace("{team}", team === "red" ? t.waitingRoom.red : t.waitingRoom.blue)
+      .replace("{username}", () => name);
+  }
 
   const readOnly = active === "room" && isSpymaster;
   const canWrite = Boolean(socket && playerId) && !readOnly;
@@ -155,15 +164,21 @@ export default function Chat({ className }: ChatProps) {
           {shown.length === 0 ? (
             <li className="m-auto text-sm text-amber-900/40">{c.empty}</li>
           ) : (
-            shown.map((message) => (
-              <li key={message.id} className="break-words text-sm text-amber-950">
-                <span className={cn("font-semibold", seatColor(message.seat))}>
-                  {message.playerId === playerId ? c.you : message.name}
-                </span>
-                {" : "}
-                {message.text}
-              </li>
-            ))
+            shown.map((message) =>
+              message.event === "left" ? (
+                <li key={message.id} className="break-words text-sm font-bold text-orange-700">
+                  {leftText(message)}
+                </li>
+              ) : (
+                <li key={message.id} className="break-words text-sm text-amber-950">
+                  <span className={cn("font-semibold", seatColor(message.seat))}>
+                    {message.playerId === playerId ? c.you : message.name}
+                  </span>
+                  {" : "}
+                  {message.text}
+                </li>
+              )
+            )
           )}
         </ul>
       </div>

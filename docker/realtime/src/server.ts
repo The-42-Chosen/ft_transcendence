@@ -113,7 +113,7 @@ function verifyToken(token: unknown): Claims | null {
 
 const CHAT_MAX_LENGTH = 200;
 const CHAT_NAME_MAX = 32;
-const CHAT_HISTORY = 50;
+const LEAVE_DELAY = 1_000;
 
 type ChatChannel = "room" | "spymasters";
 const CHAT_CHANNELS: ChatChannel[] = ["room", "spymasters"];
@@ -126,9 +126,11 @@ type ChatMessage = {
   seat: string;
   text: string;
   at: number;
+  event?: "left";
 };
 
 const chatHistory = new Map<string, ChatMessage[]>();
+const pendingLeaves = new Map<string, NodeJS.Timeout>();
 
 function chatChannel(code: string, chat: ChatChannel): string {
   return `${code.trim().toUpperCase()}:chat:${chat}`;
@@ -144,6 +146,48 @@ function canReadChat(chat: ChatChannel, seat: string): boolean {
 
 function canWriteChat(chat: ChatChannel, seat: string): boolean {
   return (chat === "spymasters") === (audienceOf(seat) === "spymaster");
+}
+
+function postChat(code: string, message: ChatMessage) {
+  const target = chatChannel(code, message.channel);
+  const history = chatHistory.get(target) ?? [];
+  history.push(message);
+  chatHistory.set(target, history.slice(-CHAT_HISTORY));
+
+  io.to(target).emit("chat", message);
+}
+
+function cleanChatName(name: string | null): string {
+  return name?.trim().slice(0, CHAT_NAME_MAX) || "Anonymous";
+}
+
+function isConnected(code: string, playerId: string): boolean {
+  const ids = io.sockets.adapter.rooms.get(chatChannel(code, "room")) ?? new Set<string>();
+  return [...ids].some((id) => (io.sockets.sockets.get(id)?.data.claims as Claims | undefined)?.playerId === playerId);
+}
+
+function announceLeave({ code, playerId, name, seat }: Claims) {
+  if (!playerId || seat === "spectator" || isConnected(code, playerId)) {
+    return;
+  }
+  const key = `${code}:${playerId}`;
+  clearTimeout(pendingLeaves.get(key));
+  pendingLeaves.set(key, setTimeout(() => {
+    pendingLeaves.delete(key);
+    if (isConnected(code, playerId) || !io.sockets.adapter.rooms.get(chatChannel(code, "room"))?.size) {
+      return;
+    }
+    postChat(code, {
+      id: randomUUID(),
+      channel: "room",
+      playerId,
+      name: cleanChatName(name),
+      seat,
+      text: "",
+      at: Date.now(),
+      event: "left",
+    });
+  }, LEAVE_DELAY));
 }
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
@@ -265,6 +309,7 @@ io.use((socket, next) => {
 io.on("connection", (socket) => {
   const { code, playerId, name, seat } = socket.data.claims as Claims;
   socket.join(channel(code, audienceOf(seat)));
+  clearTimeout(pendingLeaves.get(`${code}:${playerId}`));
 
   for (const chat of CHAT_CHANNELS) {
     if (canReadChat(chat, seat)) {
@@ -291,24 +336,16 @@ io.on("connection", (socket) => {
     if (!cleanText) {
       return;
     }
-    const cleanName = name?.trim().slice(0, CHAT_NAME_MAX) || "Anonymous";
 
-    const message: ChatMessage = {
+    postChat(code, {
       id: randomUUID(),
       channel: chat,
       playerId,
-      name: cleanName,
+      name: cleanChatName(name),
       seat,
       text: cleanText,
       at: Date.now(),
-    };
-
-    const target = chatChannel(code, chat);
-    const history = chatHistory.get(target) ?? [];
-    history.push(message);
-    chatHistory.set(target, history.slice(-CHAT_HISTORY));
-
-    io.to(target).emit("chat", message);
+    });
   });
 
   socket.on("disconnect", () => {
@@ -317,6 +354,7 @@ io.on("connection", (socket) => {
         chatHistory.delete(chatChannel(code, chat));
       }
     }
+    announceLeave(socket.data.claims as Claims);
   });
 });
 
