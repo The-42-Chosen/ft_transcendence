@@ -16,7 +16,7 @@ type Parameters = {
 // Always on one line: when the board is narrow the controls get compact instead of stacking.
 // Every control has the same height so that nothing moves when the turn changes.
 export default function BoardFooter({ roomCode, type, team }: Parameters) {
-	const { clue, turn, revealed } = useClue();
+	const { seat, clue, turn, revealed } = useClue();
 	const { t } = useLanguage();
 	const g = t.game;
 	const wr = t.waitingRoom;
@@ -36,6 +36,8 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 			<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 @2xl:gap-4">
 				<Leave
 					roomCode={roomCode}
+					seat={seat}
+					gameOver={revealed !== null}
 					className="justify-self-start px-3 @2xl:px-5"
 					labelClassName="sr-only @2xl:not-sr-only"
 				/>
