@@ -26,6 +26,7 @@ export type GameView = {
 	remaining: Record<TeamColor, number>;
 	gameOver: boolean;
 	winner: TeamColor | null;
+	forfeit: TeamColor | null;
 };
 
 export type LobbyMember = {
@@ -62,6 +63,7 @@ export class Game {
 	clue: Clue | null = null;
 	version = 0;
 	startedAt: number | null = null;
+	forfeit: TeamColor | null = null;
 	lobbyVersion = 0;
 	hostId: string | null = null;
 	players = new Map<string, LobbyMember>();
@@ -102,6 +104,21 @@ export class Game {
 			this.hostId = this.players.keys().next().value ?? null;
 		}
 		this.lobbyVersion++;
+		this.checkForfeit();
+	}
+
+	// A team without spymaster or without operative during the game loose
+	private checkForfeit() {
+		if (this.status !== "playing" || this.isOver()) {
+			return;
+		}
+		const team = TEAM_COLORS.find((t) =>
+			(!this.aiTeams.includes(t) && this.membersAt(`${t}-spymaster`).length === 0)
+			|| this.membersAt(`${t}-operative`).length === 0);
+		if (team) {
+			this.forfeit = team;
+			this.version++;
+		}
 	}
 
 	setSeat(playerId: string, seat: Seat) {
@@ -187,6 +204,7 @@ export class Game {
 		this.colors = pickCardColors();
 		this.found = this.words.map(() => false);
 		this.lastFound = null;
+		this.forfeit = null;
 		this.startedAt = Date.now();
 		this.lineup = [...this.players.values()].filter((m) => m.seat !== "spectator").map((m) => ({ ...m }));
 		// The team with 9 cards starts
@@ -264,12 +282,15 @@ export class Game {
 	}
 
 	isOver(): boolean {
-		return this.status === "playing" && (this.assassinFound() || this.remaining("red") === 0 || this.remaining("blue") === 0);
+		return this.status === "playing" && (this.forfeit !== null || this.assassinFound() || this.remaining("red") === 0 || this.remaining("blue") === 0);
 	}
 
 	winner(): TeamColor | null {
 		if (!this.isOver()) {
 			return null;
+		}
+		if (this.forfeit) {
+			return this.forfeit === "red" ? "blue" : "red";
 		}
 		if (this.remaining("red") === 0) {
 			return "red";
@@ -295,6 +316,7 @@ export class Game {
 			remaining: { red: this.remaining("red"), blue: this.remaining("blue") },
 			gameOver: over,
 			winner: this.winner(),
+			forfeit: this.forfeit,
 		};
 	}
 
