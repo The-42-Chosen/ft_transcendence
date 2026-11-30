@@ -174,6 +174,7 @@ export async function getPlayer(): Promise<SessionPlayer | null> {
 	if (user) {
 		return {
 			id: accountId(user.id),
+			userId: user.id,
 			name: user.displayName || user.username,
 			avatarUrl: user.avatarUrl ?? null,
 			guest: false,
