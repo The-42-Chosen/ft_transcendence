@@ -3,7 +3,9 @@
 import Image from "next/image";
 
 import { useClue } from "@/components/reusables/ClueContext";
-import Avatar from "@/app/components/User/Avatar";
+import Avatar, {
+  getAvatarColor,
+} from "@/app/components/User/Avatar";
 
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/cn";
@@ -63,9 +65,11 @@ function PlayerChip({
           size={32}
         />
       ) : (
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-500 text-xs font-semibold text-white">
-          {name.slice(0, 2).toUpperCase()}
-        </div>
+		<div
+		  className={`flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white ${getAvatarColor(name)}`}
+		>
+		  {name.slice(0, 2).toUpperCase()}
+		</div>
       )}
 
       <span
