@@ -90,6 +90,9 @@
     "teamForfeit": "L'équipe {team} n'a plus de joueur à un poste, elle déclare forfait",
     "leave": "Quitter",
     "leaveConfirm": "Quitter la partie ?",
+    "turn": "Tour",
+    "turnSpymaster": "Maître-espion",
+    "yourTurn": "À vous !",
     "wordDiscovered": "Le mot {word} a été découvert",
     "close": "Fermer",
     "chat": {

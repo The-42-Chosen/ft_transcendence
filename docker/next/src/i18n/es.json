@@ -90,6 +90,9 @@
     "teamForfeit": "El equipo {team} se quedó sin jugador en un puesto, pierde por abandono",
     "leave": "Salir",
     "leaveConfirm": "¿Salir de la partida?",
+    "turn": "Turno",
+    "turnSpymaster": "Espía maestro",
+    "yourTurn": "¡Tu turno!",
     "wordDiscovered": "La palabra {word} ha sido descubierta",
     "close": "Cerrar",
     "chat": {
