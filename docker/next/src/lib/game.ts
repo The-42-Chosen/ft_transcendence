@@ -334,16 +334,6 @@ export class Game {
 			hostId:
 				this.hostId,
 
-			/*
-			 * On transmet :
-			 *
-			 * id
-			 * → identifiant opaque du lobby
-			 *
-			 * userId
-			 * → véritable User.id de PostgreSQL
-			 * → utilisé pour /api/users/<userId>/avatar
-			 */
 			players: [
 				...this.players.values(),
 			].map(
