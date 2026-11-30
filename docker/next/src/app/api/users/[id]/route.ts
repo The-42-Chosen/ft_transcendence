@@ -6,7 +6,15 @@ import { log } from "@/lib/log";
 
 const updateUserSchema = z.object({
   email: z.email().optional(),
-  username: z.string().min(3).optional(),
+  username: z
+  .string()
+  .min(3)
+  .max(20)
+  .regex(
+    /^[a-zA-Z0-9_-]+$/,
+    "Username can only contain letters, numbers, _ and -"
+  )
+  .optional(),
   displayName: z.string().nullable().optional(),
   bio: z.string().nullable().optional(),
 }).strict();
@@ -146,8 +154,7 @@ export async function PATCH(
 
     // A change revokes every existing token by modifying its sessionVersion.
     const identifierChanged =
-      (parsed.data.email !== undefined && parsed.data.email !== currentUser.email) ||
-      (parsed.data.username !== undefined && parsed.data.username !== currentUser.username);
+      (parsed.data.email !== undefined && parsed.data.email !== currentUser.email);
 
     const updatePayload = identifierChanged
       ? { ...parsed.data, sessionVersion: (currentUser.sessionVersion ?? 0) + 1 }

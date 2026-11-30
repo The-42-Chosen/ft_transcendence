@@ -169,7 +169,10 @@ export default function EditProfileForm({
             label={t.editProfile.username}
             type="text"
             value={username}
+            minLength={3}
             maxLength={15}
+            pattern="[A-Za-z0-9_-]+"
+            title="Username can only contain letters, numbers, _ and -"
             onChange={(event) => setUsername(event.target.value)}
           />
 
