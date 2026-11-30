@@ -5,9 +5,9 @@ import { Bebas_Neue, Manrope, Special_Elite } from "next/font/google";
 import { LanguageProvider, type Language } from "@/i18n/LanguageContext";
 import "./globals.css";
 
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" });
-const specialElite = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--font-special-elite" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas", preload: false });
+const specialElite = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--font-special-elite", preload: false });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", preload: false });
 
 export const metadata: Metadata = {
   title: "Transcendence",
