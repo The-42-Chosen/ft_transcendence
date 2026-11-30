@@ -102,8 +102,24 @@ down: storage
 
 re: fclean up
 
+# TEMPORARY BUILD_SERVICES FOR ERROR MESSAGES
+BUILD_SERVICES := postgres prisma-migrate nginx tor next realtime ia
+
+# TEMPORARY PRINT MY MESSAGES FOR DISCOVERING ISSUES
 build: storage
-	$(DC) build
+	$(DC) build || { \
+		missing=$$(for s in $(BUILD_SERVICES); do \
+			podman image exists $(PROJECT)_$$s || printf '%s ' $$s; done); \
+		printf '\033[1;43mBuild echoue (reseau ?)%s : seconde passe dans 5 s, image par image\033[0m\n' \
+			"$${missing:+ - image(s) non construite(s) : $${missing% }}"; \
+		sleep 5; \
+		for s in $(BUILD_SERVICES); do \
+			$(DC) build $$s || { \
+				printf '\033[1;101mErreur : build de l image "%s" en echec, voir les lignes juste au-dessus\033[0m\n' "$$s"; \
+				exit 1; \
+			}; \
+		done; \
+	}
 
 pull: storage
 	$(DC) pull
@@ -203,6 +219,19 @@ prisma-status:
 prisma: prisma-emit prisma-migrate
 
 
+# TEMPORARY TO CHECK THE DOCKER HUB LIMITS
+rate:
+	@T=$$(curl -s --max-time 15 "https://auth.docker.io/token?service=registry.docker.io&scope=repository:ratelimitpreview/test:pull" \
+		| sed -n 's/.*"token":"\([^"]*\)".*/\1/p'); \
+	[ -n "$$T" ] || { printf '\033[1;101mErreur : jeton Docker Hub non obtenu (reseau ?)\033[0m\n'; exit 1; }; \
+	H=$$(curl -s --max-time 15 --head -H "Authorization: Bearer $$T" \
+		https://registry-1.docker.io/v2/ratelimitpreview/test/manifests/latest); \
+	limit=$$(printf '%s' "$$H" | tr -d '\r' | sed -n 's/^ratelimit-limit: \([0-9]*\).*/\1/p'); \
+	left=$$(printf '%s' "$$H" | tr -d '\r' | sed -n 's/^ratelimit-remaining: \([0-9]*\).*/\1/p'); \
+	ip=$$(printf '%s' "$$H" | tr -d '\r' | sed -n 's/^docker-ratelimit-source: //p'); \
+	[ -n "$$left" ] || { printf '\033[1;101mErreur : pas d en-tete ratelimit dans la reponse de Docker Hub\033[0m\n'; exit 1; }; \
+	printf '\033[1;42mDocker Hub : %s telechargements restants sur %s par heure (IP %s)\033[0m\n' "$$left" "$$limit" "$$ip"
+
 .PHONY: storage check_env auth_secret up down re build pull logs ps clean fclean info \
         next-shell next-logs dev dev-logs dev-down next-reload \
-        crisis crisis-restore kibana_encryption_key tor-url
+        crisis crisis-restore kibana_encryption_key tor-url rate
