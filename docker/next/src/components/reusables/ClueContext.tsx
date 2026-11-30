@@ -32,6 +32,7 @@ type ClueContextValue = {
   lastFound: number | null;
   revealed: CardColor[] | null;
   winner: TeamTurn | null;
+  forfeit: TeamTurn | null;
   connected: boolean;
   socket: Socket | null;
   playerId: string | null;
@@ -75,6 +76,7 @@ export function ClueProvider({ children, roomCode, seat, initialState }: CluePro
     lastFound: state.lastFound,
     revealed: state.gameOver ? (state.cards as CardColor[]) : null,
     winner: state.winner,
+    forfeit: state.forfeit,
     connected,
     socket,
     playerId,

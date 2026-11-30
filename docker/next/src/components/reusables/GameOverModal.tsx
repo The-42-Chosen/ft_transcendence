@@ -11,7 +11,7 @@ type Parameters = {
 };
 
 export default function GameOverModal({ words }: Parameters) {
-  const { revealed, found, lastFound, winner } = useClue();
+  const { revealed, found, lastFound, winner, forfeit } = useClue();
   const { t } = useLanguage();
   const g = t.game;
   const [closed, setClosed] = useState(false);
@@ -22,12 +22,15 @@ export default function GameOverModal({ words }: Parameters) {
 
   const assassinFound = revealed.some((color, i) => color === "assassin" && found[i]);
   const lastWord = lastFound !== null ? words[lastFound]?.toUpperCase() : null;
+  const subtitle = forfeit
+    ? g.teamForfeit.replace("{team}", t.waitingRoom[forfeit])
+    : assassinFound ? g.assassinFound : g.allWordsRevealed;
 
   return (
     <Modal
       title={g.gameOverTitle}
-      subtitle={assassinFound ? g.assassinFound : g.allWordsRevealed}
-      content={lastWord ? g.wordDiscovered.replace("{word}", lastWord) : ""}
+      subtitle={subtitle}
+      content={lastWord && !forfeit ? g.wordDiscovered.replace("{word}", lastWord) : ""}
       bContent={g.close}
       onClose={() => setClosed(true)}
     >
