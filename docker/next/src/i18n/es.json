@@ -110,7 +110,9 @@
       "unread": "{count} mensajes nuevos",
       "playerLeft": "{role} {username}\nha abandonado la partida",
       "roleSpymaster": "Espía Maestro",
-      "roleOperative": "Agente"
+      "roleOperative": "Agente",
+      "playerRenamed": "ha cambiado de nombre",
+      "renamedTo": "ahora llamado"
     }
   },
   "footer": {

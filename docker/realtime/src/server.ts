@@ -126,7 +126,9 @@ type ChatMessage = {
   seat: string;
   text: string;
   at: number;
-  event?: "left";
+  // System notices: no text, the client writes them in the player's language
+  event?: "left" | "renamed";
+  oldName?: string;
 };
 
 const chatHistory = new Map<string, ChatMessage[]>();
@@ -160,8 +162,9 @@ function cleanChatName(name: string | null): string {
   return name?.trim().slice(0, CHAT_NAME_MAX) || "Anonymous";
 }
 
-// Sent by Next (POST /lobby with left) when a player presses "Leave", never on a simple disconnection
-function announceLeave(code: string, { playerId, name, seat }: LeftPlayer) {
+// Sent by Next (POST /lobby): "left" when a player presses "Leave", never on a simple disconnection,
+// "renamed" when a player with an account changes their display name during the game
+function announce(code: string, event: "left" | "renamed", { playerId, name, seat }: LeftPlayer, oldName?: string) {
   postChat(code, {
     id: randomUUID(),
     channel: "room",
@@ -170,7 +173,8 @@ function announceLeave(code: string, { playerId, name, seat }: LeftPlayer) {
     seat,
     text: "",
     at: Date.now(),
-    event: "left",
+    event,
+    ...(oldName !== undefined && { oldName: cleanChatName(oldName) }),
   });
 }
 
@@ -195,7 +199,14 @@ type LobbyBody = {
   code: string;
   lobby: { version: number; players: { id: string; name: string }[] };
   left?: LeftPlayer;
+  renamed?: RenamedPlayer;
 };
+
+type RenamedPlayer = LeftPlayer & { oldName: string };
+
+function isRenamedPlayer(renamed: unknown): renamed is RenamedPlayer {
+  return isLeftPlayer(renamed) && typeof (renamed as Partial<RenamedPlayer>).oldName === "string";
+}
 
 function isLeftPlayer(left: unknown): left is LeftPlayer {
   const { playerId, name, seat } = (left ?? {}) as Partial<LeftPlayer>;
@@ -203,9 +214,10 @@ function isLeftPlayer(left: unknown): left is LeftPlayer {
 }
 
 function isLobbyBody(body: unknown): body is LobbyBody {
-  const { code, lobby, left } = (body ?? {}) as Partial<LobbyBody>;
+  const { code, lobby, left, renamed } = (body ?? {}) as Partial<LobbyBody>;
   return typeof code === "string" && typeof lobby?.version === "number" && Array.isArray(lobby?.players)
-    && (left === undefined || isLeftPlayer(left));
+    && (left === undefined || isLeftPlayer(left))
+    && (renamed === undefined || isRenamedPlayer(renamed));
 }
 
 function isBroadcastBody(body: unknown): body is BroadcastBody {
@@ -243,7 +255,10 @@ const httpServer = createServer(async (req, res) => {
       io.to(channel(body.code, audience)).emit("lobby", body.lobby);
     }
     if (body.left) {
-      announceLeave(body.code, body.left);
+      announce(body.code, "left", body.left);
+    }
+    if (body.renamed) {
+      announce(body.code, "renamed", body.renamed, body.renamed.oldName);
     }
     res.writeHead(204);
     res.end();

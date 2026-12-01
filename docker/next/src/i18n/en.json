@@ -110,7 +110,9 @@
       "unread": "{count} new messages",
       "playerLeft": "{role} {username}\nhas left the game",
       "roleSpymaster": "Spymaster",
-      "roleOperative": "Operative"
+      "roleOperative": "Operative",
+      "playerRenamed": "changed their name",
+      "renamedTo": "now called"
     }
   },
   "footer": {

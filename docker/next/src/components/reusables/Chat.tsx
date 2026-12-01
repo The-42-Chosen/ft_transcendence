@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useClue } from "@/components/reusables/ClueContext";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -16,7 +16,8 @@ type ChatMessage = {
   seat: string;
   text: string;
   at: number;
-  event?: "left";
+  event?: "left" | "renamed";
+  oldName?: string;
 };
 
 const CHAT_MAX_LENGTH = 200;
@@ -42,34 +43,48 @@ function seatAccent(seat: string): string {
   return "bg-amber-400";
 }
 
-function LeaveNotice({ message, parts }: { message: ChatMessage; parts: [string, string] }) {
-  const [role, rest] = parts;
-
+// System notice, set apart from the messages: thin rules on both sides, a light card in the middle
+function Notice({ message, icon, title, subtitle }: { message: ChatMessage; icon: ReactNode; title: ReactNode; subtitle: string }) {
   return (
     <li role="status" className="my-2 flex shrink-0 items-center gap-3">
       <span aria-hidden className="h-px flex-1 bg-linear-to-r from-transparent to-amber-400/60" />
       <div className="flex max-w-[85%] items-center gap-2.5 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-amber-500/20">
         <span aria-hidden className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-white", seatAccent(message.seat))}>
-          {/* Door with an arrow going out */}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <path d="m16 17 5-5-5-5" />
-            <path d="M21 12H9" />
+            {icon}
           </svg>
         </span>
         <p className="min-w-0 text-left leading-tight">
-          <span className="block break-words text-sm font-semibold text-amber-950">
-            <span className="text-[0.65rem] font-bold uppercase tracking-widest text-amber-500">{role.trim()}</span>{" "}
-            <span className={seatColor(message.seat)}>{message.name}</span>
-          </span>
+          <span className="block break-words text-sm font-semibold text-amber-950">{title}</span>
           <span className="block text-xs text-amber-900/50">
-            {rest.trim()}
+            {subtitle}
           </span>
         </p>
       </div>
       <span aria-hidden className="h-px flex-1 bg-linear-to-l from-transparent to-amber-400/60" />
     </li>
   );
+}
+
+// Door with an arrow going out
+const LEAVE_ICON = (
+  <>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    <path d="m16 17 5-5-5-5" />
+    <path d="M21 12H9" />
+  </>
+);
+
+// Pencil
+const RENAME_ICON = (
+  <>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </>
+);
+
+function RoleLabel({ children }: { children: ReactNode }) {
+  return <span className="text-[0.65rem] font-bold uppercase tracking-widest text-amber-500">{children}</span>;
 }
 
 type ChatProps = {
@@ -92,10 +107,51 @@ export default function Chat({ className }: ChatProps) {
   const stickRef = useRef(true);
   const inputId = useId();
 
+  function roleOf(seat: string): string {
+    return seat.endsWith("-spymaster") ? c.roleSpymaster : c.roleOperative;
+  }
+
+  // "{role} {username}\n…": split around the name so it can take the team color
   function leftParts({ seat }: ChatMessage): [string, string] {
-    const role = seat.endsWith("-spymaster") ? c.roleSpymaster : c.roleOperative;
-    const [before, after = ""] = c.playerLeft.replace("{role}", role).split("{username}");
+    const [before, after = ""] = c.playerLeft.replace("{role}", roleOf(seat)).split("{username}");
     return [before, after];
+  }
+
+  function renderNotice(message: ChatMessage) {
+    if (message.event === "renamed") {
+      return (
+        <Notice
+          key={message.id}
+          message={message}
+          icon={RENAME_ICON}
+          subtitle={c.playerRenamed}
+          title={
+            <>
+              <RoleLabel>{roleOf(message.seat)}</RoleLabel>{" "}
+              <span className="font-normal text-amber-900/50 line-through decoration-amber-900/30">{message.oldName}</span>
+              <span aria-hidden className="mx-1 text-amber-500">→</span>
+              <span className="sr-only">{` ${c.renamedTo} `}</span>
+              <span className={seatColor(message.seat)}>{message.name}</span>
+            </>
+          }
+        />
+      );
+    }
+    const [role, rest] = leftParts(message);
+    return (
+      <Notice
+        key={message.id}
+        message={message}
+        icon={LEAVE_ICON}
+        subtitle={rest.trim()}
+        title={
+          <>
+            <RoleLabel>{role.trim()}</RoleLabel>{" "}
+            <span className={seatColor(message.seat)}>{message.name}</span>
+          </>
+        }
+      />
+    );
   }
 
   const readOnly = active === "room" && isSpymaster;
@@ -199,8 +255,8 @@ export default function Chat({ className }: ChatProps) {
             <li className="m-auto text-sm text-amber-900/40">{c.empty}</li>
           ) : (
             shown.map((message) =>
-              message.event === "left" ? (
-                <LeaveNotice key={message.id} message={message} parts={leftParts(message)} />
+              message.event ? (
+                renderNotice(message)
               ) : (
                 <li key={message.id} className="break-words text-sm text-amber-950">
                   <span className={cn("font-semibold", seatColor(message.seat))}>
