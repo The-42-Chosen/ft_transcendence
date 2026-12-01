@@ -501,7 +501,7 @@ Implementation of Next, Next-dev and Tailwind. In charge of front and game compo
 Implemented the authentification and user management system, including (registration, login, logout, profile editing, avatar upload and persistence).
 I also worked on integrating user information and avatars throughout the application, especially in the navigation bar, waiting room, and game interface.
 
-**Challenges**:
+**Challenges**: The main challenge was understanding how authentication and sessions work with Next.js and Auth.js, especially when dealing with redirects, cookies, user IDs, and persistent sessions. I also had to handle avatar storage and synchronization between the database, the filesystem, the user session, and the multiplayer lobby while avoiding cache-related issues.
 
 ### Salomé Brochard
 
