@@ -9,11 +9,8 @@ export default function Home() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen text-center">
+    <main className="flex min-h-dvh flex-col text-center">
       <Header/>
-      <div id="main-title">
-        <h1 className="font-display text-6xl tracking-wide">{t.home.title}</h1>
-      </div>
       <Game/>
       <Footer/>
     </main>
