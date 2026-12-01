@@ -9,6 +9,7 @@ import Avatar, {
 import TeamPanelBoard, {
   type TeamMember,
 } from "@/components/reusables/TeamPanelBoard";
+import { useClue } from "@/components/reusables/ClueContext";
 
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/cn";
@@ -20,8 +21,6 @@ import {
 } from "@/lib/lobby";
 
 type Parameters = {
-  players: LobbyView["players"];
-  aiTeams: TeamColor[];
   className?: string;
 };
 
@@ -69,11 +68,9 @@ function rosterOf(
   };
 }
 
-export default function TeamPanelSide({
-  players,
-  aiTeams,
-  className,
-}: Parameters) {
+export default function TeamPanelSide({ className }: Parameters) {
+
+  const { players, aiTeams } = useClue().lobby;
   const { t } = useLanguage();
   const g = t.game;
 

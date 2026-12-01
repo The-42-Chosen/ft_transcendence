@@ -144,10 +144,39 @@ export async function leaveRoom(room: Game, playerId: string) {
 		return;
 	}
 	await publish(room);
+	await publishLobby(room);
 	// SEND STATS TO NETWORK FOR STATS DESACTIVATED
 	// if (!wasOver && room.isOver()) {
 	// 	void sendStats(room);
 	// }
+}
+
+// New name or avatar for every room the player is in, the players of a running game see it right away
+// (the waiting room gets it through its polling)
+export async function updatePlayerInRooms(playerId: string, changes: Pick<SessionPlayer, "name" | "avatarUrl">) {
+	for (const room of rooms.values()) {
+		if (room.updatePlayer(playerId, changes) && room.status === "playing") {
+			log.info({ service: "game", msg: "player updated", room_code: room.code, player_id: playerId });
+			await publishLobby(room);
+		}
+	}
+}
+
+// Rosters only: unlike publish(), never asks the AI for a clue
+export async function publishLobby(room: Game) {
+	try {
+		const response = await fetch(`${REALTIME_URL}/lobby`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ code: room.code, lobby: room.lobbyView() }),
+			signal: AbortSignal.timeout(2000),
+		});
+		if (!response.ok) {
+			console.error("Lobby broadcast failed:", response.status);
+		}
+	} catch (error) {
+		console.error("Lobby broadcast error:", error);
+	}
 }
 
 export function publicRoom({ code, language, status }: Game) {

@@ -202,6 +202,16 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   return JSON.parse(data);
 }
 
+type LobbyBody = {
+  code: string;
+  lobby: { version: number; players: { id: string; name: string }[] };
+};
+
+function isLobbyBody(body: unknown): body is LobbyBody {
+  const { code, lobby } = (body ?? {}) as Partial<LobbyBody>;
+  return typeof code === "string" && typeof lobby?.version === "number" && Array.isArray(lobby?.players);
+}
+
 function isBroadcastBody(body: unknown): body is BroadcastBody {
   const { code, views } = (body ?? {}) as Partial<BroadcastBody>;
   return typeof code === "string" && typeof views === "object" && views !== null;
@@ -212,6 +222,32 @@ const httpServer = createServer(async (req, res) => {
   if (req.url === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ status: "ok" }));
+    return;
+  }
+
+  // Rosters changed (a player left, renamed...): Next sends the new lobby, the players of the room get it
+  if (req.method === "POST" && req.url === "/lobby") {
+    const body = await readJson(req).catch(() => null);
+    if (!isLobbyBody(body)) {
+      res.writeHead(400);
+      res.end();
+      return;
+    }
+    
+    // Their next chat messages use the new name
+    const names = new Map(body.lobby.players.map((player) => [player.id, player.name]));
+    for (const id of io.sockets.adapter.rooms.get(chatChannel(body.code, "room")) ?? []) {
+      const claims = io.sockets.sockets.get(id)?.data.claims as Claims | undefined;
+      const name = claims?.playerId ? names.get(claims.playerId) : undefined;
+      if (claims && typeof name === "string") {
+        claims.name = name;
+      }
+    }
+    for (const audience of AUDIENCES) {
+      io.to(channel(body.code, audience)).emit("lobby", body.lobby);
+    }
+    res.writeHead(204);
+    res.end();
     return;
   }
 
@@ -308,7 +344,7 @@ io.use((socket, next) => {
 });
 
 io.on("connection", (socket) => {
-  const { code, playerId, name, seat } = socket.data.claims as Claims;
+  const { code, playerId, seat } = socket.data.claims as Claims;
   socket.join(channel(code, audienceOf(seat)));
   clearTimeout(pendingLeaves.get(`${code}:${playerId}`));
 
@@ -342,7 +378,8 @@ io.on("connection", (socket) => {
       id: randomUUID(),
       channel: chat,
       playerId,
-      name: cleanChatName(name),
+      // Read at send time: /lobby updates it when the player renames
+      name: cleanChatName((socket.data.claims as Claims).name),
       seat,
       text: cleanText,
       at: Date.now(),

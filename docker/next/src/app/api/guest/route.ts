@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cleanGuestName, setGuest } from "@/lib/player";
+import { updatePlayerInRooms } from "@/lib/rooms";
 
 export async function POST(request: Request) {
 	const body = await request.json().catch(() => null);
@@ -8,5 +9,8 @@ export async function POST(request: Request) {
 	if (!name) {
 		return NextResponse.json({ error: "Invalid name" }, { status: 400 });
 	}
-	return NextResponse.json(await setGuest(name), { status: 201 });
+	const guest = await setGuest(name);
+
+	await updatePlayerInRooms(guest.id, guest);
+	return NextResponse.json(guest, { status: 201 });
 }

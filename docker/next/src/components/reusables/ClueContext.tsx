@@ -1,9 +1,9 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Socket } from "socket.io-client";
 import type { CardColor } from "@/lib/words";
-import type { GameView } from "@/lib/game";
+import type { GameView, LobbyView } from "@/lib/game";
 import type { Seat } from "@/lib/lobby";
 import { useGame } from "@/lib/useGame";
 
@@ -36,6 +36,7 @@ type ClueContextValue = {
   connected: boolean;
   socket: Socket | null;
   playerId: string | null;
+  lobby: LobbyView;
   giveClue: (word: string, count: number) => Promise<MoveResult>;
   guess: (word: string) => Promise<MoveResult>;
   endTurn: () => Promise<MoveResult>;
@@ -46,12 +47,36 @@ type ClueProviderProps = {
   roomCode: string;
   seat: Seat;
   initialState: GameView;
+  initialLobby: LobbyView;
 };
 
 const ClueContext = createContext<ClueContextValue | null>(null);
 
-export function ClueProvider({ children, roomCode, seat, initialState }: ClueProviderProps) {
+export function ClueProvider({ children, roomCode, seat, initialState, initialLobby }: ClueProviderProps) {
   const { state, applyState, connected, socket, playerId } = useGame(roomCode, seat, initialState);
+  const [lobby, setLobby] = useState(initialLobby);
+
+  // Rosters: a player leaves or renames during the game
+  useEffect(() => {
+    if (!socket) {
+      return;
+    }
+    const applyLobby = (next: LobbyView) => setLobby((current) => (next.version >= current.version ? next : current));
+    
+    // Changes missed while disconnected (only the players of the room may read it, spectators keep the last one)
+    const reload = async () => {
+      const res = await fetch(`/api/rooms/${roomCode}/lobby`, { cache: "no-store" }).catch(() => null);
+      if (res?.ok) {
+        applyLobby(await res.json());
+      }
+    };
+    socket.on("lobby", applyLobby);
+    socket.on("connect", reload);
+    return () => {
+      socket.off("lobby", applyLobby);
+      socket.off("connect", reload);
+    };
+  }, [socket, roomCode]);
 
   async function play(move: string, body: object = {}): Promise<MoveResult> {
     const res = await fetch(`/api/rooms/${roomCode}/${move}`, {
@@ -80,6 +105,7 @@ export function ClueProvider({ children, roomCode, seat, initialState }: CluePro
     connected,
     socket,
     playerId,
+    lobby,
     giveClue: (word, count) => play("clue", { word, count }),
     guess: (word) => play("guess", { word }),
     endTurn: () => play("end-turn"),
