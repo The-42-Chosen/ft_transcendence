@@ -121,7 +121,7 @@ export default function Cover() {
 						</svg>
 					</Link>
 					<Link
-						href="/rules"
+						href="/tutorial"
 						className="flex h-14 w-full items-center justify-center rounded-full border border-white/15 bg-white/5 px-10 font-display text-2xl tracking-[0.18em] text-(--color-text-primary) backdrop-blur-md transition hover:border-(--color-accent-gold)/70 hover:text-(--color-accent-gold) sm:w-auto"
 					>
 						{c.rules}
