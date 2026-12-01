@@ -249,7 +249,7 @@ export default function Chat({ className }: ChatProps) {
           ))}
         </div>
       )}
-      <div className="relative mb-3 h-48 xl:h-auto xl:min-h-48 xl:flex-1">
+      <div className="relative mb-3 h-48 md:h-auto md:min-h-16 md:flex-1">
         <ul ref={listRef} onScroll={onScroll} role={channels.length > 1 ? "tabpanel" : undefined} aria-live="polite" className="absolute inset-0 flex flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl bg-white/70 p-3">
           {shown.length === 0 ? (
             <li className="m-auto text-sm text-amber-900/40">{c.empty}</li>

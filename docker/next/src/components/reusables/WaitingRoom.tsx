@@ -246,14 +246,16 @@ export default function WaitingRoom({
   }
 
   return (
-    <section className="page-wide my-4 rounded-2xl bg-amber-100 p-6 shadow-xl">
-      <h2 className="mb-4 font-display text-5xl tracking-wide text-black">
-        {wr.title}
-      </h2>
+    <section className="page-wide my-4 rounded-2xl bg-amber-100 p-6 shadow-xl md:my-3 md:flex md:min-h-0 md:flex-1 md:flex-col md:p-5">
+      <div className="md:mb-4 md:flex md:shrink-0 md:items-center md:justify-between md:gap-4">
+        <h2 className="mb-4 font-display text-5xl tracking-wide text-black md:mb-0 md:text-left md:text-4xl">
+          {wr.title}
+        </h2>
 
-      <RoomCode code={roomCode} />
+        <RoomCode code={roomCode} />
+      </div>
 
-      <article className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <article className="grid grid-cols-1 gap-4 md:min-h-0 md:flex-1 md:grid-cols-2 md:overflow-y-auto lg:grid-cols-[1fr_1fr_minmax(0,15rem)]">
         <TeamPanel
           team="red"
           roster={teams.red}
@@ -273,41 +275,41 @@ export default function WaitingRoom({
           playerAvatarUrl={me?.avatarUrl}
           onJoin={pickSeat}
         />
+
+        <aside
+          className={cn(
+            "rounded-2xl border-2 p-4 text-left md:col-span-2 lg:col-span-1",
+            teamStyles.spectator.panel
+          )}
+        >
+          <RoleSection
+            title={wr.spectators}
+            team="spectator"
+            players={playersAt(
+              "spectator"
+            )}
+            isYou={
+              seat === "spectator"
+            }
+            playerId={
+              me?.userId ?? undefined
+            }
+            playerName={me?.name}
+            playerAvatarUrl={
+              me?.avatarUrl
+            }
+            onJoin={() =>
+              pickSeat("spectator")
+            }
+          />
+        </aside>
       </article>
 
-      <aside
-        className={cn(
-          "mt-4 rounded-2xl border-2 p-4 text-left",
-          teamStyles.spectator.panel
-        )}
-      >
-        <RoleSection
-          title={wr.spectators}
-          team="spectator"
-          players={playersAt(
-            "spectator"
-          )}
-          isYou={
-            seat === "spectator"
-          }
-          playerId={
-            me?.userId ?? undefined
-          }
-          playerName={me?.name}
-          playerAvatarUrl={
-            me?.avatarUrl
-          }
-          onJoin={() =>
-            pickSeat("spectator")
-          }
-        />
-      </aside>
-
-      <footer className="mt-8 border-t border-amber-300/60 pt-6">
-        <div className="flex flex-col items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+      <footer className="mt-8 border-t border-amber-300/60 pt-6 md:mt-4 md:shrink-0 md:pt-4">
+        <div className="flex flex-col items-center gap-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 lg:gap-6">
           <Leave
             roomCode={roomCode}
-            className="order-3 lg:order-none lg:justify-self-start"
+            className="order-3 md:order-none md:justify-self-start"
           />
 
           {isHost ? (
@@ -343,7 +345,7 @@ export default function WaitingRoom({
                 className="mx-1 h-5 w-px bg-amber-300"
               />
 
-              <span className="hidden px-2 font-agent text-xs uppercase tracking-widest text-amber-900/60 sm:inline">
+              <span className="hidden px-2 font-agent text-xs uppercase tracking-widest text-amber-900/60 lg:inline">
                 {AI_PLAYER}
               </span>
 
@@ -420,7 +422,7 @@ export default function WaitingRoom({
           {isHost ? (
             <Button
               variant="action"
-              className="order-2 h-11 px-8 py-0 text-xl lg:order-none lg:justify-self-end"
+              className="order-2 h-11 px-8 py-0 text-xl md:order-none md:justify-self-end"
               disabled={
                 !lobby.canStart ||
                 starting
@@ -432,7 +434,7 @@ export default function WaitingRoom({
           ) : (
             <span
               aria-hidden="true"
-              className="hidden lg:block"
+              className="hidden md:block"
             />
           )}
         </div>

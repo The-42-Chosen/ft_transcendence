@@ -5,9 +5,11 @@ import BoardTeam from '@/components/reusables/BoardTeam';
 import BoardFooter from '@/components/reusables/BoardFooter';
 import RemainingWords from '@/components/reusables/RemainingWords';
 import SpymasterCard from '@/components/reusables/SpymasterCard';
+import { cn } from '@/lib/cn';
 import type { CardColor } from '@/lib/words';
 
 type Parameters = {
+	className?: string;
 	roomCode: string;
 	type: "agent" | "spymaster" | "spectator";
 	team: "red" | "blue" | "spectator";
@@ -15,46 +17,49 @@ type Parameters = {
 	colors: CardColor[];
 };
 
-const boardClass = "min-w-0 flex-1 rounded-xl bg-amber-100 p-1.5 sm:rounded-2xl sm:p-4 xl:p-6 max-sm:flex max-sm:h-[calc(100svh-7rem)] max-sm:min-h-[30rem] max-sm:flex-col";
-const gridClass = "grid grid-cols-5 gap-1 sm:gap-3 xl:gap-4 max-sm:min-h-0 max-sm:flex-1 max-sm:grid-rows-5";
+const boardClass = "min-w-0 flex-1 rounded-xl bg-amber-100 p-1.5 sm:rounded-2xl sm:p-4 md:flex md:min-h-0 md:flex-col max-sm:flex max-sm:h-[calc(100svh-7rem)] max-sm:min-h-[30rem] max-sm:flex-col";
+const gridClass = "grid grid-cols-5 gap-1 sm:gap-3 xl:gap-4 max-sm:min-h-0 max-sm:flex-1 max-sm:grid-rows-5 md:min-h-0 md:flex-1 md:grid-rows-5";
 
-export default function Board({ roomCode, type, team, words, colors }: Parameters) {
+export default function Board({ className, roomCode, type, team, words, colors }: Parameters) {
+	const sectionClass = cn(boardClass, className);
 	return (
 		<>
 			{type === "agent" && (
-				<section className={boardClass}>
+				<section className={sectionClass}>
 					<BoardTeam display="board" team={team}/>
 					<div className={gridClass}>
 						{words.map((word, i) => (<Word key={word} index={i} text={word.toUpperCase()} />))}
 					</div>
 					<ClueBar />
-					<RemainingWords className="max-sm:hidden xl:hidden" />
+					<RemainingWords className="max-sm:hidden md:hidden" />
 					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 			)}
 			{type === "spectator" && (
-				<section className={boardClass}>
+				<section className={sectionClass}>
 					<BoardTeam display="board" team={team} />
 					<div className={gridClass}>
 						{words.map((word, i) => (<Word key={word} index={i} text={word.toUpperCase()} readOnly />))}
 					</div>
 					<ClueBar />
-					<RemainingWords className="max-sm:hidden xl:hidden" />
+					<RemainingWords className="max-sm:hidden md:hidden" />
 					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 
 			)}
 			{type === "spymaster" && (
-				<section className={boardClass}>
+				<section className={sectionClass}>
 					<BoardTeam display="board" team={team} />
 					<div className={gridClass}>
 						{words.map((word, i) => (
 							<SpymasterCard key={word} index={i} text={word.toUpperCase()} color={colors[i]} />
 						))}
 					</div>
-					<ClueBar />
-					<ClueForm />
-					<RemainingWords className="max-sm:hidden xl:hidden" />
+					<div className="lg:grid lg:grid-cols-2 lg:gap-3">
+						<ClueBar />
+						<ClueForm />
+					</div>
+					<RemainingWords className="max-sm:hidden md:hidden" />
 					<BoardFooter roomCode={roomCode} type={type} team={team} />
 				</section>
 			)}

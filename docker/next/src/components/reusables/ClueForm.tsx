@@ -33,7 +33,7 @@ export default function ClueForm() {
   }
 
   return (
-    <form onSubmit={sendClue} className="mt-1.5 flex flex-col gap-2 text-left sm:mt-6">
+    <form onSubmit={sendClue} className="mt-1.5 flex flex-col gap-2 text-left sm:mt-6 md:mt-3">
       <label htmlFor={clueId} className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70 max-sm:sr-only">
         {g.giveClue}
       </label>
