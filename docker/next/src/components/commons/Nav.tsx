@@ -128,7 +128,7 @@ export default function Nav() {
 
         {isLogged && (
           <li>
-            <Link href="#friends" className={navLinkClass}>
+            <Link href="/friends" className={navLinkClass}>
               {t.friends}
             </Link>
           </li>
