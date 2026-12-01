@@ -895,7 +895,9 @@
   },
   "commons": {
     "lastUpdated": "Last updated:",
-    "tableOfContents": "Table of Contents"
+    "tableOfContents": "Table of Contents",
+    "online": "Online",
+    "offline": "Offline"
   },
   "notFound": {
     "title": "Page not found",
