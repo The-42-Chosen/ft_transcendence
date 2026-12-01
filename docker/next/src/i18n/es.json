@@ -11,14 +11,13 @@
   },
   "cover": {
     "kicker": "Los Tíos Forkers presentan",
-    "title": "Transcendence",
-    "tagline": "Ocultos entre veinticinco palabras, tus agentes te esperan. Una pista, una palabra, un error de más.",
+    "title": "Transcendance",
     "play": "Entrar en misión",
     "rules": "Descubrir las reglas",
     "teams": "equipos",
     "words": "palabras clave",
     "assassin": "asesino",
-    "file": "Expediente nº 42 · Alto secreto"
+    "pitch": "¿Estaréis lo bastante compenetrados para descifrar las pistas correctas?"
   },
   "tutorial": {
     "kicker": "Informe de misión",
