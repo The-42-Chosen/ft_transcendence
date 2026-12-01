@@ -1,6 +1,7 @@
+*This project has been created as part of the 42 curriculum by gpollast, erpascua, fmotte, sbrochar, bsuger*
+
 # ft_transcendence
 
-*This project has been created as part of the 42 curriculum by gpollast, erpascua, fmotte, sbrochar, bsuger*
 
 ## Description
 
@@ -204,7 +205,7 @@ Multiple clients connected through WebSockets can trigger writes at the same tim
   * the public port serves the application and the real-time service;
   * the administration port serves Grafana, Kibana and Mailpit. It is published on `127.0.0.1` only, so these consoles are out of reach from another machine.
 
-  HTTP requests are redirected to HTTPS only when they are addressed to the server itself (`localhost`, its IP address or its host name). Any other `Host` header is answered with a 421 error, so the redirection cannot be used to send a visitor to another website. The pages of the application are sent with security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a Content Security Policy in report-only mode), and nginx does not disclose its version.
+  HTTP requests are redirected to HTTPS only when they are addressed to the server itself (`localhost`, its IP address or its host name). Any other `Host` header is answered with a 421 error, so the redirection cannot be used to send a visitor to another website. The pages of the application are sent with security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), and nginx does not disclose its version. The application adds an enforced Content Security Policy to every page (`src/proxy.ts`): a new nonce is generated for each request, and only the scripts that carry it are executed. Pages cannot be embedded in a frame, and forms can only be sent to the website itself.
 * **GitHub Actions** validates the configuration files (compose file, Prometheus rules, Grafana dashboards, shell scripts) on every pull request, then starts the application, the monitoring stack and the ELK stack to check that they respond.
 
 ### Tor onion service
@@ -271,6 +272,7 @@ erDiagram
         text bio
         text avatarUrl
         text passwordHash
+        int4 sessionVersion
         timestamptz lastSeen
         timestamptz createdAt
         timestamptz updatedAt
@@ -294,9 +296,10 @@ One row per registered account.
 | `email` | `text` | Not null, unique | Email address, used to log in. |
 | `username` | `text` | Not null, unique | Public name, used in the address of the profile page (`/users/<username>`). |
 | `displayName` | `text` | | Name shown to the other players. The username is shown when it is empty. |
-| `bio` | `text` | | Short text shown on the profile. |
+| `bio` | `text` | | Short text about the user. The API accepts it, but the interface does not display it yet. |
 | `avatarUrl` | `text` | | Path of the profile picture (`/uploads/avatars/<file>`). The file itself is kept in a volume. |
 | `passwordHash` | `text` | | bcrypt hash of the password. The password itself is never stored. |
+| `sessionVersion` | `int4` | Not null, default `0` | Counter used to revoke sessions. It is copied into the session token at login and incremented when the user logs out or changes their email address or username: a token that carries an older value is refused. |
 | `lastSeen` | `timestamptz` | | Date of the last presence signal sent by the browser of the user. A user is shown as online when it is less than a minute old. |
 | `createdAt` | `timestamptz` | Not null, default `now()` | Creation date of the account. |
 | `updatedAt` | `timestamptz` | Not null | Date of the last change, set by the ORM on every update. |
@@ -338,13 +341,15 @@ Game rooms and games in progress are kept in the memory of the application, and 
 | Real-time play | Every move is sent instantly to all the players of the room. | fmotte, erpascua |
 | AI Spymaster | An AI can replace the Spymaster of one or both teams and gives its clues in the language of the room. | fmotte |
 | Guest play | Join a quick game with just a name, without creating an account. | erpascua |
+| Spectator mode | Join a room as a spectator, even after the game has started, and follow the board in real time. Spectators never receive the hidden colors of the cards, and they can use the general chat. | erpascua |
+| Chat | Two chat channels during a game: a general one, and a private one reserved for the Spymasters. | fmotte |
 
 ### Users
 
 | Feature | Description | Team member(s) |
 | :--- | :--- | :--- |
 | Registration and login | Create an account and log in with an email address and a password. | gpollast, bsuger |
-| Profile | Edit a username, an email address, a display name, a bio and a profile picture (JPEG, PNG or WebP, up to 2 MB). Changing the email address logs the user out, who then logs in again with the new one. | gpollast |
+| Profile | Edit a username, an email address, a display name and a profile picture (JPEG, PNG or WebP, up to 2 MB). Changing the email address logs the user out, who then logs in again with the new one. | gpollast |
 | Public profile page | View the profile of another player. | gpollast |
 | Player search | Search for other players. | gpollast |
 | Friends | Add and remove friends, and see the list of friends. | gpollast |
@@ -365,6 +370,7 @@ Game rooms and games in progress are kept in the memory of the application, and 
 | HTTPS | The whole website is served over HTTPS, and HTTP requests are redirected to it. | bsuger |
 | Local-only administration consoles | Grafana, Kibana and Mailpit are served on a separate port that only the server itself can reach, each behind its own login. | bsuger |
 | Hardened entry point | nginx sends security headers with the pages, and refuses to redirect a request that is not addressed to the server. | bsuger |
+| Content Security Policy | Every page is sent with an enforced policy based on a per-request nonce, so a script injected into a page is not executed. | bsuger |
 | Protected database | PostgreSQL is not published on the host and requires a password for every connection. | bsuger |
 | No personal data in the logs | The application logs identify a user by an internal id, never by an email address. | bsuger |
 | Tor access | The website can be reached with Tor Browser through a `.onion` address. | sbrochar |
@@ -381,8 +387,9 @@ Game rooms and games in progress are kept in the memory of the application, and 
 
 ## Modules:
 
-Total points ; 25 / 19 (19 required to get 125% of the project, 14 for mandatory part)
-Each Major add 2 points and Minor 1 point.
+Total points: 24 / 19 (19 required to get 125% of the project, 14 for the mandatory part).
+
+Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Major: Use a framework for both the frontend and backend.**
 
@@ -441,7 +448,7 @@ Each Major add 2 points and Minor 1 point.
 
 * **Minor: Custom-made design system with reusable components, including a proper color palette, typography, and icons (minimum: 10 reusable components).**
 
-  A shared set of components keeps the interface consistent and avoids rewriting the same elements on every page. It contains 23 reusable React components (`src/components/reusables`), a color palette defined as CSS variables, and three fonts (Manrope, Bebas Neue and Special Elite).
+  A shared set of components keeps the interface consistent and avoids rewriting the same elements on every page. It contains 30 reusable React components (`src/components/reusables`), a color palette defined as CSS variables, and three fonts (Manrope, Bebas Neue and Special Elite).
 
   *Team member(s): erpascua*
 
@@ -511,7 +518,9 @@ I created the CI pipeline, the Makefile and everything related to DevOps, and I 
 **Challenges**: The tests and the `make` process must not become a bottleneck for the rest of the team. I reworked them several times to make them fast enough not to slow the other members down.
 
 
-## The use of AI
+## Resources
+
+### The use of AI
 
 We used AI for the following tasks:
 
@@ -520,3 +529,23 @@ We used AI for the following tasks:
 * The script behind `make crisis` was generated by AI.
 * All content of legal components was generated by AI.
 * The use of Figma wireframes was generated by AI to inspire us. The current version is only an inspiration for it.
+
+### References
+
+[Postgresql vs SQL](https://cloud.google.com/learn/postgresql-vs-sql)
+
+[Next documentation](https://nextjs.org/docs)
+
+[OWASP Top 10 documentation](https://top10.owasp.org/2025/)
+
+[Tor project](https://community.torproject.org/onion-services/overview/)
+
+[About Tor](https://support.torproject.org/about-tor/)
+
+[Prisma documentation](https://www.prisma.io/docs)
+
+[Zod](https://zod.dev/)
+
+[Podman documentation](https://docs.podman.io/en/latest/) 
+
+[ELK index lifecycle management](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/index-lifecycle-management.html)
