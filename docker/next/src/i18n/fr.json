@@ -144,7 +144,7 @@
             "ul": [
               "Créer ou rejoindre des salons de jeu à l'aide d'un code.",
               "Jouer en tant qu'agent, maître-espion ou spectateur dans l'équipe rouge ou bleue.",
-              "Créer un profil avec un nom d'affichage, une bio et un avatar.",
+              "Créer un profil avec un nom d'affichage et un avatar.",
               "Ajouter d'autres joueurs en amis et voir s'ils sont en ligne."
             ]
           },
@@ -168,7 +168,7 @@
             "p": "**Comptes enregistrés :** pour créer un compte, vous fournissez une adresse email, un nom d'utilisateur et un mot de passe. Vous vous engagez à fournir des informations exactes et à garder votre mot de passe confidentiel. Vous êtes responsable de toute activité réalisée depuis votre compte et devez nous signaler sans délai toute utilisation non autorisée."
           },
           {
-            "p": "**Accès invité :** vous pouvez jouer sans compte en choisissant un nom d'invité. Ce nom est uniquement conservé dans votre navigateur pendant la durée de votre session et n'est rattaché à aucun profil permanent. La progression des invités n'est pas sauvegardée."
+            "p": "**Accès invité :** vous pouvez jouer sans compte en choisissant un nom d'invité. Ce nom est conservé dans un cookie de votre navigateur pendant 24 heures et n'est rattaché à aucun profil permanent. La progression des invités n'est pas sauvegardée."
           }
         ]
       },
@@ -277,240 +277,480 @@
   "aboutPage": {
     "label": "À propos de nous",
     "title": "Les Tontons Forkers & Cie.",
-    "intro": "Un adorable groupe de tuteurs. Merci Tonton !"
+    "intro": "Un adorable groupe de tuteurs. Merci Tonton !",
+    "sections": [
+      {
+        "title": "Le projet",
+        "blocks": [
+          {
+            "p": "Transcendence, alias **Happy End**, est une adaptation en ligne du jeu de société Codenames. Deux équipes, la rouge et la bleue, s'affrontent : chaque maître-espion donne des indices d'un seul mot pour aider les agents de son équipe à retrouver leurs mots sur le plateau, en évitant l'assassin."
+          },
+          {
+            "p": "C'est notre version de ft_transcendence, le dernier projet du tronc commun de 42 : une application web complète, réalisée en équipe, de la base de données à l'interface."
+          }
+        ]
+      },
+      {
+        "title": "Ce que vous pouvez faire",
+        "blocks": [
+          {
+            "ul": [
+              "Jouer avec un compte ou en invité, dans un salon que vos amis rejoignent grâce à un code de six caractères.",
+              "Prendre la place d'un maître-espion ou d'un agent, ou suivre une partie en spectateur.",
+              "Confier le rôle de maître-espion d'une équipe à notre IA, **Agent Fmotte**, quand il manque des joueurs.",
+              "Discuter avec tout le salon, ou entre maîtres-espions sur un canal privé.",
+              "Ajouter des amis et voir qui est en ligne.",
+              "Utiliser le site en français, en anglais ou en espagnol, et même par le réseau Tor."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comment c'est fait",
+        "blocks": [
+          {
+            "p": "Le site est écrit avec Next.js et React, les comptes sont enregistrés dans une base de données PostgreSQL et les parties sont synchronisées en temps réel avec Socket.IO. L'IA est un service Python qui compare des vecteurs de mots (fastText) pour trouver ses indices. Le tout tourne dans des conteneurs Podman derrière un serveur nginx, avec une pile ELK pour les journaux et Prometheus et Grafana pour la supervision."
+          }
+        ]
+      },
+      {
+        "title": "L'équipe",
+        "blocks": [
+          {
+            "p": "Nous sommes cinq étudiants de 42 Paris :"
+          },
+          {
+            "ul": [
+              "**erpascua** : Product Owner.",
+              "**gpollast** : Technical Lead (back-end et gestion des utilisateurs).",
+              "**fmotte** : spécialiste IA. L'IA du jeu porte le nom de ce login.",
+              "**sbrochar** : spécialiste Tor (et aussi traductions et front-end).",
+              "**bsuger** : Project Manager et DevOps (conteneurs, journaux et supervision)."
+            ]
+          },
+          {
+            "p": "Une question, un bug à signaler ou une demande concernant vos données ? Écrivez à {email}. Vous pouvez aussi lire nos {termsOfService} et notre {privacyPolicy}."
+          }
+        ]
+      }
+    ]
   },
   "privacyPage": {
     "label": "Informations légales",
     "title": "Politique de confidentialité",
-    "intro": "Découvrez comment nous collectons, utilisons, stockons et protégeons vos informations personnelles.",
-    "sections": {
-      "1": {
-        "title": "1. Responsable du traitement des données",
-        "intro": "Le responsable du traitement des données à caractère personnel collectées via ce site web ou cette application est :",
-        "company": "Société / Nom :",
-        "address": "Adresse :",
-        "email": "E-mail :"
+    "intro": "Quelles données Transcendence collecte quand vous jouez, pourquoi, pendant combien de temps, et comment exercer vos droits.",
+    "sections": [
+      {
+        "title": "1. Qui nous sommes",
+        "blocks": [
+          {
+            "p": "Transcendence est un jeu de mots en ligne réalisé par cinq étudiants de 42 Paris dans le cadre d'un projet d'école. Il est gratuit et sans but commercial. L'équipe est responsable des données personnelles traitées sur ce site (le « responsable de traitement ») :"
+          },
+          {
+            "ul": [
+              "Équipe : {company}",
+              "Adresse : {address}",
+              "E-mail : {email}"
+            ]
+          }
+        ]
       },
-      "2": {
-        "title": "2. Données personnelles que nous collectons",
-        "intro": "Selon la façon dont vous utilisez nos services, nous pouvons collecter les catégories de données personnelles suivantes :",
-        "points": [
-          "Informations d'identité, telles que votre nom et prénom.",
-          "Coordonnées, telles que votre adresse e-mail et votre numéro de téléphone.",
-          "Informations de compte nécessaires pour créer et gérer votre compte utilisateur.",
-          "Informations techniques, telles que votre adresse IP, votre type de navigateur, les informations de votre appareil et les journaux techniques, le cas échéant.",
-          "Informations que vous fournissez volontairement via des formulaires ou des messages."
-        ],
-        "outro": "Nous ne collectons que les données personnelles qui sont nécessaires aux fins décrites dans la présente Politique de confidentialité."
+      {
+        "title": "2. Les données que nous collectons",
+        "blocks": [
+          {
+            "p": "Nous ne collectons que ce dont le jeu a besoin. Nous ne demandons jamais votre vrai nom, votre adresse postale, votre numéro de téléphone, votre localisation ni aucune information de paiement."
+          },
+          {
+            "ul": [
+              "**Compte :** votre adresse e-mail, votre nom d'utilisateur et votre mot de passe. Le mot de passe n'est conservé que sous la forme d'une empreinte bcrypt : personne, pas même nous, ne peut le lire.",
+              "**Profil :** un nom d'affichage et des images d'avatar, si vous choisissez d'en ajouter. Le profil comporte aussi un court texte de présentation (« bio »), que le site ne permet pas encore de remplir.",
+              "**Activité du compte :** la date de création du compte, la date de sa dernière modification et la date de votre dernière présence en ligne.",
+              "**Amis :** la liste des joueurs que vous avez ajoutés en amis, avec la date d'ajout.",
+              "**Jeu en invité :** si vous jouez sans compte, le nom d'invité que vous choisissez et un identifiant aléatoire. Ils sont conservés dans un cookie de votre navigateur ; rien n'est écrit dans notre base de données.",
+              "**Parties et chat :** les salons que vous rejoignez, votre équipe et votre rôle, les indices et les mots que vous jouez, et les messages que vous envoyez dans le chat. Ils n'existent que dans la mémoire du serveur tant que le salon est ouvert et ne sont jamais écrits dans la base de données.",
+              "**Journaux techniques :** pour chaque requête, le serveur web enregistre la date et l'heure, l'adresse IP d'où vient la requête, l'adresse demandée (qui peut contenir un nom d'utilisateur ou un code de salon), le résultat, la page d'origine et la chaîne d'identification de votre navigateur. L'application enregistre aussi des événements comme les connexions, les échecs de connexion, les modifications de profil et les créations de salon, repérés par le numéro technique du compte ou par l'identifiant aléatoire de l'invité. Les mots de passe ne sont jamais écrits dans les journaux."
+            ]
+          }
+        ]
       },
-      "3": {
-        "title": "3. Comment et pourquoi nous utilisons vos données",
-        "intro": "Nous pouvons utiliser vos données personnelles pour :",
-        "points": [
-          "Fournir et exploiter nos services.",
-          "Créer et gérer les comptes utilisateurs.",
-          "Répondre aux demandes et fournir un support client.",
-          "Maintenir la sécurité et prévenir la fraude ou les abus.",
-          "Nous conformer aux obligations légales applicables.",
-          "Envoyer des communications marketing lorsque la loi l'autorise et, si nécessaire, avec votre consentement."
-        ],
-        "outro": "Selon l'activité de traitement, notre base légale peut être l'exécution d'un contrat, votre consentement, le respect d'une obligation légale ou nos intérêts légitimes."
+      {
+        "title": "3. Pourquoi nous utilisons vos données",
+        "blocks": [
+          {
+            "p": "Chaque utilisation de vos données repose sur une base légale prévue par le RGPD :"
+          },
+          {
+            "ul": [
+              "**Fournir le jeu** (exécution de nos {termsOfService}) : créer votre compte, vous connecter, afficher votre nom et votre avatar aux personnes présentes dans votre salon, transmettre les coups joués et les messages du chat, gérer votre liste d'amis et indiquer si vous êtes en ligne.",
+              "**Retenir vos choix** (même base) : la langue que vous avez sélectionnée et votre nom d'invité.",
+              "**Garder le service sûr et en état de marche** (notre intérêt légitime) : les journaux techniques nous permettent de détecter les pannes, les abus et les tentatives d'intrusion."
+            ]
+          },
+          {
+            "p": "Nous n'utilisons pas vos données à des fins publicitaires, nous ne constituons aucun profil et aucune décision vous concernant n'est prise de façon automatisée. Le service ne vous envoie jamais d'e-mail : votre adresse e-mail sert uniquement à vous connecter. Les seuls messages que vous pourriez recevoir de notre part sont la réponse à une demande que vous nous avez adressée, ou une information exigée par la loi après un incident de sécurité."
+          }
+        ]
       },
-      "4": {
-        "title": "4. Conservation des données",
-        "content": "Nous ne conservons les données personnelles que le temps nécessaire à l'accomplissement des finalités pour lesquelles elles ont été collectées, sous réserve des obligations légales de conservation applicables. Les durées de conservation dépendent de la catégorie de données et de la finalité du traitement."
+      {
+        "title": "4. Combien de temps nous conservons vos données",
+        "blocks": [
+          {
+            "ul": [
+              "**Compte, profil et amis :** tant que votre compte existe. Ils sont effacés à la suppression du compte.",
+              "**Session de connexion :** 30 jours au maximum. Vous déconnecter, ou modifier votre adresse e-mail ou votre nom d'utilisateur, met fin immédiatement à vos sessions sur tous vos appareils.",
+              "**Nom d'invité :** 24 heures, la durée de vie du cookie d'invité.",
+              "**Langue :** 1 an dans un cookie, et dans le stockage local de votre navigateur jusqu'à ce que vous l'effaciez.",
+              "**Parties et chat :** en mémoire uniquement. Le chat garde les 50 derniers messages de chaque canal et les oublie quand le dernier joueur quitte le salon. Les salons inactifs sont supprimés lors du nettoyage effectué par le serveur : après 15 minutes dans la salle d'attente, 1 heure en cours de partie et 30 minutes après la fin d'une partie. Tout est perdu au redémarrage du serveur.",
+              "**Journaux techniques :** 30 jours dans notre système de journaux, puis ils sont supprimés automatiquement. Les sauvegardes nocturnes de ce système sont conservées 90 jours au maximum. Les fichiers de journaux bruts écrits sur le serveur sont effacés lorsque le déploiement est réinitialisé."
+            ]
+          }
+        ]
       },
-      "5": {
-        "title": "5. Partage des données personnelles",
-        "content": "Vos données personnelles peuvent être consultées par le personnel autorisé et les prestataires de services techniques agissant en notre nom, dans la mesure nécessaire à l'exécution de leurs services. Nous ne vendons pas vos données personnelles à des tiers, à condition que cette déclaration reflète fidèlement nos pratiques réelles. Toute divulgation supplémentaire ne sera effectuée que s'il existe une base légale appropriée."
+      {
+        "title": "5. Qui peut voir vos données",
+        "blocks": [
+          {
+            "ul": [
+              "**Les personnes présentes dans votre salon** (toute personne qui en connaît le code peut le rejoindre, comme joueur, invité ou spectateur) voient votre nom (votre nom d'affichage ou, à défaut, votre nom d'utilisateur), votre avatar, votre équipe, votre rôle, vos coups et vos messages. Le chat des maîtres-espions n'est visible que par les maîtres-espions.",
+              "**Les utilisateurs connectés** peuvent vous trouver par votre nom d'utilisateur et consulter votre profil : nom d'utilisateur, nom d'affichage, avatar, liste d'amis, statut en ligne et dates du compte. Votre adresse e-mail n'est affichée qu'à vous.",
+              "**L'équipe**, cinq étudiants, peut accéder à la base de données et aux journaux pour faire fonctionner le service, corriger les problèmes et assurer sa sécurité.",
+              "**Personne d'autre ne reçoit vos données.** Nous ne les vendons pas, ne les louons pas et ne les partageons pas. Il n'y a ni régie publicitaire, ni outil de mesure d'audience, ni prestataire externe. Le maître-espion IA tourne sur la même machine que le reste du service et ne reçoit que les mots du plateau."
+            ]
+          }
+        ]
       },
-      "6": {
-        "title": "6. Hébergement des données et transferts internationaux",
-        "content": "Vos données personnelles sont hébergées par 42.paris.fr en France. Si des données personnelles sont transférées en dehors de l'Espace économique européen, nous mettrons en œuvre les garanties applicables requises par la législation sur la protection des données. Des informations sur ces garanties seront mises à disposition le cas échéant."
+      {
+        "title": "6. Où vos données sont stockées",
+        "blocks": [
+          {
+            "p": "L'ensemble du service (site, base de données, fichiers d'avatar, journaux) tourne dans des conteneurs sur une seule machine, un ordinateur de l'école 42 Paris, en France. Vos données ne sont stockées que sur cette machine : aucun hébergeur cloud n'intervient et rien n'est transféré hors de l'Union européenne."
+          },
+          {
+            "p": "Le site est aussi accessible par une adresse onion du réseau Tor. Dans ce cas, votre connexion passe par le réseau Tor et notre serveur ne voit jamais votre adresse IP."
+          }
+        ]
       },
-      "7": {
-        "title": "7. Cookies et technologies similaires",
-        "content": "Ce site web peut utiliser des cookies et des technologies similaires pour garantir son bon fonctionnement, mémoriser vos préférences ou mesurer l'activité de l'audience. Lorsque le consentement est requis, les technologies concernées ne seront activées qu'après avoir obtenu votre accord."
+      {
+        "title": "7. Cookies et stockage local",
+        "blocks": [
+          {
+            "p": "Nous n'utilisons que les cookies dont le site a besoin pour fonctionner. Il n'y a ni cookie publicitaire, ni mesure d'audience, ni cookie tiers : c'est pourquoi aucun bandeau de consentement n'est affiché. Si vous ne faites que lire les pages, aucun cookie n'est déposé."
+          },
+          {
+            "ul": [
+              "`__Secure-authjs.session-token` : maintient votre connexion. Il contient votre numéro de compte, votre nom d'utilisateur et votre adresse e-mail sous forme chiffrée. Durée : 30 jours, ou jusqu'à votre déconnexion.",
+              "`__Host-authjs.csrf-token` protège les formulaires de connexion et de déconnexion contre les requêtes forgées, et `__Secure-authjs.callback-url` retient la page vers laquelle revenir. Tous deux disparaissent à la fermeture du navigateur.",
+              "`guest` : votre nom d'invité et son identifiant aléatoire, signés par le serveur pour qu'ils ne puissent pas être modifiés. Durée : 24 heures.",
+              "`lang` : la langue que vous avez choisie. Durée : 1 an. La même valeur est aussi conservée dans le stockage local de votre navigateur."
+            ]
+          },
+          {
+            "p": "Les cookies de session, de protection et d'invité ne peuvent pas être lus par des scripts (`HttpOnly`) et ne sont envoyés que sur une connexion chiffrée (`Secure`). Vous pouvez tous les supprimer à tout moment depuis les réglages de votre navigateur : cela mettra simplement fin à votre connexion."
+          }
+        ]
       },
-      "8": {
-        "title": "8. Sécurité des données",
-        "content": "Nous mettons en œuvre des mesures techniques et organisationnelles appropriées conçues pour protéger les données personnelles contre l'accès non autorisé, la perte, l'altération, la divulgation ou la destruction. Ces mesures sont adaptées à notre infrastructure et à la nature des données traitées."
+      {
+        "title": "8. Comment nous protégeons vos données",
+        "blocks": [
+          {
+            "ul": [
+              "Tous les échanges avec le site sont chiffrés (HTTPS, TLS 1.2 ou 1.3) ; les requêtes HTTP sont redirigées vers HTTPS. S'agissant d'un projet d'école, le certificat est auto-signé : votre navigateur affiche un avertissement à la première visite, mais la connexion est bien chiffrée.",
+              "Les mots de passe sont hachés avec bcrypt avant d'être enregistrés et ne sont jamais écrits dans les journaux.",
+              "Dans un salon, les autres personnes ne reçoivent jamais votre adresse e-mail : c'est un identifiant d'apparence aléatoire qui vous désigne.",
+              "Chaque page est envoyée avec une politique de sécurité du contenu (CSP) stricte : seuls nos propres scripts peuvent s'exécuter, et le site ne peut pas être intégré dans un autre site.",
+              "Seul le site web est exposé. La base de données, les journaux et les outils d'administration ne sont pas joignables depuis l'extérieur du serveur et sont protégés par des mots de passe."
+            ]
+          },
+          {
+            "p": "Aucun système n'est totalement sûr. Si un incident de sécurité touche vos données, nous en informerons les personnes concernées et, lorsque la loi l'exige, nous le notifierons à la CNIL, l'autorité française de protection des données, dans les 72 heures."
+          }
+        ]
       },
-      "9": {
-        "title": "9. Vos droits en matière de confidentialité",
-        "intro": "Selon les lois applicables sur la protection des données, vous pouvez avoir le droit de :",
-        "points": [
-          "Demander l'accès à vos données personnelles.",
-          "Demander la correction de données inexactes ou incomplètes.",
-          "Demander la suppression de vos données personnelles.",
-          "Demander la limitation de certaines activités de traitement.",
-          "Demander la portabilité des données, le cas échéant.",
-          "Vous opposer à certaines activités de traitement.",
-          "Retirer votre consentement à tout moment lorsque le traitement est fondé sur le consentement."
-        ],
-        "contactIntro": "Pour exercer vos droits, contactez-nous à",
-        "outro": "Vous pouvez également déposer une plainte auprès de votre autorité de protection des données compétente, telle que la CNIL en France."
+      {
+        "title": "9. Vos droits",
+        "blocks": [
+          {
+            "p": "Le RGPD vous permet de demander l'accès à vos données, leur rectification ou leur effacement, d'en limiter l'utilisation ou de vous y opposer, et de les recevoir dans un format réutilisable. En pratique :"
+          },
+          {
+            "ul": [
+              "**Rectifier :** vous pouvez modifier vous-même votre adresse e-mail, votre nom d'utilisateur, votre nom d'affichage et votre avatar depuis votre page de profil.",
+              "**Supprimer votre compte :** le site n'a pas encore de bouton de suppression. Écrivez à {email} depuis l'adresse e-mail de votre compte : nous supprimerons le compte, ses images d'avatar et sa liste d'amis dans un délai d'un mois.",
+              "**Accès, portabilité et autres demandes :** écrivez à la même adresse. Nous répondons dans un délai d'un mois, gratuitement.",
+              "**Invités :** votre nom d'invité disparaît lorsque vous supprimez les cookies du site, ou au bout de 24 heures."
+            ]
+          },
+          {
+            "p": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la CNIL (www.cnil.fr), l'autorité française de protection des données."
+          }
+        ]
       },
-      "10": {
-        "title": "10. Confidentialité des enfants",
-        "content": "Si nos services sont destinés aux enfants ou peuvent collecter des données personnelles d'enfants, nous fournirons les garanties appropriées et nous nous conformerons aux exigences légales applicables concernant la confidentialité des enfants et le consentement parental."
+      {
+        "title": "10. Âge des utilisateurs",
+        "blocks": [
+          {
+            "p": "Vous devez avoir au moins 15 ans pour créer un compte : c'est l'âge de la majorité numérique en France. En dessous de cet âge, l'autorisation d'un parent ou d'un représentant légal est nécessaire, comme l'indiquent nos {termsOfService}. Si vous pensez qu'un enfant a créé un compte sans cette autorisation, écrivez-nous et nous supprimerons le compte."
+          }
+        ]
       },
-      "11": {
-        "title": "11. Modifications de cette Politique de confidentialité",
-        "content": "Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre pour refléter les modifications apportées à nos services, à nos pratiques de traitement des données ou aux lois applicables. La date de la dernière révision sera indiquée ci-dessous."
+      {
+        "title": "11. Modifications de cette politique",
+        "blocks": [
+          {
+            "p": "Cette politique décrit la version du projet actuellement déployée. Si notre façon de traiter vos données change, nous mettrons à jour cette page ainsi que la date affichée en haut."
+          }
+        ]
       },
-      "12": {
+      {
         "title": "12. Nous contacter",
-        "content": "Si vous avez des questions sur cette Politique de confidentialité ou sur la façon dont nous traitons vos données personnelles, veuillez nous contacter à"
+        "blocks": [
+          {
+            "p": "Pour toute question sur cette politique ou sur vos données personnelles, écrivez à {email}. Le cadre légal que nous appliquons est détaillé dans notre {gdprPolicy}."
+          }
+        ]
       }
-    }
+    ]
   },
   "gdprPage": {
     "label": "Légal & Conformité",
     "title": "Politique de conformité RGPD",
-    "intro": "Notre approche de la protection des données personnelles, des droits à la vie privée et de la conformité au Règlement Général sur la Protection des Données.",
-    "sections": {
-      "1": {
+    "intro": "Comment Transcendence applique le Règlement général sur la protection des données (RGPD), principe par principe.",
+    "sections": [
+      {
         "title": "1. Introduction",
-        "content": "The 42 Chosen s'engage à protéger les données personnelles et à respecter les droits à la vie privée des individus. Cette Politique de conformité RGPD décrit les principes et procédures que nous suivons pour protéger les données personnelles conformément au Règlement Général sur la Protection des Données (UE) 2016/679 (RGPD), le cas échéant."
-      },
-      "2": {
-        "title": "2. Champ d'application de cette politique",
-        "content": "Cette politique s'applique aux données personnelles traitées par The 42 Chosen en lien avec notre site web, application, produits, services et opérations commerciales. Elle s'applique aux employés, sous-traitants et prestataires de services qui traitent des données personnelles en notre nom, dans la mesure où cela concerne leurs rôles et obligations contractuelles."
-      },
-      "3": {
-        "title": "3. Principes du traitement des données",
-        "intro": "Nous nous efforçons de traiter les données personnelles conformément aux principes suivants du RGPD :",
-        "points": [
+        "blocks": [
           {
-            "bold": "Licéité, loyauté et transparence :",
-            "text": "Les données sont traitées de manière licite, loyale et transparente."
-          },
-          {
-            "bold": "Limitation des finalités :",
-            "text": "Les données sont collectées pour des finalités déterminées, explicites et légitimes."
-          },
-          {
-            "bold": "Minimisation des données :",
-            "text": "Seules les données nécessaires à la finalité prévue sont collectées."
-          },
-          {
-            "bold": "Exactitude :",
-            "text": "Des mesures raisonnables sont prises pour garder les données personnelles exactes et à jour."
-          },
-          {
-            "bold": "Limitation de la conservation :",
-            "text": "Les données ne sont pas conservées plus longtemps que nécessaire, sous réserve des exigences légales."
-          },
-          {
-            "bold": "Intégrité et confidentialité :",
-            "text": "Des garanties appropriées sont utilisées pour protéger les données personnelles."
-          },
-          {
-            "bold": "Responsabilité :",
-            "text": "Nous visons à démontrer notre conformité avec les exigences applicables en matière de protection des données."
+            "p": "{company} est l'équipe de cinq étudiants de 42 Paris qui a conçu Transcendence et le fait fonctionner. Cette page explique comment le projet respecte le Règlement général sur la protection des données (UE) 2016/679 (RGPD) et la loi Informatique et Libertés. Elle complète notre {privacyPolicy}, qui liste les données que nous détenons, pourquoi et pendant combien de temps."
           }
         ]
       },
-      "4": {
-        "title": "4. Bases légales du traitement",
-        "intro": "Nous ne traitons les données personnelles que lorsqu'il existe une base légale appropriée en vertu de l'article 6 du RGPD. Selon la finalité, cela peut inclure :",
-        "points": [
+      {
+        "title": "2. Champ d'application de cette politique",
+        "blocks": [
           {
-            "bold": "Consentement :",
-            "text": "Lorsqu'une personne a librement donné son consentement à une activité de traitement spécifique."
+            "p": "Cette politique s'applique à toutes les données personnelles traitées par le site et le jeu Transcendence : comptes et profils, sessions d'invités, parties, chat et journaux techniques."
           },
           {
-            "bold": "Contrat :",
-            "text": "Lorsque le traitement est nécessaire à l'exécution d'un contrat ou à la prise de mesures précontractuelles demandées."
-          },
-          {
-            "bold": "Obligation légale :",
-            "text": "Lorsque le traitement est requis pour se conformer à la loi applicable."
-          },
-          {
-            "bold": "Intérêts légitimes :",
-            "text": "Lorsque nos intérêts légitimes ne prévalent pas sur les droits et libertés de la personne."
-          },
-          {
-            "bold": "Intérêts vitaux ou mission d'intérêt public :",
-            "text": "Lorsque les conditions légales applicables à ces bases sont remplies."
+            "p": "Transcendence est un projet d'école sans but commercial. Il n'a ni salariés, ni clients, ni sous-traitants : le serveur et les données sont gérés uniquement par les cinq membres de l'équipe."
           }
-        ],
-        "outro": "La base légale applicable est déterminée pour chaque finalité de traitement et communiquée lorsque cela est requis."
+        ]
       },
-      "5": {
-        "title": "5. Droits des personnes concernées",
-        "intro": "Sous réserve des conditions et exceptions prévues par le RGPD, les personnes peuvent exercer les droits suivants :",
-        "points": [
-          "Droit d'accès aux données personnelles.",
-          "Droit de rectification des données inexactes.",
-          "Droit à l'effacement, également connu sous le nom de droit à l'oubli.",
-          "Droit à la limitation du traitement.",
-          "Droit à la portabilité des données, le cas échéant.",
-          "Droit de s'opposer à certaines activités de traitement.",
-          "Droits relatifs aux décisions fondées exclusivement sur un traitement automatisé, y compris le profilage, le cas échéant.",
-          "Droit de retirer son consentement lorsque le traitement est fondé sur celui-ci."
-        ],
-        "contactIntro": "Les demandes peuvent être envoyées à",
-        "outro": "Nous répondrons dans les délais impartis par la loi applicable. En vertu du RGPD, le délai habituel est d'un mois, sous réserve des prolongations autorisées et des exigences de notification."
+      {
+        "title": "3. Principes de protection des données",
+        "blocks": [
+          {
+            "p": "Voici comment chaque principe de l'article 5 du RGPD est appliqué dans le projet :"
+          },
+          {
+            "ul": [
+              "**Licéité, loyauté et transparence :** chaque utilisation des données repose sur une base légale (section 4) et est décrite dans la {privacyPolicy}. Rien n'est collecté à votre insu.",
+              "**Limitation des finalités :** vos données servent à faire fonctionner le jeu et à le sécuriser, et à rien d'autre : ni publicité, ni profilage, ni revente.",
+              "**Minimisation des données :** un compte ne demande qu'une adresse e-mail, un nom d'utilisateur et un mot de passe ; jouer en invité ne demande qu'un nom. Nous ne demandons jamais de vrai nom, de numéro de téléphone ni d'adresse.",
+              "**Exactitude :** vous pouvez corriger vous-même, à tout moment, votre adresse e-mail, votre nom d'utilisateur, votre nom d'affichage et votre avatar.",
+              "**Limitation de la conservation :** les parties et les messages du chat ne vivent qu'en mémoire, les journaux sont supprimés au bout de 30 jours et un compte est effacé sur demande.",
+              "**Intégrité et confidentialité :** connexions chiffrées, mots de passe hachés et accès restreint au serveur (section 6).",
+              "**Responsabilité :** cette page, la {privacyPolicy} et la documentation du projet décrivent ce qui est traité et comment."
+            ]
+          }
+        ]
       },
-      "6": {
+      {
+        "title": "4. Bases légales du traitement",
+        "blocks": [
+          {
+            "p": "Chaque traitement repose sur l'une des bases légales de l'article 6 du RGPD :"
+          },
+          {
+            "ul": [
+              "**Contrat** (article 6.1.b) : créer votre compte, vous connecter, faire fonctionner les parties et le chat, gérer votre liste d'amis et votre statut en ligne. Ces opérations sont nécessaires pour fournir le service décrit dans nos {termsOfService}.",
+              "**Intérêt légitime** (article 6.1.f) : les journaux techniques et les mesures de sécurité. Notre intérêt est de garder le service disponible et de détecter les abus ; les données concernées sont limitées et conservées peu de temps.",
+              "**Obligation légale** (article 6.1.c) : uniquement si une loi ou un tribunal nous imposait de conserver ou de communiquer des données."
+            ]
+          },
+          {
+            "p": "Nous ne nous appuyons pas sur le consentement, car rien de ce que nous faisons ne l'exige : il n'y a ni cookie facultatif, ni lettre d'information, ni prospection. Nous ne demandons aucune donnée sensible (santé, opinions, religion, etc.) et nous vous invitons à ne pas en partager dans le chat ni dans votre profil."
+          }
+        ]
+      },
+      {
+        "title": "5. Vos droits",
+        "blocks": [
+          {
+            "p": "Le RGPD vous donne les droits suivants sur vos données personnelles :"
+          },
+          {
+            "ul": [
+              "Droit d'accès : savoir quelles données nous détenons sur vous et en recevoir une copie.",
+              "Droit de rectification : faire corriger des données inexactes. Vous pouvez le faire vous-même depuis votre page de profil.",
+              "Droit à l'effacement : faire supprimer votre compte et ses données.",
+              "Droit à la limitation du traitement et droit d'opposition, dans les cas prévus par le RGPD.",
+              "Droit à la portabilité : recevoir les données que vous nous avez fournies dans un format structuré et couramment utilisé."
+            ]
+          },
+          {
+            "p": "Pour les exercer, écrivez à {email}, si possible depuis l'adresse e-mail de votre compte, afin que nous puissions vérifier que la demande vient bien de vous. Nous répondons gratuitement dans un délai d'un mois ; ce délai peut être prolongé de deux mois pour une demande complexe, auquel cas nous vous en expliquons la raison."
+          },
+          {
+            "p": "Aucune décision vous concernant n'est prise de façon automatisée. L'IA du jeu ne fait que tenir le rôle d'un maître-espion : elle reçoit les mots du plateau et rien sur les joueurs."
+          }
+        ]
+      },
+      {
         "title": "6. Sécurité des données",
-        "content": "Nous mettons en œuvre et maintenons des mesures techniques et organisationnelles appropriées conçues pour protéger les données personnelles contre la destruction, la perte, l'altération accidentelle ou illicite, la divulgation non autorisée ou l'accès non autorisé. Selon les risques encourus, ces mesures peuvent inclure des contrôles d'accès, le chiffrement, des sauvegardes sécurisées, la formation du personnel et des examens réguliers de la sécurité. Les mesures mises en œuvre doivent refléter nos systèmes et pratiques réels."
+        "blocks": [
+          {
+            "p": "Les mesures techniques et organisationnelles en place sont les suivantes :"
+          },
+          {
+            "ul": [
+              "Chiffrement des échanges : HTTPS uniquement (TLS 1.2 ou 1.3), avec un certificat auto-signé ; le HTTP est redirigé vers HTTPS.",
+              "Mots de passe : hachés avec bcrypt, jamais enregistrés ni journalisés en clair.",
+              "Sessions : le cookie de session est chiffré, hors de portée des scripts et limité à 30 jours. Se déconnecter, ou modifier l'adresse e-mail ou le nom d'utilisateur, révoque toutes les sessions du compte.",
+              "Cloisonnement : chaque composant tourne dans son propre conteneur. Seul le serveur web est exposé ; la base de données, le système de journaux et les outils d'administration ne sont pas joignables depuis l'extérieur du serveur et exigent un mot de passe.",
+              "Protection du navigateur : une politique de sécurité du contenu (CSP) stricte avec un nonce renouvelé à chaque page, aucun script tiers, et l'interdiction d'afficher le site dans un cadre.",
+              "Identifiants pseudonymes : dans un salon, les joueurs sont désignés par un identifiant opaque ; leur adresse e-mail n'est jamais envoyée aux autres personnes.",
+              "Supervision : les journaux et les métriques sont surveillés (ELK, Prometheus, Grafana) et une alerte est émise lorsqu'un service tombe."
+            ]
+          }
+        ]
       },
-      "7": {
+      {
         "title": "7. Conservation des données",
-        "content": "Les données personnelles ne sont conservées que le temps nécessaire aux fins pour lesquelles elles ont été collectées, à moins qu'une période plus longue ne soit requise ou autorisée par la loi. Les durées de conservation sont déterminées en fonction du type de données, de la finalité du traitement, des obligations légales applicables et des délais de prescription pertinents. Les données qui ne sont plus nécessaires sont supprimées de manière sécurisée ou anonymisées, le cas échéant."
+        "blocks": [
+          {
+            "p": "Les données ne sont conservées que le temps où elles sont utiles :"
+          },
+          {
+            "ul": [
+              "Compte, profil et liste d'amis : jusqu'à la suppression du compte.",
+              "Session de connexion : 30 jours au maximum. Cookie d'invité : 24 heures. Cookie de langue : 1 an.",
+              "Parties et messages du chat : en mémoire uniquement, jusqu'à la suppression du salon pour inactivité ou au redémarrage du serveur.",
+              "Journaux techniques : 30 jours, puis suppression automatique ; sauvegardes nocturnes des journaux : 90 jours au maximum."
+            ]
+          },
+          {
+            "p": "Le détail figure à la section 4 de la {privacyPolicy}."
+          }
+        ]
       },
-      "8": {
+      {
         "title": "8. Sous-traitants et tiers",
-        "content": "Nous pouvons faire appel à des prestataires de services tiers pour soutenir nos opérations, tels que des fournisseurs d'hébergement, d'infrastructure, d'analyse, d'assistance client ou de traitement des paiements. Lorsqu'un prestataire agit en tant que sous-traitant en notre nom, nous mettons en œuvre les dispositions contractuelles requises par l'article 28 du RGPD, le cas échéant. Nous prenons des mesures appropriées pour évaluer les prestataires et limiter leur accès aux seules données personnelles nécessaires à l'exécution de leurs services."
+        "blocks": [
+          {
+            "p": "Nous n'avons confié vos données à aucun sous-traitant au sens de l'article 28 du RGPD. Il n'y a ni hébergeur cloud, ni service de mesure d'audience, ni outil de support client, ni prestataire de paiement : le service est gratuit et n'encaisse aucun paiement."
+          },
+          {
+            "p": "Tous les composants (serveur web, base de données, serveur temps réel, IA, outils de journalisation et de supervision) tournent dans des conteneurs sur un seul ordinateur de l'école 42 Paris, que l'équipe exploite elle-même. Les polices, les images et les scripts sont servis par notre serveur : votre navigateur ne contacte aucun tiers lorsque vous utilisez le site."
+          }
+        ]
       },
-      "9": {
+      {
         "title": "9. Transferts internationaux de données",
-        "content": "Lorsque des données personnelles sont transférées en dehors de l'Espace économique européen, nous nous assurons qu'un mécanisme de transfert approprié et des garanties sont en place lorsque le chapitre V du RGPD l'exige. Selon les circonstances, cela peut inclure une décision d'adéquation, des clauses contractuelles types et des mesures supplémentaires si nécessaire."
+        "blocks": [
+          {
+            "p": "Il n'y en a aucun. Vos données sont stockées sur un ordinateur de l'école 42 Paris, en France, et ne sont pas transférées hors de l'Union européenne."
+          },
+          {
+            "p": "Si vous utilisez l'adresse Tor, le réseau Tor relaie votre connexion chiffrée jusqu'à notre serveur ; les données, elles, restent stockées uniquement sur cette machine."
+          }
+        ]
       },
-      "10": {
+      {
         "title": "10. Violations de données personnelles",
-        "content": "Nous maintenons des procédures pour identifier, évaluer, documenter et réagir aux violations de données personnelles. Lorsque le RGPD l'exige, nous notifions l'autorité de contrôle compétente dans les meilleurs délais et, si possible, dans les 72 heures après en avoir pris connaissance. Les personnes concernées sont informées dans les meilleurs délais lorsque la violation est susceptible d'engendrer un risque élevé pour leurs droits et libertés, sous réserve des exceptions applicables."
+        "blocks": [
+          {
+            "p": "En cas de violation de données, l'équipe en évalue les conséquences, la documente et en corrige la cause. Lorsque la violation est susceptible d'engendrer un risque pour les personnes concernées, nous la notifions à la CNIL dans les 72 heures après en avoir pris connaissance ; lorsque le risque est élevé, nous informons aussi les personnes concernées dans les meilleurs délais."
+          },
+          {
+            "p": "Ce sont les journaux techniques, conservés 30 jours, qui nous permettent de détecter un tel incident et d'en rechercher l'origine."
+          }
+        ]
       },
-      "11": {
+      {
         "title": "11. Protection des données dès la conception et par défaut",
-        "content": "Nous visons à intégrer la protection des données dans la conception et le développement de nos produits, services et processus. Le cas échéant, nous appliquons la minimisation des données, les restrictions d'accès, des paramètres respectueux de la vie privée et d'autres garanties dès les premières étapes du développement et tout au long du cycle de vie des données."
+        "blocks": [
+          {
+            "p": "La protection de la vie privée a été prise en compte dès la conception du projet :"
+          },
+          {
+            "ul": [
+              "Vous pouvez jouer sans compte : un nom d'invité suffit.",
+              "Le jeu n'envoie jamais votre adresse e-mail aux autres joueurs.",
+              "Les parties et les messages du chat ne sont pas enregistrés dans la base de données.",
+              "Les pages de profil ne sont visibles que par les utilisateurs connectés.",
+              "Le site ne dépose aucun cookie tant que vous ne vous connectez pas, ne jouez pas en invité ou ne choisissez pas une langue."
+            ]
+          }
+        ]
       },
-      "12": {
-        "title": "12. Analyses d'impact sur la protection des données",
-        "content": "Lorsqu'un type de traitement est susceptible d'engendrer un risque élevé pour les droits et libertés des personnes, nous évaluons si une Analyse d'Impact sur la Protection des Données (AIPD) est requise en vertu de l'article 35 du RGPD. Si nécessaire, l'évaluation est réalisée avant le début du traitement concerné."
+      {
+        "title": "12. Analyse d'impact relative à la protection des données",
+        "blocks": [
+          {
+            "p": "Une analyse d'impact (article 35 du RGPD) est obligatoire lorsqu'un traitement est susceptible d'engendrer un risque élevé pour les personnes. Ce n'est pas le cas ici : le projet traite un petit volume de données courantes, sans donnée sensible, sans profilage et sans surveillance à grande échelle. Nous en réaliserions une avant d'ajouter une fonctionnalité qui changerait cette situation."
+          }
+        ]
       },
-      "13": {
+      {
         "title": "13. Données personnelles des enfants",
-        "content": "Lorsque nos services impliquent les données personnelles d'enfants, nous appliquons des garanties appropriées et nous conformons aux exigences légales supplémentaires applicables aux enfants. Lorsque le consentement est utilisé pour un service en ligne offert directement à un enfant, les règles applicables sur l'autorisation parentale et l'âge du consentement sont prises en compte."
+        "blocks": [
+          {
+            "p": "Il faut avoir au moins 15 ans pour créer un compte : c'est l'âge de la majorité numérique en France. En dessous de cet âge, l'autorisation d'un parent ou d'un représentant légal est nécessaire, comme l'indiquent nos {termsOfService}. Un compte créé sans cette autorisation est supprimé dès que nous en sommes informés."
+          }
+        ]
       },
-      "14": {
+      {
         "title": "14. Cookies et consentement",
-        "content": "Lorsque les cookies ou technologies similaires nécessitent un consentement, nous fournissons des informations appropriées et obtenons un consentement valide avant d'activer les technologies concernées. Toute exemption de consentement est évaluée selon les règles applicables."
+        "blocks": [
+          {
+            "p": "Le site n'utilise que des cookies strictement nécessaires à un service que vous avez demandé : garder votre session ouverte, protéger les formulaires, retenir votre nom d'invité et votre langue. Ces cookies sont dispensés de consentement en vertu de l'article 82 de la loi Informatique et Libertés : aucun bandeau n'est donc affiché. La liste des cookies figure à la section 7 de la {privacyPolicy}."
+          }
+        ]
       },
-      "15": {
-        "title": "15. Responsabilités et obligation de rendre des comptes",
-        "content": "The 42 Chosen est responsable de la mise en œuvre des mesures de protection des données applicables à ses activités. Les responsabilités peuvent inclure la tenue de registres de traitement le cas échéant, la révision des mesures de sécurité, la gestion des demandes des personnes concernées, l'évaluation des fournisseurs et la formation pertinente du personnel. Un Délégué à la Protection des Données (DPO) sera nommé lorsque la loi l'exige."
+      {
+        "title": "15. Responsabilités",
+        "blocks": [
+          {
+            "p": "L'équipe, dans son ensemble, est responsable de traitement. Compte tenu de la taille et de la nature du projet, le RGPD n'impose pas de délégué à la protection des données (article 37) et aucun n'a été désigné : les demandes sont traitées par l'équipe à l'adresse {email}."
+          },
+          {
+            "p": "L'accès au serveur, à la base de données et aux consoles d'administration est réservé aux membres de l'équipe et protégé par des mots de passe."
+          }
+        ]
       },
-      "16": {
-        "title": "16. Plaintes et autorités de contrôle",
-        "content": "Les personnes qui estiment que leurs données personnelles ont été traitées de manière illicite peuvent nous contacter en utilisant les coordonnées ci-dessous. Elles ont également le droit de déposer une plainte auprès d'une autorité de contrôle compétente, en particulier dans l'État membre de l'UE de leur résidence habituelle, de leur lieu de travail ou du lieu de l'infraction présumée, sous réserve des règles applicables. En France, l'autorité de contrôle est la Commission Nationale de l'Informatique et des Libertés (CNIL)."
+      {
+        "title": "16. Réclamations et autorités de contrôle",
+        "blocks": [
+          {
+            "p": "Si vous estimez que vos données ne sont pas traitées correctement, écrivez-nous d'abord à {email} : nous ferons de notre mieux pour résoudre le problème. Vous pouvez aussi déposer une réclamation auprès d'une autorité de contrôle, notamment dans l'État membre de l'Union européenne où vous résidez ou travaillez. En France, il s'agit de la Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, www.cnil.fr."
+          }
+        ]
       },
-      "17": {
-        "title": "17. Mises à jour de la politique",
-        "content": "Nous pouvons mettre à jour cette politique pour refléter les changements dans nos opérations, mesures techniques ou exigences légales. La dernière version sera publiée sur cette page avec sa date de révision."
+      {
+        "title": "17. Mises à jour de cette politique",
+        "blocks": [
+          {
+            "p": "Cette politique est mise à jour chaque fois que le projet ou la loi évolue. La version en vigueur est publiée sur cette page, avec la date de sa dernière mise à jour en haut."
+          }
+        ]
       },
-      "18": {
+      {
         "title": "18. Coordonnées",
-        "intro": "Pour toute question concernant cette politique ou nos pratiques de protection des données personnelles, veuillez contacter :",
-        "company": "Société :",
-        "address": "Adresse :",
-        "email": "Contact vie privée :"
+        "blocks": [
+          {
+            "p": "Pour toute question sur cette politique ou sur la protection de vos données :"
+          },
+          {
+            "ul": [
+              "Équipe : {company}",
+              "Adresse : {address}",
+              "E-mail : {email}"
+            ]
+          }
+        ]
       }
-    }
+    ]
   },
   "commons": {
     "lastUpdated": "Dernière mise à jour :",

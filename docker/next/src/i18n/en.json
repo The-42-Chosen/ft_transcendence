@@ -144,7 +144,7 @@
             "ul": [
               "Create or join game rooms using a room code.",
               "Play as an agent, a spymaster, or a spectator in a red or blue team.",
-              "Create a user profile with a display name, a bio, and an avatar.",
+              "Create a user profile with a display name and an avatar.",
               "Add other players as friends and see their online presence."
             ]
           },
@@ -168,7 +168,7 @@
             "p": "**Registered accounts:** To create an account, you provide an email address, a username, and a password. You agree to provide accurate information and to keep your password confidential. You are responsible for all activity carried out through your account, and you must notify us promptly of any unauthorized use."
           },
           {
-            "p": "**Guest access:** You may play without an account by choosing a guest name. Guest names are stored only in your browser for the duration of your session and are not linked to a permanent profile. Guest progress is not saved."
+            "p": "**Guest access:** You may play without an account by choosing a guest name. The guest name is kept in a cookie in your browser for 24 hours and is not linked to a permanent profile. Guest progress is not saved."
           }
         ]
       },
@@ -277,240 +277,480 @@
   "aboutPage": {
     "label": "About Us",
     "title": "Les Tontons Forkers & Cie.",
-    "intro": "A lovely group of tutors. Thanks Tonton!"
+    "intro": "A lovely group of tutors. Thanks Tonton!",
+    "sections": [
+      {
+        "title": "The project",
+        "blocks": [
+          {
+            "p": "Transcendence, also known as **Happy End**, is an online adaptation of the board game Codenames. Two teams, red and blue, face each other: each spymaster gives one-word clues to help the operatives of the team find their words on the board, while avoiding the assassin."
+          },
+          {
+            "p": "It is our version of ft_transcendence, the final project of the 42 common core: a complete web application, built as a team, from the database to the interface."
+          }
+        ]
+      },
+      {
+        "title": "What you can do",
+        "blocks": [
+          {
+            "ul": [
+              "Play with an account or as a guest, in a room that your friends join with a six-character code.",
+              "Take the seat of a spymaster or of an operative, or watch a game as a spectator.",
+              "Let our AI, **Agent Fmotte**, be the spymaster of a team when players are missing.",
+              "Chat with the whole room, or between spymasters on a private channel.",
+              "Add friends and see who is online.",
+              "Use the site in French, English or Spanish, and even through the Tor network."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "How it is built",
+        "blocks": [
+          {
+            "p": "The site is written with Next.js and React, the accounts are stored in a PostgreSQL database and the games are synchronized in real time with Socket.IO. The AI is a Python service that compares word vectors (fastText) to find its clues. Everything runs in Podman containers behind an nginx server, with an ELK stack for the logs and Prometheus and Grafana for monitoring."
+          }
+        ]
+      },
+      {
+        "title": "The team",
+        "blocks": [
+          {
+            "p": "We are five students of 42 Paris:"
+          },
+          {
+            "ul": [
+              "**erpascua**: Product Owner.",
+              "**gpollast**: Technical Lead (back end and user management).",
+              "**fmotte**: AI specialist. The AI of the game is named after this login.",
+              "**sbrochar**: Tor specialist (also translations and front end).",
+              "**bsuger**: Project Manager and DevOps (containers, logs and monitoring)."
+            ]
+          },
+          {
+            "p": "A question, a bug to report or a request about your data? Write to {email}. You can also read our {termsOfService} and our {privacyPolicy}."
+          }
+        ]
+      }
+    ]
   },
   "privacyPage": {
     "label": "Legal Information",
     "title": "Privacy Policy",
-    "intro": "Learn how we collect, use, store, and protect your personal information.",
-    "sections": {
-      "1": {
-        "title": "1. Data Controller",
-        "intro": "The data controller responsible for the processing of personal data collected through this website or application is:",
-        "company": "Company / Name:",
-        "address": "Address:",
-        "email": "Email:"
+    "intro": "What data Transcendence collects when you play, why, for how long, and how to exercise your rights.",
+    "sections": [
+      {
+        "title": "1. Who we are",
+        "blocks": [
+          {
+            "p": "Transcendence is an online word game built by five students of 42 Paris as a school project. It is free and non-commercial. The team is responsible for the personal data processed on this website (the \"data controller\"):"
+          },
+          {
+            "ul": [
+              "Team: {company}",
+              "Address: {address}",
+              "Email: {email}"
+            ]
+          }
+        ]
       },
-      "2": {
-        "title": "2. Personal Data We Collect",
-        "intro": "Depending on how you use our services, we may collect the following categories of personal data:",
-        "points": [
-          "Identity information, such as your name and surname.",
-          "Contact details, such as your email address and phone number.",
-          "Account information required to create and manage your user account.",
-          "Technical information, such as your IP address, browser type, device information, and technical logs, where collected.",
-          "Information you voluntarily provide through forms or messages."
-        ],
-        "outro": "We only collect personal data that is necessary for the purposes described in this Privacy Policy."
+      {
+        "title": "2. Data we collect",
+        "blocks": [
+          {
+            "p": "We collect only what the game needs. We never ask for your real name, your postal address, your phone number, your location or any payment information."
+          },
+          {
+            "ul": [
+              "**Account:** your email address, your username and your password. The password is stored only as a bcrypt hash: nobody, including us, can read it.",
+              "**Profile:** a display name and avatar images, if you choose to add them. The profile also has a short presentation text (\"bio\"), which the site does not let you fill in yet.",
+              "**Account activity:** the date your account was created, the date it was last modified and the last time you were seen online.",
+              "**Friends:** the list of players you added as friends, with the date.",
+              "**Guest play:** if you play without an account, the guest name you choose and a random identifier. They are kept in a cookie in your browser; nothing is written in our database.",
+              "**Games and chat:** the rooms you join, your team and your role, the clues and the words you play, and the messages you send in the chat. They only exist in the memory of the server while the room is open and are never written to the database.",
+              "**Technical logs:** for each request, the web server records the date and time, the IP address the request comes from, the address requested (which can contain a username or a room code), the result, the referring page and the identification string of your browser. The application also records events such as sign-ins, failed sign-in attempts, profile changes and room creations, identified by the technical number of the account or the random identifier of the guest. Passwords are never written to the logs."
+            ]
+          }
+        ]
       },
-      "3": {
-        "title": "3. How and Why We Use Your Data",
-        "intro": "We may use your personal data to:",
-        "points": [
-          "Provide and operate our services.",
-          "Create and manage user accounts.",
-          "Respond to inquiries and provide customer support.",
-          "Maintain security and prevent fraud or misuse.",
-          "Comply with applicable legal obligations.",
-          "Send marketing communications where legally permitted and, when required, with your consent."
-        ],
-        "outro": "Depending on the processing activity, our legal basis may be the performance of a contract, your consent, compliance with a legal obligation, or our legitimate interests."
+      {
+        "title": "3. Why we use your data",
+        "blocks": [
+          {
+            "p": "Each use of your data rests on a legal basis provided for by the GDPR:"
+          },
+          {
+            "ul": [
+              "**To provide the game** (performance of our {termsOfService}): create your account, sign you in, show your name and your avatar to the people in your room, relay the moves and the chat messages, manage your friends list and show whether you are online.",
+              "**To remember your choices** (same basis): the language you selected and your guest name.",
+              "**To keep the service secure and running** (our legitimate interest): technical logs let us detect failures, abuse and intrusion attempts."
+            ]
+          },
+          {
+            "p": "We do not use your data for advertising, we do not build profiles and no decision about you is made automatically. The service never sends you emails: your email address only serves to sign you in. The only messages you could receive from us are a reply to a request you sent us, or a notice required by law after a security incident."
+          }
+        ]
       },
-      "4": {
-        "title": "4. Data Retention",
-        "content": "We retain personal data only for as long as necessary to fulfill the purposes for which it was collected, subject to applicable legal retention requirements. Retention periods depend on the category of data and the purpose of processing."
+      {
+        "title": "4. How long we keep your data",
+        "blocks": [
+          {
+            "ul": [
+              "**Account, profile and friends:** as long as your account exists. They are erased when the account is deleted.",
+              "**Sign-in session:** 30 days at most. Signing out, or changing your email address or your username, immediately ends your sessions on all your devices.",
+              "**Guest name:** 24 hours, the lifetime of the guest cookie.",
+              "**Language:** 1 year in a cookie, and in the local storage of your browser until you clear it.",
+              "**Games and chat:** in memory only. The chat keeps the last 50 messages of each channel and forgets them when the last player leaves the room. Inactive rooms are deleted when the server cleans up: after 15 minutes in the waiting room, 1 hour during a game and 30 minutes after the end of a game. Everything is lost when the server restarts.",
+              "**Technical logs:** 30 days in our log system, then they are deleted automatically. The nightly backups of this system are kept for 90 days at most. The raw log files written on the server are erased when the deployment is reset."
+            ]
+          }
+        ]
       },
-      "5": {
-        "title": "5. Sharing of Personal Data",
-        "content": "Your personal data may be accessed by authorized personnel and technical service providers acting on our behalf, to the extent necessary to perform their services. We do not sell your personal data to third parties, provided this statement accurately reflects our actual practices. Any additional disclosure will be made only where an appropriate legal basis exists."
+      {
+        "title": "5. Who can see your data",
+        "blocks": [
+          {
+            "ul": [
+              "**The people in your room** (anyone who has its code can join, as a player, a guest or a spectator) see your name (your display name or, failing that, your username), your avatar, your team, your role, your moves and your messages. The spymasters' chat is only visible to the spymasters.",
+              "**Signed-in users** can find you by your username and open your profile: username, display name, avatar, friends list, online status and account dates. Your email address is shown to you alone.",
+              "**The team**, five students, can access the database and the logs to run the service, fix problems and keep it secure.",
+              "**No one else receives your data.** We do not sell it, rent it or share it. There is no advertising network, no audience measurement tool and no external service provider. The AI spymaster runs on the same machine as the rest of the service and only receives the words of the board."
+            ]
+          }
+        ]
       },
-      "6": {
-        "title": "6. Data Hosting and International Transfers",
-        "content": "Your personal data is hosted by 42.paris.fr in France. If personal data is transferred outside the European Economic Area, we will implement the applicable safeguards required by data protection law. Information about these safeguards will be made available where required."
+      {
+        "title": "6. Where your data is stored",
+        "blocks": [
+          {
+            "p": "The whole service (website, database, avatar files, logs) runs in containers on a single machine, a computer of the 42 Paris school, in France. Your data is stored on that machine only: no cloud provider is involved and nothing is transferred outside the European Union."
+          },
+          {
+            "p": "The site can also be reached through an onion address of the Tor network. In that case, your connection goes through the Tor network and our server never sees your IP address."
+          }
+        ]
       },
-      "7": {
-        "title": "7. Cookies and Similar Technologies",
-        "content": "This website may use cookies and similar technologies to ensure proper functionality, remember your preferences, or measure audience activity. Where consent is required, the relevant technologies will only be activated after you provide consent."
+      {
+        "title": "7. Cookies and local storage",
+        "blocks": [
+          {
+            "p": "We only use the cookies that the site needs in order to work. There is no advertising cookie, no audience measurement and no third-party cookie: this is why no consent banner is displayed. If you only read the pages, no cookie is set."
+          },
+          {
+            "ul": [
+              "`__Secure-authjs.session-token`: keeps you signed in. It contains your account number, your username and your email address in encrypted form. Lifetime: 30 days, or until you sign out.",
+              "`__Host-authjs.csrf-token` protects the sign-in and sign-out forms against forged requests, and `__Secure-authjs.callback-url` remembers the page to return to. Both disappear when you close your browser.",
+              "`guest`: your guest name and its random identifier, signed by the server so that they cannot be altered. Lifetime: 24 hours.",
+              "`lang`: the language you chose. Lifetime: 1 year. The same value is also kept in the local storage of your browser."
+            ]
+          },
+          {
+            "p": "The session, protection and guest cookies cannot be read by scripts (`HttpOnly`) and are only sent over an encrypted connection (`Secure`). You can delete all of them at any time from the settings of your browser: you will simply be signed out."
+          }
+        ]
       },
-      "8": {
-        "title": "8. Data Security",
-        "content": "We implement appropriate technical and organizational measures designed to protect personal data against unauthorized access, loss, alteration, disclosure, or destruction. These measures are adapted to our infrastructure and the nature of the data being processed."
+      {
+        "title": "8. How we protect your data",
+        "blocks": [
+          {
+            "ul": [
+              "All exchanges with the site are encrypted (HTTPS, TLS 1.2 or 1.3); HTTP requests are redirected to HTTPS. As this is a school project, the certificate is self-signed: your browser shows a warning on the first visit, but the connection is encrypted all the same.",
+              "Passwords are hashed with bcrypt before they are stored and are never written to the logs.",
+              "In a room, the other people never receive your email address: you are identified by a random-looking identifier.",
+              "Every page is sent with a strict Content Security Policy (CSP): only our own scripts can run, and the site cannot be embedded in another site.",
+              "Only the website is exposed. The database, the logs and the administration tools cannot be reached from outside the server and are protected by passwords."
+            ]
+          },
+          {
+            "p": "No system is completely secure. If a security incident affects your data, we will inform the people concerned and, where the law requires it, notify the French data protection authority (CNIL) within 72 hours."
+          }
+        ]
       },
-      "9": {
-        "title": "9. Your Privacy Rights",
-        "intro": "Depending on applicable data protection laws, you may have the right to:",
-        "points": [
-          "Request access to your personal data.",
-          "Request correction of inaccurate or incomplete data.",
-          "Request the deletion of your personal data.",
-          "Request restriction of certain processing activities.",
-          "Request data portability where applicable.",
-          "Object to certain processing activities.",
-          "Withdraw your consent at any time where processing is based on consent."
-        ],
-        "contactIntro": "To exercise your rights, contact us at",
-        "outro": "You may also lodge a complaint with your competent data protection authority, such as the CNIL in France."
+      {
+        "title": "9. Your rights",
+        "blocks": [
+          {
+            "p": "The GDPR lets you access your data, have it corrected or erased, restrict its use or object to it, and receive it in a reusable format. In practice:"
+          },
+          {
+            "ul": [
+              "**Correct:** you can change your email address, your username, your display name and your avatar yourself, from your profile page.",
+              "**Delete your account:** the site does not have a deletion button yet. Write to {email} from the email address of your account: we will delete the account, its avatar images and its friends list within one month.",
+              "**Access, portability and other requests:** write to the same address. We answer within one month, free of charge.",
+              "**Guests:** your guest name disappears when you delete the cookies of the site, or after 24 hours."
+            ]
+          },
+          {
+            "p": "If you think your rights are not respected, you can lodge a complaint with the CNIL (www.cnil.fr), the French data protection authority."
+          }
+        ]
       },
-      "10": {
-        "title": "10. Children's Privacy",
-        "content": "If our services are intended for children or may collect children's personal data, we will provide appropriate safeguards and comply with the applicable legal requirements concerning children's privacy and parental consent."
+      {
+        "title": "10. Age of users",
+        "blocks": [
+          {
+            "p": "You must be at least 15 years old to create an account: this is the age of digital consent in France. Below that age, the authorization of a parent or legal guardian is required, as stated in our {termsOfService}. If you think a child has created an account without this authorization, write to us and we will delete the account."
+          }
+        ]
       },
-      "11": {
-        "title": "11. Changes to This Privacy Policy",
-        "content": "We may update this Privacy Policy from time to time to reflect changes to our services, data processing practices, or applicable laws. The date of the latest revision will be indicated below."
+      {
+        "title": "11. Changes to this policy",
+        "blocks": [
+          {
+            "p": "This policy describes the version of the project that is currently deployed. If the way we handle your data changes, we will update this page and the date shown at the top."
+          }
+        ]
       },
-      "12": {
-        "title": "12. Contact Us",
-        "content": "If you have any questions about this Privacy Policy or how we process your personal data, please contact us at"
+      {
+        "title": "12. Contact",
+        "blocks": [
+          {
+            "p": "For any question about this policy or about your personal data, write to {email}. The legal framework we apply is detailed in our {gdprPolicy}."
+          }
+        ]
       }
-    }
+    ]
   },
   "gdprPage": {
     "label": "Legal & Compliance",
     "title": "GDPR Compliance Policy",
-    "intro": "Our approach to personal data protection, privacy rights, and compliance with the General Data Protection Regulation.",
-    "sections": {
-      "1": {
+    "intro": "How Transcendence applies the General Data Protection Regulation (GDPR), principle by principle.",
+    "sections": [
+      {
         "title": "1. Introduction",
-        "content": "The 42 Chosen is committed to protecting personal data and respecting the privacy rights of individuals. This GDPR Compliance Policy describes the principles and procedures we follow to protect personal data in accordance with the General Data Protection Regulation (EU) 2016/679 (GDPR), where applicable."
-      },
-      "2": {
-        "title": "2. Scope of This Policy",
-        "content": "This policy applies to personal data processed by The 42 Chosen in connection with our website, application, products, services, and business operations. It applies to employees, contractors, and service providers who process personal data on our behalf, to the extent relevant to their roles and contractual obligations."
-      },
-      "3": {
-        "title": "3. Principles of Data Processing",
-        "intro": "We aim to process personal data in accordance with the following GDPR principles:",
-        "points": [
+        "blocks": [
           {
-            "bold": "Lawfulness, fairness, and transparency:",
-            "text": "Data is processed lawfully, fairly, and transparently."
-          },
-          {
-            "bold": "Purpose limitation:",
-            "text": "Data is collected for specified, explicit, and legitimate purposes."
-          },
-          {
-            "bold": "Data minimization:",
-            "text": "Only data that is necessary for the intended purpose is collected."
-          },
-          {
-            "bold": "Accuracy:",
-            "text": "Reasonable steps are taken to keep personal data accurate and up to date."
-          },
-          {
-            "bold": "Storage limitation:",
-            "text": "Data is not retained longer than necessary, subject to legal requirements."
-          },
-          {
-            "bold": "Integrity and confidentiality:",
-            "text": "Appropriate safeguards are used to protect personal data."
-          },
-          {
-            "bold": "Accountability:",
-            "text": "We aim to demonstrate compliance with applicable data protection requirements."
+            "p": "{company} is the team of five students of 42 Paris who built Transcendence and keep it running. This page explains how the project complies with the General Data Protection Regulation (EU) 2016/679 (GDPR) and with the French Data Protection Act. It complements our {privacyPolicy}, which lists the data we hold, why and for how long."
           }
         ]
       },
-      "4": {
-        "title": "4. Lawful Bases for Processing",
-        "intro": "We process personal data only where an appropriate legal basis exists under Article 6 of the GDPR. Depending on the purpose, this may include:",
-        "points": [
+      {
+        "title": "2. Scope of this policy",
+        "blocks": [
           {
-            "bold": "Consent:",
-            "text": "Where an individual has freely given consent to a specific processing activity."
+            "p": "This policy applies to all the personal data processed by the Transcendence website and game: accounts and profiles, guest sessions, games, chat and technical logs."
           },
           {
-            "bold": "Contract:",
-            "text": "Where processing is necessary to perform a contract or take requested pre-contractual steps."
-          },
-          {
-            "bold": "Legal obligation:",
-            "text": "Where processing is required to comply with applicable law."
-          },
-          {
-            "bold": "Legitimate interests:",
-            "text": "Where our legitimate interests do not override the individual's rights and freedoms."
-          },
-          {
-            "bold": "Vital interests or public task:",
-            "text": "Where the applicable legal conditions for these bases are met."
+            "p": "Transcendence is a non-commercial school project. It has no employees, no customers and no subcontractors: the server and the data are managed by the five members of the team only."
           }
-        ],
-        "outro": "The applicable legal basis is determined for each processing purpose and communicated where required."
+        ]
       },
-      "5": {
-        "title": "5. Data Subject Rights",
-        "intro": "Subject to the conditions and exceptions set out in the GDPR, individuals may exercise the following rights:",
-        "points": [
-          "Right of access to personal data.",
-          "Right to rectification of inaccurate data.",
-          "Right to erasure, also known as the right to be forgotten.",
-          "Right to restriction of processing.",
-          "Right to data portability, where applicable.",
-          "Right to object to certain processing activities.",
-          "Rights relating to decisions based solely on automated processing, including profiling, where applicable.",
-          "Right to withdraw consent where processing relies on consent."
-        ],
-        "contactIntro": "Requests can be sent to",
-        "outro": "We will respond within the time limits required by applicable law. Under the GDPR, the usual deadline is one month, subject to permitted extensions and notification requirements."
+      {
+        "title": "3. Data protection principles",
+        "blocks": [
+          {
+            "p": "Here is how each principle of Article 5 of the GDPR is applied in the project:"
+          },
+          {
+            "ul": [
+              "**Lawfulness, fairness and transparency:** each use of the data rests on a legal basis (section 4) and is described in the {privacyPolicy}. Nothing is collected without your knowledge.",
+              "**Purpose limitation:** your data is used to run the game and to keep it secure, and for nothing else: no advertising, no profiling, no resale.",
+              "**Data minimization:** an account only requires an email address, a username and a password; playing as a guest only requires a name. We never ask for a real name, a phone number or an address.",
+              "**Accuracy:** you can correct your email address, your username, your display name and your avatar yourself, at any time.",
+              "**Storage limitation:** games and chat messages only live in memory, logs are deleted after 30 days and an account is erased on request.",
+              "**Integrity and confidentiality:** encrypted connections, hashed passwords and restricted access to the server (section 6).",
+              "**Accountability:** this page, the {privacyPolicy} and the documentation of the project describe what is processed and how."
+            ]
+          }
+        ]
       },
-      "6": {
-        "title": "6. Data Security",
-        "content": "We implement and maintain appropriate technical and organizational measures designed to protect personal data against accidental or unlawful destruction, loss, alteration, unauthorized disclosure, or unauthorized access. Depending on the risks involved, these measures may include access controls, encryption, secure backups, staff training, and regular security reviews. The measures implemented must reflect our actual systems and practices."
+      {
+        "title": "4. Lawful bases for processing",
+        "blocks": [
+          {
+            "p": "Each processing operation rests on one of the legal bases of Article 6 of the GDPR:"
+          },
+          {
+            "ul": [
+              "**Contract** (Article 6(1)(b)): create your account, sign you in, run the games and the chat, manage your friends list and your online status. These operations are necessary to provide the service described in our {termsOfService}.",
+              "**Legitimate interest** (Article 6(1)(f)): the technical logs and the security measures. Our interest is to keep the service available and to detect abuse; the data involved is limited and kept for a short time.",
+              "**Legal obligation** (Article 6(1)(c)): only if a law or a court required us to keep or to hand over data."
+            ]
+          },
+          {
+            "p": "We do not rely on consent, because nothing we do requires it: there is no optional cookie, no newsletter and no marketing. We do not ask for any sensitive data (health, opinions, religion, etc.) and we invite you not to share any in the chat or in your profile."
+          }
+        ]
       },
-      "7": {
-        "title": "7. Data Retention",
-        "content": "Personal data is retained only for as long as necessary for the purposes for which it was collected, unless a longer period is required or permitted by law. Retention periods are determined according to the type of data, the processing purpose, applicable legal obligations, and relevant limitation periods. Data that is no longer required is securely deleted or anonymized, where appropriate."
+      {
+        "title": "5. Your rights",
+        "blocks": [
+          {
+            "p": "The GDPR gives you the following rights over your personal data:"
+          },
+          {
+            "ul": [
+              "Right of access: know which data we hold about you and receive a copy of it.",
+              "Right to rectification: have inaccurate data corrected. You can do it yourself from your profile page.",
+              "Right to erasure: have your account and its data deleted.",
+              "Right to restriction of processing and right to object, in the cases provided for by the GDPR.",
+              "Right to data portability: receive the data you gave us in a structured and commonly used format."
+            ]
+          },
+          {
+            "p": "To exercise them, write to {email}, if possible from the email address of your account, so that we can check that the request really comes from you. We answer free of charge within one month; this period can be extended by two months for a complex request, in which case we explain why."
+          },
+          {
+            "p": "No decision about you is made automatically. The AI of the game only plays the role of a spymaster: it receives the words of the board and nothing about the players."
+          }
+        ]
       },
-      "8": {
-        "title": "8. Data Processors and Third Parties",
-        "content": "We may engage third-party service providers to support our operations, such as hosting, infrastructure, analytics, customer support, or payment processing providers. Where a provider acts as a processor on our behalf, we implement the contractual arrangements required by Article 28 of the GDPR, where applicable. We take appropriate steps to assess providers and limit their access to the personal data needed to perform their services."
+      {
+        "title": "6. Data security",
+        "blocks": [
+          {
+            "p": "The technical and organizational measures in place are the following:"
+          },
+          {
+            "ul": [
+              "Encryption of exchanges: HTTPS only (TLS 1.2 or 1.3), with a self-signed certificate; HTTP is redirected to HTTPS.",
+              "Passwords: hashed with bcrypt, never stored or logged in clear text.",
+              "Sessions: the session cookie is encrypted, out of reach of scripts and limited to 30 days. Signing out, or changing the email address or the username, revokes all the sessions of the account.",
+              "Isolation: each component runs in its own container. Only the web server is exposed; the database, the log system and the administration tools cannot be reached from outside the server and require a password.",
+              "Browser protection: a strict Content Security Policy (CSP) with a new nonce for each page, no third-party script, and no display of the site inside a frame.",
+              "Pseudonymous identifiers: in a room, players are identified by an opaque identifier; their email address is never sent to the other people.",
+              "Monitoring: logs and metrics are watched (ELK, Prometheus, Grafana) and an alert is raised when a service goes down."
+            ]
+          }
+        ]
       },
-      "9": {
-        "title": "9. International Data Transfers",
-        "content": "Where personal data is transferred outside the European Economic Area, we ensure that an appropriate transfer mechanism and safeguards are in place when required by Chapter V of the GDPR. Depending on the circumstances, this may include an adequacy decision, Standard Contractual Clauses, and supplementary measures where necessary."
+      {
+        "title": "7. Data retention",
+        "blocks": [
+          {
+            "p": "Data is only kept as long as it is useful:"
+          },
+          {
+            "ul": [
+              "Account, profile and friends list: until the account is deleted.",
+              "Sign-in session: 30 days at most. Guest cookie: 24 hours. Language cookie: 1 year.",
+              "Games and chat messages: in memory only, until the room is deleted for inactivity or the server restarts.",
+              "Technical logs: 30 days, then automatic deletion; nightly backups of the logs: 90 days at most."
+            ]
+          },
+          {
+            "p": "The details are given in section 4 of the {privacyPolicy}."
+          }
+        ]
       },
-      "10": {
-        "title": "10. Personal Data Breaches",
-        "content": "We maintain procedures for identifying, assessing, documenting, and responding to personal data breaches. Where required by the GDPR, we notify the competent supervisory authority without undue delay and, where feasible, within 72 hours after becoming aware of the breach. Affected individuals are informed without undue delay where the breach is likely to result in a high risk to their rights and freedoms, subject to applicable exceptions."
+      {
+        "title": "8. Processors and third parties",
+        "blocks": [
+          {
+            "p": "We have not entrusted your data to any processor within the meaning of Article 28 of the GDPR. There is no cloud provider, no analytics service, no customer support tool and no payment provider: the service is free and takes no payment."
+          },
+          {
+            "p": "All the components (web server, database, real-time server, AI, logging and monitoring tools) run in containers on a single computer of the 42 Paris school, which the team operates itself. Fonts, images and scripts are served by our server: your browser does not contact any third party when you use the site."
+          }
+        ]
       },
-      "11": {
-        "title": "11. Data Protection by Design and Default",
-        "content": "We aim to incorporate data protection into the design and development of our products, services, and processes. Where appropriate, we apply data minimization, access restrictions, privacy-friendly settings, and other safeguards from the earliest stages of development and throughout the data lifecycle."
+      {
+        "title": "9. International data transfers",
+        "blocks": [
+          {
+            "p": "There are none. Your data is stored on a computer of the 42 Paris school, in France, and is not transferred outside the European Union."
+          },
+          {
+            "p": "If you use the Tor address, the Tor network relays your encrypted connection to our server; the data itself is still stored on that machine only."
+          }
+        ]
       },
-      "12": {
-        "title": "12. Data Protection Impact Assessments",
-        "content": "Where a type of processing is likely to result in a high risk to individuals' rights and freedoms, we assess whether a Data Protection Impact Assessment (DPIA) is required under Article 35 of the GDPR. Where required, the assessment is completed before the relevant processing begins."
+      {
+        "title": "10. Personal data breaches",
+        "blocks": [
+          {
+            "p": "If a data breach occurs, the team assesses its consequences, documents it and fixes its cause. When the breach is likely to result in a risk for the people concerned, we notify the CNIL within 72 hours of becoming aware of it; when the risk is high, we also inform the people concerned without undue delay."
+          },
+          {
+            "p": "The technical logs, kept for 30 days, are what allows us to detect such an incident and to trace its origin."
+          }
+        ]
       },
-      "13": {
-        "title": "13. Children's Personal Data",
-        "content": "Where our services involve children's personal data, we apply appropriate safeguards and comply with the additional legal requirements applicable to children. Where consent is relied upon for an online service offered directly to a child, the applicable rules on parental authorization and the age of consent are taken into account."
+      {
+        "title": "11. Data protection by design and by default",
+        "blocks": [
+          {
+            "p": "Privacy was taken into account from the design of the project:"
+          },
+          {
+            "ul": [
+              "You can play without an account: a guest name is enough.",
+              "The game never sends your email address to the other players.",
+              "Games and chat messages are not saved in the database.",
+              "Profile pages are only visible to signed-in users.",
+              "The site does not set any cookie until you sign in, play as a guest or choose a language."
+            ]
+          }
+        ]
       },
-      "14": {
-        "title": "14. Cookies and Consent",
-        "content": "Where cookies or similar technologies require consent, we provide appropriate information and obtain valid consent before activating the relevant technologies. Any exemptions from consent are assessed according to the applicable rules."
+      {
+        "title": "12. Data protection impact assessment",
+        "blocks": [
+          {
+            "p": "An impact assessment (Article 35 of the GDPR) is mandatory when a processing operation is likely to result in a high risk for people. This is not the case here: the project processes a small volume of ordinary data, with no sensitive data, no profiling and no large-scale monitoring. We would carry one out before adding a feature that would change this situation."
+          }
+        ]
       },
-      "15": {
-        "title": "15. Responsibilities and Accountability",
-        "content": "The 42 Chosen is responsible for implementing the data protection measures applicable to its activities. Responsibilities may include maintaining records of processing where required, reviewing security measures, managing data subject requests, assessing suppliers, and providing relevant staff training. A Data Protection Officer (DPO) will be appointed where legally required."
+      {
+        "title": "13. Children's personal data",
+        "blocks": [
+          {
+            "p": "You must be at least 15 years old to create an account: this is the age of digital consent in France. Below that age, the authorization of a parent or legal guardian is required, as stated in our {termsOfService}. An account created without this authorization is deleted as soon as we are informed of it."
+          }
+        ]
       },
-      "16": {
-        "title": "16. Complaints and Supervisory Authorities",
-        "content": "Individuals who believe their personal data has been processed unlawfully may contact us using the details below. They also have the right to lodge a complaint with a competent supervisory authority, in particular in the EU Member State of their habitual residence, place of work, or the place of the alleged infringement, subject to applicable rules. In France, the supervisory authority is the Commission Nationale de l'Informatique et des Libertés (CNIL)."
+      {
+        "title": "14. Cookies and consent",
+        "blocks": [
+          {
+            "p": "The site only uses cookies that are strictly necessary for a service you asked for: staying signed in, protecting the forms, remembering your guest name and your language. These cookies are exempt from consent under Article 82 of the French Data Protection Act: no banner is therefore displayed. The list of cookies is given in section 7 of the {privacyPolicy}."
+          }
+        ]
       },
-      "17": {
-        "title": "17. Policy Updates",
-        "content": "We may update this policy to reflect changes in our operations, technical measures, or legal requirements. The latest version will be published on this page with its revision date."
+      {
+        "title": "15. Responsibilities",
+        "blocks": [
+          {
+            "p": "The team as a whole is the data controller. Given the size and the nature of the project, the GDPR does not require a data protection officer (Article 37) and none has been appointed: requests are handled by the team at {email}."
+          },
+          {
+            "p": "Access to the server, to the database and to the administration consoles is reserved for the members of the team and protected by passwords."
+          }
+        ]
       },
-      "18": {
-        "title": "18. Contact Information",
-        "intro": "For questions about this policy or our personal data protection practices, please contact:",
-        "company": "Company:",
-        "address": "Address:",
-        "email": "Privacy contact:"
+      {
+        "title": "16. Complaints and supervisory authorities",
+        "blocks": [
+          {
+            "p": "If you think your data is not handled properly, write to us first at {email}: we will do our best to solve the problem. You can also lodge a complaint with a supervisory authority, in particular in the Member State of the European Union where you live or work. In France, it is the Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, www.cnil.fr."
+          }
+        ]
+      },
+      {
+        "title": "17. Updates to this policy",
+        "blocks": [
+          {
+            "p": "This policy is updated every time the project or the law changes. The version in force is published on this page, with the date of its last update at the top."
+          }
+        ]
+      },
+      {
+        "title": "18. Contact",
+        "blocks": [
+          {
+            "p": "For any question about this policy or about the protection of your data:"
+          },
+          {
+            "ul": [
+              "Team: {company}",
+              "Address: {address}",
+              "Email: {email}"
+            ]
+          }
+        ]
       }
-    }
+    ]
   },
   "commons": {
     "lastUpdated": "Last updated:",
