@@ -939,19 +939,17 @@
     "reconnectAction": "Continue"
   },
   "friends": {
-  "title": "My friends",
-  "add": "+ Add",
-  "close": "Close",
-  "searchPlaceholder": "Search a player",
-  "emptyList": "No friends yet.",
-  "noResults": "No players found.",
-  "selectPrompt": "Select a friend to view their profile.",
-  "remove": "Remove friend",
-  "removing": "Removing...",
-  "removeError": "Could not remove this friend.",
-  "bioLabel": "BIO",
-  "noBio": "No bio yet.",
-  "gamesPlayed": "Games played",
-  "globalRank": "Global rank"
-}
+    "title": "My friends",
+    "add": "+ Add",
+    "close": "Close",
+    "searchPlaceholder": "Search a player",
+    "emptyList": "No friends yet.",
+    "noResults": "No players found.",
+    "selectPrompt": "Select a friend to view their profile.",
+    "remove": "Remove friend",
+    "removing": "Removing...",
+    "removeError": "Could not remove this friend.",
+    "bioLabel": "BIO",
+    "noBio": "No bio yet."
+  }
 }
