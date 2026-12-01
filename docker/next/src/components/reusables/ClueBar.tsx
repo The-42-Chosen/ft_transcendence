@@ -9,13 +9,13 @@ export default function ClueBar() {
   const g = t.game;
 
   return (
-    <div className="mt-6 flex flex-col gap-2 text-left">
-      <p className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70">
+    <div className="mt-1.5 flex flex-col gap-2 text-left sm:mt-6">
+      <p className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70 max-sm:hidden">
         {g.currentClue}
       </p>
       <div
         aria-live="polite"
-        className="flex min-h-15 items-center gap-2 rounded-full bg-white/70 p-2 shadow-inner ring-1 ring-amber-900/10"
+        className="flex min-h-11 items-center gap-2 rounded-full bg-white/70 p-1 shadow-inner sm:min-h-15 sm:p-2 ring-1 ring-amber-900/10"
       >
         {clue ? (
           <>
@@ -24,7 +24,7 @@ export default function ClueBar() {
             </span>
             <span
               aria-label={g.wordsCount.replace("{count}", String(clue.count))}
-              className="flex h-11 w-16 items-center justify-center rounded-full bg-amber-500 text-lg font-bold text-white"
+              className="flex h-9 w-12 items-center justify-center rounded-full bg-amber-500 sm:h-11 sm:w-16 text-lg font-bold text-white"
             >
               {clue.count}
             </span>

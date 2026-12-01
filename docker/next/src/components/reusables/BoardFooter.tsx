@@ -32,7 +32,7 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 					: g.doneGuessing;
 
 	return (
-		<footer className="@container mt-8 border-t border-amber-300/60 pt-6">
+		<footer className="@container mt-1.5 border-t border-amber-300/60 pt-1.5 sm:mt-8 sm:pt-6">
 			<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 @2xl:gap-4">
 				<Leave
 					roomCode={roomCode}
@@ -52,7 +52,7 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 					<span aria-hidden="true"/>
 				)}
 			</div>
-			<p className="mt-3 min-h-4 text-center font-agent text-xs text-black/45">{hint}</p>
+			<p className="mt-1 min-h-4 text-center font-agent text-xs text-black/45 sm:mt-3">{hint}</p>
 		</footer>
 	);
 }

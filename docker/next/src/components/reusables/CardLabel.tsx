@@ -1,16 +1,19 @@
+import type { CSSProperties } from "react";
+
 type Parameters = {
 	text: string;
 };
 
-// Bebas Neue + tracking-wider is ~0.45em per letter, so the word fits the card
-// width (100cqi) when the font size is below 100 / (0.45 * length) cqi
-function fitFontSize(text: string) {
-	return `min(1.875rem, ${(210 / Math.max(text.length, 1)).toFixed(1)}cqi)`;
-}
+export const cardShapeClass = "@container h-full min-h-10 rounded-lg px-1 sm:h-16 sm:min-h-0 sm:rounded-xl sm:px-2 lg:h-20 xl:h-24 xl:rounded-2xl xl:px-3";
+
+const fitClass = "tracking-normal text-[length:min(1.875rem,calc(250cqi/var(--len)))] sm:tracking-wide sm:text-[length:min(1.875rem,calc(235cqi/var(--len)))]";
 
 export default function CardLabel({text}: Parameters) {
 	return (
-		<span className="block w-full whitespace-nowrap text-center font-display leading-none tracking-wider" style={{ fontSize: fitFontSize(text) }}>
+		<span
+			className={`block w-full whitespace-nowrap text-center font-display leading-none ${fitClass}`}
+			style={{ "--len": Math.max(text.length, 1) } as CSSProperties}
+		>
 			{text}
 		</span>
 	);

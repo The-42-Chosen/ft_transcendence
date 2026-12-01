@@ -31,10 +31,10 @@ export default async function GamePage({ params }: Parameters) {
   const board = seatBoard(playerSeat);
 
   return (
-    <main className="min-h-screen text-center">
+    <main className="min-h-screen pb-0 text-center">
       <Header/>
       <ClueProvider roomCode={room.code} seat={playerSeat} initialState={room.viewFor(audienceOf(playerSeat))} initialLobby={room.lobbyView()}>
-        <div className="mx-auto my-4 flex w-[calc(100%-2rem)] max-w-5xl flex-col gap-4 xl:max-w-[100rem] xl:flex-row xl:gap-6">
+        <div className="mx-auto my-1 flex w-[calc(100%-0.5rem)] max-w-5xl flex-col gap-1 sm:my-4 sm:w-[calc(100%-2rem)] sm:gap-4 xl:max-w-[100rem] xl:flex-row xl:gap-6">
           <TeamPanelSide className="xl:w-80 xl:shrink-0"/>
           <Board roomCode={room.code} type={board.type} team={board.team} words={room.words} colors={room.colors}/>
           <Chat className="xl:w-80 xl:shrink-0"/>
@@ -42,7 +42,7 @@ export default async function GamePage({ params }: Parameters) {
         <GameOverSetup/>
         <GameOverModal words={room.words}/>
       </ClueProvider>
-      <Footer/>
+      <Footer fixed={false}/>
     </main>
   );
 }
