@@ -108,7 +108,7 @@
       "tabSpymasters": "Maîtres espions",
       "readOnly": "Les maîtres espions ne peuvent pas parler à leurs agents",
       "unread": "{count} nouveaux messages",
-      "playerLeft": "{username} ({role} équipe {team}) a quitté la partie",
+      "playerLeft": "{role} {username}\na quitté la partie",
       "roleSpymaster": "Maître Espion",
       "roleOperative": "Agent"
     }

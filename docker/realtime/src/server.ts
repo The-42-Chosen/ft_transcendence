@@ -114,6 +114,7 @@ function verifyToken(token: unknown): Claims | null {
 const CHAT_MAX_LENGTH = 200;
 const CHAT_NAME_MAX = 32;
 const LEAVE_DELAY = 1_000;
+const CHAT_HISTORY = 50
 
 type ChatChannel = "room" | "spymasters";
 const CHAT_CHANNELS: ChatChannel[] = ["room", "spymasters"];
