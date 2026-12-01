@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 type OnlineStatusProps = {
   userId: number;
@@ -9,6 +10,7 @@ type OnlineStatusProps = {
 export default function OnlineStatus({
   userId,
 }: OnlineStatusProps) {
+  const { t } = useLanguage();
   const [online, setOnline] = useState(false);
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function OnlineStatus({
           : "text-gray-500"
       }
     >
-      {online ? "Online" : "Offline"}
+      {online ? t.commons.online : t.commons.offline}
     </span>
   );
 }

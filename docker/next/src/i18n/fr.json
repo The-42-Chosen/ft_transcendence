@@ -895,7 +895,9 @@
   },
   "commons": {
     "lastUpdated": "Dernière mise à jour :",
-    "tableOfContents": "Table des matières"
+    "tableOfContents": "Table des matières",
+    "online": "En ligne",
+    "offline": "Hors ligne"
   },
   "notFound": {
     "title": "Page introuvable",
