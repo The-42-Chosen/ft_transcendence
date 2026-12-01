@@ -53,7 +53,7 @@ export default function Footer({ fixed = true }: Parameters) {
 
 
   return (
-    <footer className={`text flex flex-col items-center center ${fixed ? "fixed inset-x-0 bottom-0 z-40" : "relative mt-6 py-3"}`}>
+    <footer className={`text flex flex-col items-center center ${fixed ? "fixed inset-x-0 bottom-0 z-40" : "relative shrink-0 py-2"}`}>
       <ul className="grid w-full max-w-3xl grid-cols-2">
         <li className="text-center">
           <Link

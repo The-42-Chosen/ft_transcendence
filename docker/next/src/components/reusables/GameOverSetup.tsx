@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import GameSetup from "@/components/commons/GameSetup";
 import Button from "@/components/reusables/Button";
 import { useClue } from "@/components/reusables/ClueContext";
+import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 // Once the game is over, leaves the revealed board in sight and offers a new game on demand
-export default function GameOverSetup() {
+export default function GameOverSetup({ className }: { className?: string }) {
   const { revealed } = useClue();
   const { t } = useLanguage();
   const g = t.game;
@@ -26,11 +27,9 @@ export default function GameOverSetup() {
 
   return (
     <>
-      <footer className="mb-6 flex justify-center">
-        <Button variant="action" onClick={() => setOpen(true)}>
-          {g.newGame}
-        </Button>
-      </footer>
+      <Button variant="action" className={cn("h-11 px-8 py-0 text-xl", className)} onClick={() => setOpen(true)}>
+        {g.newGame}
+      </Button>
       {open && (
         <dialog
           ref={ref}

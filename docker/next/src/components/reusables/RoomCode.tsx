@@ -20,7 +20,7 @@ export default function RoomCode({ code }: Parameters) {
 	}
 
 	return (
-		<div className="mb-6 flex flex-col items-center gap-2">
+		<div className="mb-6 flex flex-col items-center gap-2 md:mb-0 md:items-end md:gap-1">
 			<span className="font-agent text-xs uppercase tracking-widest text-amber-800">{wr.roomCode}</span>
 			<button
 				type="button"

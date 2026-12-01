@@ -2,6 +2,7 @@
 
 import { useClue } from "@/components/reusables/ClueContext";
 import EndTurnButton from "@/components/reusables/EndTurnButton";
+import GameOverSetup from "@/components/reusables/GameOverSetup";
 import Leave from "@/components/reusables/Leave";
 import TurnIndicator from "@/components/reusables/TurnIndicator";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -32,7 +33,7 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 					: g.doneGuessing;
 
 	return (
-		<footer className="@container mt-1.5 border-t border-amber-300/60 pt-1.5 sm:mt-8 sm:pt-6">
+		<footer className="@container mt-1.5 border-t border-amber-300/60 pt-1.5 sm:mt-8 sm:pt-6 md:mt-3 md:pt-3">
 			<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 @2xl:gap-4">
 				<Leave
 					roomCode={roomCode}
@@ -42,17 +43,19 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 					labelClassName="sr-only @2xl:not-sr-only"
 				/>
 				<TurnIndicator/>
-				{type === "agent" ? (
+				{revealed ? (
+					<GameOverSetup className="justify-self-end whitespace-nowrap px-4 text-base tracking-wider @2xl:px-8 @2xl:text-xl @2xl:tracking-widest"/>
+				) : type === "agent" ? (
 					<EndTurnButton
 						team={team}
-						className="justify-self-end px-3 text-base tracking-wider @sm:px-4 @2xl:px-8 @2xl:text-xl @2xl:tracking-widest"
-						labelClassName="sr-only @sm:not-sr-only"
+						className="justify-self-end whitespace-nowrap px-3 text-base tracking-wider @md:px-4 @2xl:px-8 @2xl:text-xl @2xl:tracking-widest"
+						labelClassName="sr-only @md:not-sr-only"
 					/>
 				) : (
 					<span aria-hidden="true"/>
 				)}
 			</div>
-			<p className="mt-1 min-h-4 text-center font-agent text-xs text-black/45 sm:mt-3">{hint}</p>
+			<p className="mt-1 min-h-4 text-center font-agent text-xs text-black/45 sm:mt-3 md:mt-1">{hint}</p>
 		</footer>
 	);
 }

@@ -13,6 +13,7 @@ import { usePlayerName } from "@/lib/usePlayerName";
 
 type Parameters = {
 	className?: string;
+	buttonClassName?: string;
 };
 
 type SideMember = TeamMember & {
@@ -60,7 +61,7 @@ function MemberAvatar({ member }: { member: SideMember }) {
 	);
 }
 
-export default function TeamPanelSide({ className }: Parameters) {
+export default function TeamPanelSide({ className, buttonClassName }: Parameters) {
 	const { players, aiTeams } = useClue().lobby;
 	const { t } = useLanguage();
 	const g = t.game;
@@ -88,7 +89,7 @@ export default function TeamPanelSide({ className }: Parameters) {
 				onClick={() => sheet.current?.showModal()}
 				aria-haspopup="dialog"
 				aria-label={g.showTeams}
-				className={cn("flex h-11 shrink-0 items-center gap-2 rounded-full py-1 pr-4 pl-1 text-left shadow-md transition active:scale-[0.98] xl:hidden", stripClass[myTeam])}
+				className={cn("flex h-11 shrink-0 items-center gap-2 rounded-full py-1 pr-4 pl-1 text-left shadow-md transition active:scale-[0.98] xl:hidden", stripClass[myTeam], buttonClassName)}
 			>
 				<span className="flex shrink-0 -space-x-2">
 					{members.slice(0, 4).map((member) => (

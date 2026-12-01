@@ -27,10 +27,10 @@ export default async function RoomPage({ params }: Parameters) {
   }
 
   return (
-    <main className="min-h-screen text-center">
+    <main className="min-h-screen pb-0 text-center md:flex md:h-svh md:min-h-[36rem] md:flex-col">
       <Header/>
       <WaitingRoom roomCode={room.code} meId={player.id} initialLobby={room.lobbyView()}/>
-      <Footer/>
+      <Footer fixed={false}/>
     </main>
   );
 }
