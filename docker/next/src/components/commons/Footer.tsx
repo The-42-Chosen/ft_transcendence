@@ -5,7 +5,11 @@ import { LanguageContext } from '@/i18n/LanguageContext';
 import Link from "next/link";
 
 
-export default function Footer() {
+type Parameters = {
+  fixed?: boolean;
+};
+
+export default function Footer({ fixed = true }: Parameters) {
   const context = useContext(LanguageContext);
   const t = context?.t?.footer || {
     about: "About us",
@@ -49,7 +53,7 @@ export default function Footer() {
 
 
   return (
-    <footer className="text fixed inset-x-0 bottom-0 z-40 flex flex-col items-center center">
+    <footer className={`text flex flex-col items-center center ${fixed ? "fixed inset-x-0 bottom-0 z-40" : "relative mt-6 py-3"}`}>
       <ul className="grid w-full max-w-3xl grid-cols-2">
         <li className="text-center">
           <Link
