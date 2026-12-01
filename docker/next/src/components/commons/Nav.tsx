@@ -115,7 +115,7 @@ export default function Nav() {
       {/* MENU DESKTOP */}
       <ul className="hidden items-center justify-end gap-x-2 md:flex lg:gap-x-5">
         <li>
-          <Link href="/" className={navLinkClass}>
+          <Link href="/play" className={navLinkClass}>
             {t.play}
           </Link>
         </li>
@@ -207,7 +207,7 @@ export default function Nav() {
           <ul className="flex flex-col gap-2 text-left">
             <li>
               <Link
-                href="/"
+                href="/play"
                 onClick={closeMenu}
                 className="block w-full rounded-lg px-3 py-2 text-sm font-semibold uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
               >
