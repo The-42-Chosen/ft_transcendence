@@ -138,13 +138,18 @@ export async function lobbyRoute(
 // During the game, everybody must see the player leave (and the forfeit if a spymaster left)
 export async function leaveRoom(room: Game, playerId: string) {
 	// const wasOver = room.isOver();
+	const member = room.players.get(playerId);
 	room.leave(playerId);
 	log.info({ service: "game", msg: "player left", room_code: room.code, player_id: playerId, status: room.status, forfeit: room.forfeit });
 	if (room.status !== "playing") {
 		return;
 	}
 	await publish(room);
-	await publishLobby(room);
+	
+	// Only this button announces a departure in the chat: a reload or a lost connection must not
+	await publishLobby(room, {
+		left: member && member.seat !== "spectator" ? { playerId, name: member.player.name, seat: member.seat } : undefined,
+	});
 	// SEND STATS TO NETWORK FOR STATS DESACTIVATED
 	// if (!wasOver && room.isOver()) {
 	// 	void sendStats(room);
@@ -152,23 +157,33 @@ export async function leaveRoom(room: Game, playerId: string) {
 }
 
 // New name or avatar for every room the player is in, the players of a running game see it right away
-// (the waiting room gets it through its polling)
-export async function updatePlayerInRooms(playerId: string, changes: Pick<SessionPlayer, "name" | "avatarUrl">) {
+// (the waiting room gets it through its polling). announceRename: the chat tells it (accounts only)
+export async function updatePlayerInRooms(playerId: string, changes: Pick<SessionPlayer, "name" | "avatarUrl">, { announceRename = false } = {}) {
 	for (const room of rooms.values()) {
-		if (room.updatePlayer(playerId, changes) && room.status === "playing") {
-			log.info({ service: "game", msg: "player updated", room_code: room.code, player_id: playerId });
-			await publishLobby(room);
+		const previous = room.updatePlayer(playerId, changes);
+		if (!previous || room.status !== "playing") {
+			continue;
 		}
+		log.info({ service: "game", msg: "player updated", room_code: room.code, player_id: playerId });
+		const seat = room.seatOf(playerId);
+		const renamed = announceRename && previous.name !== changes.name && seat !== "spectator"
+			? { playerId, name: changes.name, oldName: previous.name, seat }
+			: undefined;
+		await publishLobby(room, { renamed });
 	}
 }
 
-// Rosters only: unlike publish(), never asks the AI for a clue
-export async function publishLobby(room: Game) {
+type LeftPlayer = { playerId: string; name: string; seat: Seat };
+type RenamedPlayer = LeftPlayer & { oldName: string };
+
+// Rosters only: unlike publish(), never asks the AI for a clue.
+// left / renamed: the chat also announces the departure / the new name
+export async function publishLobby(room: Game, { left, renamed }: { left?: LeftPlayer; renamed?: RenamedPlayer } = {}) {
 	try {
 		const response = await fetch(`${REALTIME_URL}/lobby`, {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ code: room.code, lobby: room.lobbyView() }),
+			body: JSON.stringify({ code: room.code, lobby: room.lobbyView(), left, renamed }),
 			signal: AbortSignal.timeout(2000),
 		});
 		if (!response.ok) {
