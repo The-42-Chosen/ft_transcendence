@@ -9,6 +9,17 @@
     "title": "Les Tontons Forkers : Happy End",
     "imageAlt": "Les chers tuteurs Atab"
   },
+  "cover": {
+    "kicker": "Les Tontons Forkers présentent",
+    "title": "Transcendence",
+    "tagline": "Cachés parmi vingt-cinq mots, vos agents vous attendent. Un indice, un mot, une erreur de trop.",
+    "play": "Entrer en mission",
+    "rules": "Découvrir les règles",
+    "teams": "équipes",
+    "words": "mots de code",
+    "assassin": "assassin",
+    "file": "Dossier nº 42 · Classé secret"
+  },
   "waitingRoom": {
     "title": "Salle d'attente",
     "spectators": "Spectateurs",
