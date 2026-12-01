@@ -948,6 +948,7 @@
     "emptyList": "Aucun ami pour le moment.",
     "noResults": "Aucun joueur trouvé.",
     "selectPrompt": "Sélectionne un ami pour voir son profil.",
+    "addError": "Impossible d'ajouter cet ami.",
     "remove": "Supprimer l'ami",
     "removing": "Suppression...",
     "removeError": "Impossible de supprimer cet ami.",
