@@ -48,7 +48,7 @@ export default function Leave({ roomCode, seat, gameOver = false, className, lab
 	async function leave() {
 		setLeaving(true);
 		await fetch(`/api/rooms/${roomCode}/leave`, { method: "POST" }).catch(() => null);
-		router.push("/");
+		router.push("/play");
 	}
 
 	return (
