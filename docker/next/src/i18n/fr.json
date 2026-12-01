@@ -1,7 +1,7 @@
 {
   "nav": {
     "play": "Jouer",
-    "ranking": "Classement",
+    "tutorial": "Tutoriel",
     "friends": "Amis",
     "login": "Connexion"
   },
@@ -19,6 +19,132 @@
     "words": "mots de code",
     "assassin": "assassin",
     "file": "Dossier nº 42 · Classé secret"
+  },
+  "tutorial": {
+    "kicker": "Briefing de mission",
+    "title": "Comment jouer",
+    "intro": "Deux équipes d'espions, un plateau de vingt-cinq mots de code et un seul objectif : retrouver tous vos agents avant l'équipe adverse. Voici tout ce qu'il faut savoir.",
+    "toc": [
+      "La mission",
+      "Le plateau",
+      "L'indice",
+      "Deviner",
+      "La victoire",
+      "Agent Fmotte",
+      "Lancer une partie"
+    ],
+    "words": [
+      "VAGUE",
+      "PLAGE",
+      "ÉTOILE",
+      "CHÂTEAU",
+      "PIANO",
+      "ROBOT",
+      "LUNE",
+      "FORÊT",
+      "MASQUE",
+      "PIRATE",
+      "TRAIN",
+      "CAFÉ",
+      "MIROIR",
+      "DRAGON",
+      "GLACE",
+      "BANQUE",
+      "ÉCOLE",
+      "PONT",
+      "RADIO",
+      "JARDIN",
+      "AVOCAT",
+      "ESPION",
+      "COURONNE",
+      "TOUR",
+      "NEIGE"
+    ],
+    "mission": {
+      "title": "Deux équipes, deux rôles",
+      "text": "Les Rouges affrontent les Bleus. Dans chaque équipe, un maître-espion connaît l'identité secrète de chaque mot ; ses agents, eux, ne voient que les mots.",
+      "spymaster": "Maître-espion",
+      "spymasterText": "Voit la couleur de toutes les cartes. Donne un seul indice par tour, et rien d'autre.",
+      "operative": "Agents",
+      "operativeText": "Ne voient que les mots. Ils débattent entre eux et désignent les cartes qui collent à l'indice."
+    },
+    "board": {
+      "title": "Vingt-cinq mots de code",
+      "text": "Chaque partie tire 25 mots au hasard dans la langue choisie. Derrière chacun se cache un agent rouge, un agent bleu, un passant innocent… ou l'assassin.",
+      "viewSpymaster": "Vue maître-espion",
+      "viewOperative": "Vue agent",
+      "start": "agents de l'équipe qui commence",
+      "other": "agents de l'autre équipe",
+      "neutral": "passants innocents",
+      "assassin": "assassin",
+      "note": "L'équipe qui possède 9 mots joue en premier."
+    },
+    "clue": {
+      "title": "Un mot, un nombre",
+      "text": "À son tour, le maître-espion donne un indice d'un seul mot, suivi du nombre de cartes de son équipe qui s'y rattachent.",
+      "word": "OCÉAN",
+      "linked": "lié à l'indice",
+      "trap": "Piège : PIRATE évoque aussi l'océan… et c'est l'assassin !",
+      "rules": [
+        "Un seul mot, sans espace",
+        "Jamais un mot encore visible sur le plateau",
+        "Un nombre de 0 à 9",
+        "Aucun geste, aucune mimique : le silence est d'or"
+      ]
+    },
+    "guess": {
+      "title": "Touchez, confirmez, révélez",
+      "text": "Pendant leur tour, les agents sélectionnent une carte puis la confirment avec ✔. Tant qu'ils trouvent leurs propres mots, ils peuvent continuer.",
+      "try": "Essayez : vous êtes l'équipe bleue, retournez une carte",
+      "reset": "Recommencer",
+      "team": "Votre agent",
+      "teamText": "Bien joué ! Vous pouvez continuer à deviner.",
+      "neutral": "Passant innocent",
+      "neutralText": "Raté : le tour passe à l'équipe adverse.",
+      "enemy": "Agent adverse",
+      "enemyText": "Le tour passe… et vous avez aidé l'adversaire.",
+      "assassin": "L'assassin",
+      "assassinText": "Partie terminée : votre équipe perd immédiatement.",
+      "endTurn": "Vous pouvez aussi passer la main à tout moment avec « Fin du tour »."
+    },
+    "win": {
+      "title": "Comment gagner",
+      "all": "Mission accomplie",
+      "allText": "La première équipe à révéler tous ses agents remporte la partie.",
+      "assassin": "Assassin démasqué",
+      "assassinText": "L'équipe qui touche l'assassin perd sur-le-champ.",
+      "forfeit": "Abandon",
+      "forfeitText": "Une équipe qui n'a plus de maître-espion ou plus aucun agent perd par abandon."
+    },
+    "ai": {
+      "title": "Un maître-espion artificiel",
+      "text": "Pas assez de joueurs ? Recrutez l'Agent Fmotte. Notre IA prend la place du maître-espion d'une équipe et donne ses indices toute seule, en français, en anglais ou en espagnol.",
+      "how": "Comment pense-t-il ?",
+      "steps": [
+        "Il transforme chaque mot en vecteur de sens : deux mots proches par le sens sont proches dans l'espace.",
+        "Il cherche le mot qui se rapproche le plus de plusieurs mots de son équipe…",
+        "…tout en s'éloignant des mots adverses, des passants et surtout de l'assassin.",
+        "Il ne répète jamais un indice au cours d'une même partie."
+      ],
+      "recruit": "Le recruter",
+      "recruitText": "Dans la salle d'attente, l'hôte active l'Agent Fmotte pour l'équipe Rouge ou Bleue, si personne n'occupe déjà le poste de maître-espion.",
+      "team": "mots de son équipe",
+      "enemy": "mots adverses",
+      "assassin": "assassin",
+      "caption": "Plus un mot est proche de l'indice, plus les agents le trouveront."
+    },
+    "start": {
+      "title": "Lancer une partie",
+      "steps": [
+        "Cliquez sur Jouer, puis « Créer une partie », et choisissez la langue des mots.",
+        "Partagez le code à 6 caractères de votre salle avec vos amis.",
+        "Chacun choisit sa place : maître-espion, agent ou spectateur.",
+        "L'hôte lance la partie dès que chaque équipe a un maître-espion et un agent."
+      ],
+      "note": "Pas de compte ? Jouez en invité avec un simple pseudo."
+    },
+    "cta": "Prêts pour votre première mission ?",
+    "play": "Entrer en mission"
   },
   "waitingRoom": {
     "title": "Salle d'attente",

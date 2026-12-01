@@ -1,7 +1,7 @@
 {
   "nav": {
     "play": "Jugar",
-    "ranking": "Clasificación",
+    "tutorial": "Tutorial",
     "friends": "Amigos",
     "login": "Iniciar sesión"
   },
@@ -19,6 +19,132 @@
     "words": "palabras clave",
     "assassin": "asesino",
     "file": "Expediente nº 42 · Alto secreto"
+  },
+  "tutorial": {
+    "kicker": "Informe de misión",
+    "title": "Cómo jugar",
+    "intro": "Dos equipos de espías, un tablero de veinticinco palabras clave y un único objetivo: encontrar a todos tus agentes antes que el equipo rival. Esto es todo lo que necesitas saber.",
+    "toc": [
+      "La misión",
+      "El tablero",
+      "La pista",
+      "Adivinar",
+      "La victoria",
+      "Agente Fmotte",
+      "Empezar una partida"
+    ],
+    "words": [
+      "OLA",
+      "PLAYA",
+      "ESTRELLA",
+      "CASTILLO",
+      "PIANO",
+      "ROBOT",
+      "LUNA",
+      "BOSQUE",
+      "MÁSCARA",
+      "PIRATA",
+      "TREN",
+      "CAFÉ",
+      "ESPEJO",
+      "DRAGÓN",
+      "HIELO",
+      "BANCO",
+      "ESCUELA",
+      "PUENTE",
+      "RADIO",
+      "JARDÍN",
+      "ABOGADO",
+      "ESPÍA",
+      "CORONA",
+      "TORRE",
+      "NIEVE"
+    ],
+    "mission": {
+      "title": "Dos equipos, dos roles",
+      "text": "Los Rojos se enfrentan a los Azules. En cada equipo, un jefe de espías conoce la identidad secreta de cada palabra; sus agentes solo ven las palabras.",
+      "spymaster": "Jefe de espías",
+      "spymasterText": "Ve el color de todas las cartas. Da una sola pista por turno, y nada más.",
+      "operative": "Agentes",
+      "operativeText": "Solo ven las palabras. Debaten entre ellos y señalan las cartas que encajan con la pista."
+    },
+    "board": {
+      "title": "Veinticinco palabras clave",
+      "text": "Cada partida sortea 25 palabras al azar en el idioma elegido. Detrás de cada una se esconde un agente rojo, un agente azul, un transeúnte inocente… o el asesino.",
+      "viewSpymaster": "Vista jefe de espías",
+      "viewOperative": "Vista agente",
+      "start": "agentes del equipo que empieza",
+      "other": "agentes del otro equipo",
+      "neutral": "transeúntes inocentes",
+      "assassin": "asesino",
+      "note": "El equipo con 9 palabras juega primero."
+    },
+    "clue": {
+      "title": "Una palabra, un número",
+      "text": "En su turno, el jefe de espías da una pista de una sola palabra, seguida del número de cartas de su equipo relacionadas con ella.",
+      "word": "OCÉANO",
+      "linked": "ligada a la pista",
+      "trap": "Trampa: PIRATA también evoca el océano… ¡y es el asesino!",
+      "rules": [
+        "Una sola palabra, sin espacios",
+        "Nunca una palabra aún visible en el tablero",
+        "Un número del 0 al 9",
+        "Sin gestos ni muecas: el silencio es oro"
+      ]
+    },
+    "guess": {
+      "title": "Toca, confirma, revela",
+      "text": "Durante su turno, los agentes seleccionan una carta y la confirman con ✔. Mientras encuentren sus propias palabras, pueden seguir.",
+      "try": "Pruébalo: eres el equipo azul, da la vuelta a una carta",
+      "reset": "Volver a empezar",
+      "team": "Tu agente",
+      "teamText": "¡Bien hecho! Puedes seguir adivinando.",
+      "neutral": "Transeúnte inocente",
+      "neutralText": "Fallo: el turno pasa al equipo rival.",
+      "enemy": "Agente rival",
+      "enemyText": "El turno pasa… y has ayudado al rival.",
+      "assassin": "El asesino",
+      "assassinText": "Fin de la partida: tu equipo pierde de inmediato.",
+      "endTurn": "También puedes ceder el turno en cualquier momento con «Fin del turno»."
+    },
+    "win": {
+      "title": "Cómo ganar",
+      "all": "Misión cumplida",
+      "allText": "El primer equipo en revelar a todos sus agentes gana la partida.",
+      "assassin": "Asesino desenmascarado",
+      "assassinText": "El equipo que toca al asesino pierde en el acto.",
+      "forfeit": "Abandono",
+      "forfeitText": "Un equipo sin jefe de espías o sin ningún agente pierde por abandono."
+    },
+    "ai": {
+      "title": "Un jefe de espías artificial",
+      "text": "¿Faltan jugadores? Recluta al Agente Fmotte. Nuestra IA ocupa el puesto de jefe de espías de un equipo y da sus pistas sola, en francés, inglés o español.",
+      "how": "¿Cómo piensa?",
+      "steps": [
+        "Convierte cada palabra en un vector de significado: dos palabras de sentido cercano están cerca en el espacio.",
+        "Busca la palabra más cercana a varias palabras de su equipo…",
+        "…alejándose de las palabras rivales, de los transeúntes y sobre todo del asesino.",
+        "Nunca repite una pista en la misma partida."
+      ],
+      "recruit": "Reclutarlo",
+      "recruitText": "En la sala de espera, el anfitrión activa al Agente Fmotte para el equipo Rojo o Azul, siempre que nadie ocupe ya el puesto de jefe de espías.",
+      "team": "palabras de su equipo",
+      "enemy": "palabras rivales",
+      "assassin": "asesino",
+      "caption": "Cuanto más cerca está una palabra de la pista, más fácil será encontrarla."
+    },
+    "start": {
+      "title": "Empezar una partida",
+      "steps": [
+        "Haz clic en Jugar, luego en «Crear una partida», y elige el idioma de las palabras.",
+        "Comparte el código de 6 caracteres de tu sala con tus amigos.",
+        "Cada uno elige su sitio: jefe de espías, agente o espectador.",
+        "El anfitrión lanza la partida cuando cada equipo tiene un jefe de espías y un agente."
+      ],
+      "note": "¿Sin cuenta? Juega como invitado con un simple apodo."
+    },
+    "cta": "¿Listos para vuestra primera misión?",
+    "play": "Entrar en misión"
   },
   "waitingRoom": {
     "title": "Sala de espera",
