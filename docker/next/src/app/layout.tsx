@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
-import { Bebas_Neue, Manrope, Special_Elite } from "next/font/google";
+import { Audiowide, Bebas_Neue, Manrope, Special_Elite } from "next/font/google";
 import { LanguageProvider, type Language } from "@/i18n/LanguageContext";
 import "./globals.css";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas", preload: false });
 const specialElite = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--font-special-elite", preload: false });
+const audiowide = Audiowide({ weight: "400", subsets: ["latin"], variable: "--font-audiowide", preload: false });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", preload: false });
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     cookieLang && VALID_LANGUAGES.includes(cookieLang) ? cookieLang : "fr";
 
   return (
-    <html lang={initialLang} className={`${bebas.variable} ${specialElite.variable} ${manrope.variable}`}>
+    <html lang={initialLang} className={`${bebas.variable} ${specialElite.variable} ${manrope.variable} ${audiowide.variable}`}>
       <body className="font-sans antialiased">
         <LanguageProvider initialLang={initialLang}>
           {children}

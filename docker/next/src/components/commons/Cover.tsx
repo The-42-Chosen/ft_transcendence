@@ -59,6 +59,33 @@ function Backdrop() {
 	);
 }
 
+function LogoTitle({ text }: { text: string }) {
+	let lights = 0;
+	return (
+		<span aria-hidden className="bg-linear-to-b from-white via-[#dfe6f3] to-[#8a97b3] bg-clip-text text-transparent">
+			{text.split("").map((letter, index) => {
+				if (letter.toUpperCase() !== "A") {
+					return letter;
+				}
+				const blue = lights++ % 2 === 0;
+				return (
+					<span key={index} className="relative">
+						{letter}
+						<span
+							className={cn(
+								"absolute bottom-[0.3em] left-1/2 size-[0.09em] -translate-x-1/2 rounded-full",
+								blue
+									? "bg-(--color-brand-blue) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-blue))]"
+									: "bg-(--color-brand-red) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-red))]",
+							)}
+						/>
+					</span>
+				);
+			})}
+		</span>
+	);
+}
+
 export default function Cover() {
 	const { t } = useLanguage();
 	const c = t.cover;
@@ -78,10 +105,11 @@ export default function Cover() {
 				</p>
 
 				<h1
-					className="mt-5 bg-linear-to-b from-white via-white to-(--color-text-secondary) bg-clip-text pl-[0.08em] font-display text-[clamp(3.75rem,15vw,10.5rem)] leading-[0.85] tracking-[0.08em] text-transparent drop-shadow-[0_8px_40px_rgb(0_0_0/0.6)] motion-safe:animate-rise"
+					aria-label={c.title}
+					className="mt-6 pl-[0.06em] font-logo text-[clamp(2rem,7.6vw,6.75rem)] leading-none tracking-[0.06em] uppercase drop-shadow-[0_8px_40px_rgb(0_0_0/0.6)] motion-safe:animate-rise"
 					style={{ animationDelay: "120ms" }}
 				>
-					{c.title}
+					<LogoTitle text={c.title} />
 				</h1>
 
 				{/* Red / gold / blue rule, as under the logo */}
@@ -92,10 +120,17 @@ export default function Cover() {
 				</div>
 
 				<p
-					className="mt-6 max-w-xl text-balance font-agent text-sm leading-relaxed text-(--color-text-secondary) motion-safe:animate-rise sm:text-base"
+					className="mt-5 font-display text-[clamp(1.25rem,4vw,2rem)] uppercase tracking-[0.5em] pl-[0.5em] text-(--color-accent-gold) motion-safe:animate-rise"
+					style={{ animationDelay: "300ms" }}
+				>
+					Happy End
+				</p>
+
+				<p
+					className="mt-3 max-w-xl text-balance font-agent text-sm leading-relaxed text-(--color-text-secondary) motion-safe:animate-rise sm:text-base"
 					style={{ animationDelay: "360ms" }}
 				>
-					{c.tagline}
+					{c.pitch}
 				</p>
 
 				<dl className="mt-8 flex items-start gap-8 motion-safe:animate-rise sm:gap-14" style={{ animationDelay: "480ms" }}>
@@ -127,10 +162,6 @@ export default function Cover() {
 						{c.rules}
 					</Link>
 				</div>
-
-				<p className="mt-12 font-agent text-[0.65rem] uppercase tracking-[0.35em] text-(--color-text-muted) motion-safe:animate-rise" style={{ animationDelay: "720ms" }}>
-					{c.file}
-				</p>
 			</div>
 		</section>
 	);
