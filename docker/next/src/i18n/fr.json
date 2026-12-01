@@ -937,5 +937,21 @@
     "reconnectConfirm": "Se reconnecter",
     "reconnectCancel": "Annuler",
     "reconnectAction": "Continuer"
-  }
+  },
+  "friends": {
+  "title": "Mes amis",
+  "add": "+ Ajouter",
+  "close": "Fermer",
+  "searchPlaceholder": "Rechercher un joueur",
+  "emptyList": "Aucun ami pour le moment.",
+  "noResults": "Aucun joueur trouvé.",
+  "selectPrompt": "Sélectionne un ami pour voir son profil.",
+  "remove": "Supprimer l'ami",
+  "removing": "Suppression...",
+  "removeError": "Impossible de supprimer cet ami.",
+  "bioLabel": "BIO",
+  "noBio": "Aucune bio pour le moment.",
+  "gamesPlayed": "Parties jouées",
+  "globalRank": "Rang global"
+}
 }
