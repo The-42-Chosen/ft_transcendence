@@ -2,10 +2,11 @@
 
 import Image from 'next/image';
 import { useLanguage } from '@/i18n/LanguageContext';
-import LegalDocument from "@/components/commons/LegalDocument";
+import LegalDocument, { legalSections, useLegalValues } from "@/components/commons/LegalDocument";
 
 export default function About() {
   const { t } = useLanguage();
+  const values = useLegalValues();
 
   return (
     <LegalDocument
@@ -13,8 +14,9 @@ export default function About() {
       label={t.aboutPage.label}
       title={t.aboutPage.title}
       intro={t.aboutPage.intro}
-      lastUpdated="28/10/2026"
-      sections={[]}
+      lastUpdated="01/12/2026"
+      sections={legalSections(t.aboutPage.sections, values)}
+      tableOfContents={false}
     >
       <Image
         src="/assets/images/atab.jpg"
