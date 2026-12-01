@@ -9,6 +9,17 @@
     "title": "Los Tíos Forkers: Happy End",
     "imageAlt": "Los queridos tutores Atab"
   },
+  "cover": {
+    "kicker": "Los Tíos Forkers presentan",
+    "title": "Transcendence",
+    "tagline": "Ocultos entre veinticinco palabras, tus agentes te esperan. Una pista, una palabra, un error de más.",
+    "play": "Entrar en misión",
+    "rules": "Descubrir las reglas",
+    "teams": "equipos",
+    "words": "palabras clave",
+    "assassin": "asesino",
+    "file": "Expediente nº 42 · Alto secreto"
+  },
   "waitingRoom": {
     "title": "Sala de espera",
     "spectators": "Espectadores",
