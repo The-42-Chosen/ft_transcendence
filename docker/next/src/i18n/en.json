@@ -948,6 +948,7 @@
     "emptyList": "No friends yet.",
     "noResults": "No players found.",
     "selectPrompt": "Select a friend to view their profile.",
+    "addError": "Could not add this friend.",
     "remove": "Remove friend",
     "removing": "Removing...",
     "removeError": "Could not remove this friend.",

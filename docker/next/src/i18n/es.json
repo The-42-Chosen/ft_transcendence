@@ -948,6 +948,7 @@
     "emptyList": "Aún no tienes amigos.",
     "noResults": "No se encontraron jugadores.",
     "selectPrompt": "Selecciona un amigo para ver su perfil.",
+    "addError": "No se pudo añadir a este amigo.",
     "remove": "Eliminar amigo",
     "removing": "Eliminando...",
     "removeError": "No se pudo eliminar a este amigo.",
