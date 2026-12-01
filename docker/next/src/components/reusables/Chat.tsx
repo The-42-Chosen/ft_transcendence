@@ -44,7 +44,6 @@ function seatAccent(seat: string): string {
 
 function LeaveNotice({ message, parts }: { message: ChatMessage; parts: [string, string] }) {
   const [role, rest] = parts;
-  const time = new Date(message.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
   return (
     <li role="status" className="my-2 flex shrink-0 items-center gap-3">
@@ -64,7 +63,7 @@ function LeaveNotice({ message, parts }: { message: ChatMessage; parts: [string,
             <span className={seatColor(message.seat)}>{message.name}</span>
           </span>
           <span className="block text-xs text-amber-900/50">
-            {rest.trim()} · <time dateTime={new Date(message.at).toISOString()}>{time}</time>
+            {rest.trim()}
           </span>
         </p>
       </div>

@@ -113,7 +113,6 @@ function verifyToken(token: unknown): Claims | null {
 
 const CHAT_MAX_LENGTH = 200;
 const CHAT_NAME_MAX = 32;
-const LEAVE_DELAY = 1_000;
 const CHAT_HISTORY = 50
 
 type ChatChannel = "room" | "spymasters";
@@ -131,7 +130,6 @@ type ChatMessage = {
 };
 
 const chatHistory = new Map<string, ChatMessage[]>();
-const pendingLeaves = new Map<string, NodeJS.Timeout>();
 
 function chatChannel(code: string, chat: ChatChannel): string {
   return `${code.trim().toUpperCase()}:chat:${chat}`;
@@ -162,33 +160,18 @@ function cleanChatName(name: string | null): string {
   return name?.trim().slice(0, CHAT_NAME_MAX) || "Anonymous";
 }
 
-function isConnected(code: string, playerId: string): boolean {
-  const ids = io.sockets.adapter.rooms.get(chatChannel(code, "room")) ?? new Set<string>();
-  return [...ids].some((id) => (io.sockets.sockets.get(id)?.data.claims as Claims | undefined)?.playerId === playerId);
-}
-
-function announceLeave({ code, playerId, name, seat }: Claims) {
-  if (!playerId || seat === "spectator" || isConnected(code, playerId)) {
-    return;
-  }
-  const key = `${code}:${playerId}`;
-  clearTimeout(pendingLeaves.get(key));
-  pendingLeaves.set(key, setTimeout(() => {
-    pendingLeaves.delete(key);
-    if (isConnected(code, playerId) || !io.sockets.adapter.rooms.get(chatChannel(code, "room"))?.size) {
-      return;
-    }
-    postChat(code, {
-      id: randomUUID(),
-      channel: "room",
-      playerId,
-      name: cleanChatName(name),
-      seat,
-      text: "",
-      at: Date.now(),
-      event: "left",
-    });
-  }, LEAVE_DELAY));
+// Sent by Next (POST /lobby with left) when a player presses "Leave", never on a simple disconnection
+function announceLeave(code: string, { playerId, name, seat }: LeftPlayer) {
+  postChat(code, {
+    id: randomUUID(),
+    channel: "room",
+    playerId,
+    name: cleanChatName(name),
+    seat,
+    text: "",
+    at: Date.now(),
+    event: "left",
+  });
 }
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
@@ -202,14 +185,27 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   return JSON.parse(data);
 }
 
+type LeftPlayer = {
+  playerId: string;
+  name: string;
+  seat: string;
+};
+
 type LobbyBody = {
   code: string;
   lobby: { version: number; players: { id: string; name: string }[] };
+  left?: LeftPlayer;
 };
 
+function isLeftPlayer(left: unknown): left is LeftPlayer {
+  const { playerId, name, seat } = (left ?? {}) as Partial<LeftPlayer>;
+  return typeof playerId === "string" && typeof name === "string" && SEATS.includes(seat as string) && seat !== "spectator";
+}
+
 function isLobbyBody(body: unknown): body is LobbyBody {
-  const { code, lobby } = (body ?? {}) as Partial<LobbyBody>;
-  return typeof code === "string" && typeof lobby?.version === "number" && Array.isArray(lobby?.players);
+  const { code, lobby, left } = (body ?? {}) as Partial<LobbyBody>;
+  return typeof code === "string" && typeof lobby?.version === "number" && Array.isArray(lobby?.players)
+    && (left === undefined || isLeftPlayer(left));
 }
 
 function isBroadcastBody(body: unknown): body is BroadcastBody {
@@ -245,6 +241,9 @@ const httpServer = createServer(async (req, res) => {
     }
     for (const audience of AUDIENCES) {
       io.to(channel(body.code, audience)).emit("lobby", body.lobby);
+    }
+    if (body.left) {
+      announceLeave(body.code, body.left);
     }
     res.writeHead(204);
     res.end();
@@ -346,7 +345,6 @@ io.use((socket, next) => {
 io.on("connection", (socket) => {
   const { code, playerId, seat } = socket.data.claims as Claims;
   socket.join(channel(code, audienceOf(seat)));
-  clearTimeout(pendingLeaves.get(`${code}:${playerId}`));
 
   for (const chat of CHAT_CHANNELS) {
     if (canReadChat(chat, seat)) {
@@ -392,7 +390,6 @@ io.on("connection", (socket) => {
         chatHistory.delete(chatChannel(code, chat));
       }
     }
-    announceLeave(socket.data.claims as Claims);
   });
 });
 
