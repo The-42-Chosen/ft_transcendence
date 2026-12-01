@@ -1,7 +1,7 @@
 {
   "nav": {
     "play": "Play",
-    "ranking": "Ranking",
+    "tutorial": "Tutorial",
     "friends": "Friends",
     "login": "Login"
   },
@@ -19,6 +19,132 @@
     "words": "code words",
     "assassin": "assassin",
     "file": "Case file nº 42 · Top secret"
+  },
+  "tutorial": {
+    "kicker": "Mission briefing",
+    "title": "How to play",
+    "intro": "Two teams of spies, a board of twenty-five code words and a single goal: find all your agents before the other team does. Here is everything you need to know.",
+    "toc": [
+      "The mission",
+      "The board",
+      "The clue",
+      "Guessing",
+      "Victory",
+      "Agent Fmotte",
+      "Start a game"
+    ],
+    "words": [
+      "WAVE",
+      "BEACH",
+      "STAR",
+      "CASTLE",
+      "PIANO",
+      "ROBOT",
+      "MOON",
+      "FOREST",
+      "MASK",
+      "PIRATE",
+      "TRAIN",
+      "COFFEE",
+      "MIRROR",
+      "DRAGON",
+      "ICE",
+      "BANK",
+      "SCHOOL",
+      "BRIDGE",
+      "RADIO",
+      "GARDEN",
+      "LAWYER",
+      "SPY",
+      "CROWN",
+      "TOWER",
+      "SNOW"
+    ],
+    "mission": {
+      "title": "Two teams, two roles",
+      "text": "Red faces Blue. In each team, a spymaster knows the secret identity of every word; their operatives only see the words.",
+      "spymaster": "Spymaster",
+      "spymasterText": "Sees the color of every card. Gives a single clue per turn, and nothing else.",
+      "operative": "Operatives",
+      "operativeText": "Only see the words. They discuss together and pick the cards that match the clue."
+    },
+    "board": {
+      "title": "Twenty-five code words",
+      "text": "Each game draws 25 random words in the chosen language. Behind each one hides a red agent, a blue agent, an innocent bystander… or the assassin.",
+      "viewSpymaster": "Spymaster view",
+      "viewOperative": "Operative view",
+      "start": "agents of the starting team",
+      "other": "agents of the other team",
+      "neutral": "innocent bystanders",
+      "assassin": "assassin",
+      "note": "The team with 9 words plays first."
+    },
+    "clue": {
+      "title": "One word, one number",
+      "text": "On their turn, the spymaster gives a one-word clue, followed by the number of their team's cards it relates to.",
+      "word": "OCEAN",
+      "linked": "linked to the clue",
+      "trap": "Trap: PIRATE also evokes the ocean… and it's the assassin!",
+      "rules": [
+        "A single word, no spaces",
+        "Never a word still visible on the board",
+        "A number from 0 to 9",
+        "No gestures, no faces: silence is golden"
+      ]
+    },
+    "guess": {
+      "title": "Tap, confirm, reveal",
+      "text": "During their turn, operatives select a card and confirm it with ✔. As long as they find their own words, they can keep going.",
+      "try": "Try it: you are the blue team, flip a card",
+      "reset": "Start over",
+      "team": "Your agent",
+      "teamText": "Well done! You can keep guessing.",
+      "neutral": "Innocent bystander",
+      "neutralText": "Missed: the turn goes to the other team.",
+      "enemy": "Enemy agent",
+      "enemyText": "The turn passes… and you helped your opponent.",
+      "assassin": "The assassin",
+      "assassinText": "Game over: your team loses immediately.",
+      "endTurn": "You can also hand over at any time with “End turn”."
+    },
+    "win": {
+      "title": "How to win",
+      "all": "Mission accomplished",
+      "allText": "The first team to reveal all its agents wins the game.",
+      "assassin": "Assassin unmasked",
+      "assassinText": "The team that touches the assassin loses on the spot.",
+      "forfeit": "Forfeit",
+      "forfeitText": "A team left without a spymaster or without any operative loses by forfeit."
+    },
+    "ai": {
+      "title": "An artificial spymaster",
+      "text": "Not enough players? Recruit Agent Fmotte. Our AI takes the spymaster seat of a team and gives its clues on its own, in French, English or Spanish.",
+      "how": "How does it think?",
+      "steps": [
+        "It turns every word into a meaning vector: words with close meanings sit close together in space.",
+        "It looks for the word closest to several words of its team…",
+        "…while staying away from enemy words, bystanders and above all the assassin.",
+        "It never repeats a clue within the same game."
+      ],
+      "recruit": "Recruit it",
+      "recruitText": "In the waiting room, the host enables Agent Fmotte for the Red or Blue team, as long as nobody already holds the spymaster seat.",
+      "team": "its team's words",
+      "enemy": "enemy words",
+      "assassin": "assassin",
+      "caption": "The closer a word is to the clue, the easier the operatives will find it."
+    },
+    "start": {
+      "title": "Start a game",
+      "steps": [
+        "Click Play, then “Create a game”, and choose the language of the words.",
+        "Share your room's 6-character code with your friends.",
+        "Everyone picks a seat: spymaster, operative or spectator.",
+        "The host starts the game once each team has a spymaster and an operative."
+      ],
+      "note": "No account? Play as a guest with just a nickname."
+    },
+    "cta": "Ready for your first mission?",
+    "play": "Enter the mission"
   },
   "waitingRoom": {
     "title": "Waiting Room",
