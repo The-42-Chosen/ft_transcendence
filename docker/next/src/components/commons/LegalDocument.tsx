@@ -9,12 +9,10 @@ export type LegalSection = {
   content: ReactNode;
 };
 
-// Shape of a legal text in the i18n dictionaries: paragraphs and bullet lists
 export type LegalBlock = { p: string } | { ul: string[] };
 export type LegalText = { title: string; blocks: LegalBlock[] };
 
 type Parameters = {
-  // Prefix of the section anchors, so two documents never share an id
   id: string;
   label: string;
   title: string;
@@ -23,7 +21,6 @@ type Parameters = {
   sections: LegalSection[];
   lastUpdatedLabel?: string;
   tableOfContentsLabel?: string;
-  // The table of contents can be hidden on a short page
   tableOfContents?: boolean;
   children?: ReactNode;
 };
@@ -38,7 +35,6 @@ export function ContactEmail() {
   return <a href={`mailto:${LEGAL_CONTACT.email}`}>{LEGAL_CONTACT.email}</a>;
 }
 
-// Values every legal text can use: {company}, {address}, {email} and a link to each legal page
 export function useLegalValues(): Record<string, ReactNode> {
   const { t } = useLanguage();
 
@@ -52,7 +48,6 @@ export function useLegalValues(): Record<string, ReactNode> {
   };
 }
 
-// Replaces {placeholder} with its node, **text** with <strong>text</strong> and `text` with <code>text</code>
 function rich(text: string, values: Record<string, ReactNode>): ReactNode[] {
   return text.split(/(\{\w+\}|\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
     if (/^\{\w+\}$/.test(part)) {
@@ -68,7 +63,6 @@ function rich(text: string, values: Record<string, ReactNode>): ReactNode[] {
   });
 }
 
-// Turns the sections of a dictionary into the sections of a LegalDocument
 export function legalSections(sections: LegalText[], values: Record<string, ReactNode>): LegalSection[] {
   return sections.map((section) => ({
     title: section.title,
