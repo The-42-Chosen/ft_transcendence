@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/prisma/db";
 import { log } from "@/lib/log";
+import { getPlayer } from "@/lib/player";
+import { updatePlayerInRooms } from "@/lib/rooms";
 
 import { mkdir, writeFile } from "fs/promises";
 import { randomUUID } from "crypto";
@@ -121,6 +123,11 @@ export async function POST(
       .where({ id: userId })
       .update({ avatarUrl });
     log.info({service: 'user', msg: 'new avatar uploaded', user_id: userId, extension});	
+    
+    const player = await getPlayer();
+    if (player && !player.guest) {
+      await updatePlayerInRooms(player.id, player);
+    }
     return NextResponse.json({ id: userId, avatarUrl });
   } catch (error) {
     log.error({service:'user', msg: 'error avatar', error: String(error)});

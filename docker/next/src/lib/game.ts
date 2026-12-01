@@ -146,6 +146,25 @@ export class Game {
 		return member;
 	}
 
+	// Name or avatar changed (profile edit, new guest name): the player as they were, null if nothing changed here
+	updatePlayer(playerId: string, { name, avatarUrl }: Pick<SessionPlayer, "name" | "avatarUrl">): SessionPlayer | null {
+		const member = this.players.get(playerId);
+		if (!member || (member.player.name === name && member.player.avatarUrl === avatarUrl)) {
+			return null;
+		}
+		const previous = member.player;
+		member.player = { ...member.player, name, avatarUrl };
+		
+		//Update also the team board
+		for (const entry of this.lineup) {
+			if (entry.player.id === playerId) {
+				entry.player = member.player;
+			}
+		}
+		this.lobbyVersion++;
+		return previous;
+	}
+
 	// If player left role goes to the next player
 	leave(playerId: string) {
 		if (

@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/prisma/db";
 import { currentAccount } from "@/lib/session";
 import { log } from "@/lib/log";
+import { getPlayer } from "@/lib/player";
+import { updatePlayerInRooms } from "@/lib/rooms";
 
 const updateUserSchema = z.object({
   email: z.email().optional(),
@@ -160,6 +162,8 @@ export async function PATCH(
       ? { ...parsed.data, sessionVersion: (currentUser.sessionVersion ?? 0) + 1 }
       : parsed.data;
 
+    const player = await getPlayer();
+
     const updatedUser = await db.orm.public.User
       .where({ id: userId })
       .update(updatePayload);
@@ -172,6 +176,13 @@ export async function PATCH(
     }
 
     log.info({ service: "user", msg: "user updated", user_id: userId, fields: Object.keys(parsed.data) });
+    if (player && !player.guest) {
+
+      await updatePlayerInRooms(player.id, {
+        name: updatedUser.displayName || updatedUser.username,
+        avatarUrl: updatedUser.avatarUrl ?? null,
+      });
+    }
     return NextResponse.json(toPublicUser(updatedUser));
   } catch (error) {
     console.error(error);
