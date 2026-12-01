@@ -79,7 +79,7 @@ export default function Nav() {
 
   const t = context?.t?.nav || {
     play: "Play",
-    ranking: "Ranking",
+    tutorial: "Tutorial",
     friends: "Friends",
     login: "Login",
   };
@@ -121,8 +121,8 @@ export default function Nav() {
         </li>
 
         <li>
-          <Link href="#ranking" className={navLinkClass}>
-            {t.ranking}
+          <Link href="/tutorial" className={navLinkClass}>
+            {t.tutorial}
           </Link>
         </li>
 
@@ -217,11 +217,11 @@ export default function Nav() {
 
             <li>
               <Link
-                href="#ranking"
+                href="/tutorial"
                 onClick={closeMenu}
                 className="block w-full rounded-lg px-3 py-2 font-sans text-sm font-semibold uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
               >
-                {t.ranking}
+                {t.tutorial}
               </Link>
             </li>
 
