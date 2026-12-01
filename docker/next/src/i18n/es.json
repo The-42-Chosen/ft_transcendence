@@ -108,7 +108,7 @@
       "tabSpymasters": "Espías maestros",
       "readOnly": "Los espías maestros no pueden hablar con sus agentes",
       "unread": "{count} mensajes nuevos",
-      "playerLeft": "{username} ({role} equipo {team}) ha abandonado la partida",
+      "playerLeft": "{role} {username}\nha abandonado la partida",
       "roleSpymaster": "Espía Maestro",
       "roleOperative": "Agente"
     }

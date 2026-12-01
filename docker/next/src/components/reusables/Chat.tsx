@@ -36,6 +36,43 @@ function channelsFor(isSpymaster: boolean): ChatChannel[] {
   return isSpymaster ? ["spymasters", "room"] : ["room"];
 }
 
+function seatAccent(seat: string): string {
+  if (seat.startsWith("red")) return "bg-(--color-brand-red)";
+  if (seat.startsWith("blue")) return "bg-(--color-brand-blue)";
+  return "bg-amber-400";
+}
+
+function LeaveNotice({ message, parts }: { message: ChatMessage; parts: [string, string] }) {
+  const [role, rest] = parts;
+  const time = new Date(message.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  return (
+    <li role="status" className="my-2 flex shrink-0 items-center gap-3">
+      <span aria-hidden className="h-px flex-1 bg-linear-to-r from-transparent to-amber-400/60" />
+      <div className="flex max-w-[85%] items-center gap-2.5 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-amber-500/20">
+        <span aria-hidden className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-white", seatAccent(message.seat))}>
+          {/* Door with an arrow going out */}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5" />
+            <path d="M21 12H9" />
+          </svg>
+        </span>
+        <p className="min-w-0 text-left leading-tight">
+          <span className="block break-words text-sm font-semibold text-amber-950">
+            <span className="text-[0.65rem] font-bold uppercase tracking-widest text-amber-500">{role.trim()}</span>{" "}
+            <span className={seatColor(message.seat)}>{message.name}</span>
+          </span>
+          <span className="block text-xs text-amber-900/50">
+            {rest.trim()} · <time dateTime={new Date(message.at).toISOString()}>{time}</time>
+          </span>
+        </p>
+      </div>
+      <span aria-hidden className="h-px flex-1 bg-linear-to-l from-transparent to-amber-400/60" />
+    </li>
+  );
+}
+
 type ChatProps = {
   className?: string;
 };
@@ -56,12 +93,10 @@ export default function Chat({ className }: ChatProps) {
   const stickRef = useRef(true);
   const inputId = useId();
 
-  function leftText({ name, seat }: ChatMessage): string {
-    const [team, position] = seat.split("-");
-    return c.playerLeft
-      .replace("{role}", position === "spymaster" ? c.roleSpymaster : c.roleOperative)
-      .replace("{team}", team === "red" ? t.waitingRoom.red : t.waitingRoom.blue)
-      .replace("{username}", () => name);
+  function leftParts({ seat }: ChatMessage): [string, string] {
+    const role = seat.endsWith("-spymaster") ? c.roleSpymaster : c.roleOperative;
+    const [before, after = ""] = c.playerLeft.replace("{role}", role).split("{username}");
+    return [before, after];
   }
 
   const readOnly = active === "room" && isSpymaster;
@@ -166,9 +201,7 @@ export default function Chat({ className }: ChatProps) {
           ) : (
             shown.map((message) =>
               message.event === "left" ? (
-                <li key={message.id} className="break-words text-sm font-bold text-orange-700">
-                  {leftText(message)}
-                </li>
+                <LeaveNotice key={message.id} message={message} parts={leftParts(message)} />
               ) : (
                 <li key={message.id} className="break-words text-sm text-amber-950">
                   <span className={cn("font-semibold", seatColor(message.seat))}>
