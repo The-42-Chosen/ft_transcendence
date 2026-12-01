@@ -6,12 +6,13 @@ import GameModal from '@/components/reusables/GameModal';
 import GameInput from '@/components/reusables/GameInput';
 import { GUEST_NAME_MAX, LANGUAGE_FLAGS } from '@/lib/lobby';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { cn } from '@/lib/cn';
 
 type Step = "mode" | "connexion" | "guest_name" | "language" | "room_code";
 
 const [EN, FR, ES] = Object.keys(LANGUAGE_FLAGS);
 
-export default function GameSetup() {
+export default function GameSetup({ className }: { className?: string }) {
   const router = useRouter();
   const { t } = useLanguage();
   const s = t.setup;
@@ -110,7 +111,7 @@ export default function GameSetup() {
   }
 
   return (
-    <>
+    <div className={cn("w-full", className)}>
       {step === "mode" && (
         <GameModal
           title={s.whatToDo}
@@ -168,11 +169,11 @@ export default function GameSetup() {
         <button
           type="button"
           onClick={() => goTo("mode")}
-          className="font-agent text-sm text-(--color-text-secondary) bg-transparent hover:bg-transparent hover:text-(--color-text-primary) transition-colors"
+          className="block w-full bg-transparent text-center font-agent text-sm text-(--color-text-secondary) transition-colors hover:bg-transparent hover:text-(--color-text-primary) active:bg-transparent"
         >
           {s.back}
         </button>
       )}
-    </>
+    </div>
   );
 }

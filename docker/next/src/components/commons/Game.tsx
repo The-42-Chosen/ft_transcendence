@@ -2,8 +2,8 @@ import GameSetup from '@/components/commons/GameSetup';
 
 export default function Game() {
   return (
-    <section className="m-2 text-center">
-      <GameSetup/>
+    <section className="flex flex-1 items-center justify-center px-4 pt-6">
+        <GameSetup className="block"/>
     </section>
   );
 }
