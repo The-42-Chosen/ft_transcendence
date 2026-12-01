@@ -18,6 +18,7 @@ export default function Logo() {
         src="/assets/images/logo.png"
         width={60}
         height={60}
+        className="size-10 sm:size-[60px]"
         alt="The Tontons Forkers: Happyend - Logo"
       />
     </button>

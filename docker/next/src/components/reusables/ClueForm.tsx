@@ -14,7 +14,6 @@ export default function ClueForm() {
   const { t } = useLanguage();
   const g = t.game;
 
-  // Only the spymaster of the playing team gives a clue, once per turn
   const canGive = seat === `${turn}-spymaster` && !clue && !revealed;
 
   async function sendClue(event: FormEvent<HTMLFormElement>) {
@@ -34,11 +33,11 @@ export default function ClueForm() {
   }
 
   return (
-    <form onSubmit={sendClue} className="mt-6 flex flex-col gap-2 text-left">
-      <label htmlFor={clueId} className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70">
+    <form onSubmit={sendClue} className="mt-1.5 flex flex-col gap-2 text-left sm:mt-6">
+      <label htmlFor={clueId} className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70 max-sm:sr-only">
         {g.giveClue}
       </label>
-      <fieldset disabled={!canGive || sending} className="flex min-h-15 min-w-0 items-center gap-2 rounded-full bg-white p-2 shadow-md ring-1 ring-amber-900/10 focus-within:ring-2 focus-within:ring-amber-500 disabled:opacity-50">
+      <fieldset disabled={!canGive || sending} className="flex min-h-11 min-w-0 items-center gap-2 rounded-full bg-white p-1 sm:min-h-15 sm:p-2 shadow-md ring-1 ring-amber-900/10 focus-within:ring-2 focus-within:ring-amber-500 disabled:opacity-50">
         <input
           id={clueId}
           value={word}
@@ -55,7 +54,7 @@ export default function ClueForm() {
           value={count}
           onChange={(event) => setCount(Number(event.target.value))}
           aria-label={g.numberOfWords}
-          className="h-11 w-14 shrink-0 cursor-pointer rounded-full sm:w-16 bg-amber-100 text-center text-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          className="h-9 w-14 shrink-0 sm:h-11 cursor-pointer rounded-full sm:w-16 bg-amber-100 text-center text-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
         >
           {Array.from({ length: 10 }, (_, n) => (
             <option key={n} value={n}>{n}</option>
@@ -63,7 +62,7 @@ export default function ClueForm() {
         </select>
         <button
           type="submit"
-          className="h-11 shrink-0 rounded-full bg-amber-500 px-4 font-semibold sm:px-6 text-white transition-colors hover:bg-amber-600 active:bg-amber-700"
+          className="h-9 shrink-0 rounded-full bg-amber-500 sm:h-11 px-4 font-semibold sm:px-6 text-white transition-colors hover:bg-amber-600 active:bg-amber-700"
         >
           {g.send}
         </button>

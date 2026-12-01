@@ -21,7 +21,7 @@ export default function RemainingWords({ layout = "row", className }: Parameters
 	const wr = t.waitingRoom;
 
 	return (
-		<div className={cn("mt-6 flex flex-col gap-2 text-left", className)}>
+		<div className={cn("mt-3 flex flex-col gap-2 text-left sm:mt-6", className)}>
 			<p className="pl-4 text-xs font-semibold uppercase tracking-widest text-amber-900/70">
 				{g.wordsLeft}
 			</p>

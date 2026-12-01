@@ -16,7 +16,7 @@ const teamDotClass: Record<TeamTurn, string> = {
 
 // Shows which team plays and which role must act: the spymaster (clue) or the operatives (guesses)
 export default function TurnIndicator({ className }: { className?: string }) {
-	const { seat, turn, clue, winner, revealed } = useClue();
+	const { seat, turn, clue, winner, revealed, remaining } = useClue();
 	const { t } = useLanguage();
 	const g = t.game;
 	const wr = t.waitingRoom;
@@ -47,6 +47,14 @@ export default function TurnIndicator({ className }: { className?: string }) {
 					{myTurn ? g.yourTurn : role === "spymaster" ? g.turnSpymaster : wr.operatives}
 				</span>
 			)}
+			<span
+				aria-label={`${g.wordsLeft} : ${wr.red} ${remaining.red}, ${wr.blue} ${remaining.blue}`}
+				className="flex items-center gap-1 pr-3 pl-1 font-display text-lg leading-none sm:hidden"
+			>
+				<span className="text-(--color-brand-red)">{remaining.red}</span>
+				<span aria-hidden="true" className="text-amber-900/30">·</span>
+				<span className="text-(--color-brand-blue)">{remaining.blue}</span>
+			</span>
 		</div>
 	);
 }

@@ -31,7 +31,7 @@ export default function BoardTeam({ display, team }: Parameters) {
             )}
             {
                 display === "board" && (
-                    <div className={cn("flex justify-around font-display text-2xl tracking-widest uppercase rounded-4xl py-1.5 mb-3", teamClasses[team])}>
+                    <div className={cn("hidden justify-around font-display text-2xl tracking-widest uppercase rounded-4xl py-1.5 mb-3 xl:flex", teamClasses[team])}>
                         <p>{playerName}</p>
                         <p>
                             {wr.team.replace("{team}", wr[team])}

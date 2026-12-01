@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import CardLabel from "@/components/reusables/CardLabel";
+import CardLabel, { cardShapeClass } from "@/components/reusables/CardLabel";
 import { useClue } from "@/components/reusables/ClueContext";
 import { cardColorClasses } from "@/lib/lobby";
 import type { CardColor } from "@/lib/words";
@@ -25,7 +25,7 @@ export default function SpymasterCard({text, index, color}: Parameters) {
 
 	return (
 		<article className={cn(
-			"@container flex h-24 items-center justify-center overflow-hidden rounded-2xl px-3 transition-colors",
+			cardShapeClass, "flex items-center justify-center overflow-hidden transition-colors",
 			isFound ? cardColorClasses[color] : hiddenColorClasses[color]
 		)}>
 			<CardLabel text={text}/>
