@@ -181,7 +181,7 @@ export async function PATCH(
       await updatePlayerInRooms(player.id, {
         name: updatedUser.displayName || updatedUser.username,
         avatarUrl: updatedUser.avatarUrl ?? null,
-      });
+      }, { announceRename: true });
     }
     return NextResponse.json(toPublicUser(updatedUser));
   } catch (error) {
