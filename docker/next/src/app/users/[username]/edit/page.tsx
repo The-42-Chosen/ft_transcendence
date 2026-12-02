@@ -45,7 +45,8 @@ export default async function EditProfilePage({
         id={user.id}
         username={user.username}
         email={user.email}
-        displayName={user.displayName} />
+        displayName={user.displayName}
+        bio={user.bio} />
       <Footer />
     </div>
   );
