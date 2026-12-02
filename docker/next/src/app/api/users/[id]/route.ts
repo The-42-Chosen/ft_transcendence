@@ -6,19 +6,26 @@ import { log } from "@/lib/log";
 import { getPlayer } from "@/lib/player";
 import { updatePlayerInRooms } from "@/lib/rooms";
 
+const MAX_BIO_LENGTH = 200;
+
 const updateUserSchema = z.object({
   email: z.email().optional(),
   username: z
-  .string()
-  .min(3)
-  .max(20)
-  .regex(
-    /^[a-zA-Z0-9_-]+$/,
-    "Username can only contain letters, numbers, _ and -"
-  )
-  .optional(),
+    .string()
+    .min(3)
+    .max(20)
+    .regex(
+      /^[a-zA-Z0-9_-]+$/,
+      "Username can only contain letters, numbers, _ and -"
+    )
+    .optional(),
   displayName: z.string().nullable().optional(),
-  bio: z.string().nullable().optional(),
+  bio: z
+    .string()
+    .trim()
+    .max(MAX_BIO_LENGTH, `Bio must be ${MAX_BIO_LENGTH} characters or fewer`)
+    .nullable()
+    .optional(),
 }).strict();
 
 function toPublicUser(user: {
