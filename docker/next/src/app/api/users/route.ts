@@ -5,10 +5,11 @@ import bcrypt from "bcryptjs";
 import { log } from "@/lib/log";
 import { currentAccount } from "@/lib/session";
 import { passwordSchema } from "@/lib/password";
+import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 
 const createUserSchema = z.object({
   email: z.email(),
-  username: z.string().min(3),
+  username: usernameSchema,
   password: passwordSchema,
 }).strict();
 
@@ -69,11 +70,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const existingUsername = await db.orm.public.User
-      .where({ username })
-      .first();
-
-    if (existingUsername) {
+    if (await usernameTaken(username)) {
       log.info({ service: "user", msg: "registration refused", reason: "username_taken" });
       return NextResponse.json(
         { error: "Username already exists" },

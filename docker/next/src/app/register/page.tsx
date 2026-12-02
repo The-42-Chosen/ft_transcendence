@@ -8,6 +8,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -87,12 +88,14 @@ export default function RegisterPage() {
             id="username"
             type="text"
             label={t.auth.username}
-            placeholder="Les Tontons Forkers"
+            placeholder="Tontons_Forkers"
             value={username}
-            maxLength={15}
             onChange={(event) => setUsername(event.target.value)}
             required
-            minLength={3}
+            minLength={USERNAME_MIN}
+            maxLength={USERNAME_MAX}
+            pattern={USERNAME_PATTERN}
+            title={t.auth.usernameRule}
           />
 
           <AuthInput
