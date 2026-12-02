@@ -102,7 +102,6 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("User creation failed:", error);
     log.error({ service: "user", msg: "user creation failed", error: String(error) });
 
     return NextResponse.json(
