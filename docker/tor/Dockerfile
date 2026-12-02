@@ -1,6 +1,6 @@
 FROM alpine:3.24
 
-RUN n=1; until apk add --no-cache tor; do \
+RUN n=1; until apk add --no-cache tor libqrencode-tools; do \
 	[ "$n" -ge 3 ] && exit 1; \
         echo "apk : tentative $n/3 echouee, nouvelle tentative dans 5 s"; \
         n=$((n+1)); sleep 5; \

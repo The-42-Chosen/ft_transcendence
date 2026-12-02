@@ -96,6 +96,7 @@ tor-url: storage
 	onion=$$(podman exec tor cat /var/lib/tor/hidden_service/hostname 2>/dev/null); \
 	if [ -n "$$onion" ]; then \
 		printf '\e[1;42mTor Onion: https://%s\e[m\n' "$$onion"; \
+		podman exec tor qrencode -t ANSIUTF8 -m 2 "https://$$onion" 2>/dev/null || true; \
 	else \
 		printf '\033[1;101mErreur : adresse .onion introuvable\033[0m\n'; \
 	fi
