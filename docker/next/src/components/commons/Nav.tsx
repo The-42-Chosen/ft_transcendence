@@ -228,7 +228,7 @@ export default function Nav() {
             {isLogged && (
               <li>
                 <Link
-                  href="#friends"
+                  href="/friends"
                   onClick={closeMenu}
                   className="block w-full rounded-lg px-3 py-2 font-sans text-sm font-semibold uppercase tracking-wider transition hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold)"
                 >

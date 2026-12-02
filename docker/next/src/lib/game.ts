@@ -18,6 +18,8 @@ import {
 	type CardColor,
 } from "@/lib/words";
 
+import { CLUE_MAX } from "@/lib/clue";
+
 export type RoomStatus = "waiting" | "playing";
 
 export type Clue = {
@@ -484,6 +486,13 @@ export class Game {
 		) {
 			throw new GameError(
 				"The clue must be one word",
+				400
+			);
+		}
+
+		if (clean.length > CLUE_MAX) {
+			throw new GameError(
+				`The clue cannot be longer than ${CLUE_MAX} letters`,
 				400
 			);
 		}
