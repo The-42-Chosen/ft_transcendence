@@ -121,7 +121,7 @@ export async function PATCH(
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
 
     const parsed = updateUserSchema.safeParse(body);
 
