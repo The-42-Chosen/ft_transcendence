@@ -59,29 +59,37 @@ export async function POST(request: Request) {
       );
     }
 
-    const existingFriendship =
-      (await db.orm.public.Friendship
+    const findFriendship = () =>
+      db.orm.public.Friendship
         .where({ userId, friendId })
-        .first()) ??
-      (await db.orm.public.Friendship
-        .where({
-          userId: friendId,
-          friendId: userId,
-        })
-        .first());
+        .first();
 
-    if (existingFriendship) {
+    const alreadyFriends = () => {
       log.info({ service: "user", msg: "friend add refused", reason: "already_friends", user_id: userId, friend_id: friendId });
       return NextResponse.json(
         { error: "Friendship already exists" },
         { status: 409 }
       );
+    };
+
+    if (await findFriendship()) {
+      return alreadyFriends();
     }
 
-    const friendship = await db.orm.public.Friendship.create({
-      userId,
-      friendId,
-    });
+    let friendship;
+
+    try {
+      friendship = await db.orm.public.Friendship.create({
+        userId,
+        friendId,
+      });
+    } catch (error) {
+      if (await findFriendship()) {
+        return alreadyFriends();
+      }
+
+      throw error;
+    }
 
     log.info({ service: "user", msg: "friend added", user_id: userId, friend_id: friendId });
     return NextResponse.json(friendship, {
@@ -129,19 +137,12 @@ export async function DELETE(request: Request) {
     const userId = currentUser.id;
     const { friendId } = parsed.data;
 
-    const friendship =
-      (await db.orm.public.Friendship
-        .where({
-          userId,
-          friendId,
-        })
-        .first()) ??
-      (await db.orm.public.Friendship
-        .where({
-          userId: friendId,
-          friendId: userId,
-        })
-        .first());
+    const friendship = await db.orm.public.Friendship
+      .where({
+        userId,
+        friendId,
+      })
+      .first();
 
     if (!friendship) {
       log.info({ service: "user", msg: "friend remove refused", reason: "friendship_not_found", user_id: userId, friend_id: friendId });

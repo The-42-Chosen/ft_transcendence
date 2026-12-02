@@ -33,17 +33,12 @@ export default async function UserPage({
 	let isFriend = false;
 
 	if (!isOwnProfile) {
-		const asUser = await db.orm.public.Friendship.where({
+		const friendship = await db.orm.public.Friendship.where({
 			userId: currentUserId,
 			friendId: user.id,
 		}).first();
 
-		const asFriend = await db.orm.public.Friendship.where({
-			userId: user.id,
-			friendId: currentUserId,
-		}).first();
-
-		isFriend = Boolean(asUser || asFriend);
+		isFriend = Boolean(friendship);
 	}
 
 	return (

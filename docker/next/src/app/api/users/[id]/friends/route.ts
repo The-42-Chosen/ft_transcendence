@@ -36,18 +36,11 @@ export async function GET(
     );
   }
 
-  const friendshipsAsUser = await db.orm.public.Friendship
+  const friendships = await db.orm.public.Friendship
     .where({ userId })
     .all();
 
-  const friendshipsAsFriend = await db.orm.public.Friendship
-    .where({ friendId: userId })
-    .all();
-
-  const friendIds = [
-    ...friendshipsAsUser.map((friendship) => friendship.friendId),
-    ...friendshipsAsFriend.map((friendship) => friendship.userId),
-  ];
+  const friendIds = friendships.map((friendship) => friendship.friendId);
 
   const friends = await Promise.all(
     friendIds.map(async (friendId) => {
