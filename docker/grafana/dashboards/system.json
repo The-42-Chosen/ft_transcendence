@@ -15,7 +15,8 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "expr": "up{job!=\"probes\"}", "legendFormat": "{{job}}", "refId": "A" },
-        { "expr": "probe_success", "legendFormat": "{{probe}}", "refId": "B" }
+        { "expr": "probe_success", "legendFormat": "{{probe}}", "refId": "B" },
+        { "expr": "(time() - max(container_last_seen{name=\"tor\"}) < bool 60) or vector(0)", "legendFormat": "tor", "refId": "C" }
       ],
       "options": {
         "colorMode": "background",
