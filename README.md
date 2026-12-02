@@ -116,23 +116,23 @@ export CONTAINERS_STORAGE_CONF="$PWD/.podman/storage.conf"
 
 The subject requires three roles to be assigned: Product Owner, Project Manager and Technical Lead. Every member is also a Developer by default, and members can take on custom roles in addition to the mandatory ones.
 
-* **Eric Pascual**: Product Owner, Developer
+* **Eric Pascual** (`erpascua`): Product Owner, Developer
 
   Drawing on his experience with web projects before 42, Eric managed the backlog and helped prioritize the work to be done. He prioritized the features, made the final call when the team had to choose between them, and validated the completed work against the requirements of the subject.
 
-* **Guillaume Pollastri**: Technical Lead, Developer
+* **Guillaume Pollastri** (`gpollast`): Technical Lead, Developer
 
   Guillaume handled a large part of the back-end development, including its most sensitive part: user management. He also helped choose the technical stack of the application and the tools used by the team.
 
-* **Florent Motte**: AI Specialist, Developer
+* **Florent Motte** (`fmotte`): AI Specialist, Developer
 
   Florent, a respected member of the 42 AI association, was our AI specialist. His intra login gave its name to our AI. He also set up the communication channel between his service and the back end.
 
-* **Salomé Brochard**: Tor Specialist, Developer
+* **Salomé Brochard** (`sbrochar`): Tor Specialist, Developer
 
   Salomé made the service available over Tor, added support for several languages, and built the front end of several parts of the project.
 
-* **Benjamin Suger**: Project Manager, DevOps, Developer
+* **Benjamin Suger** (`bsuger`): Project Manager, DevOps, Developer
 
   Benjamin set up the environment with Podman, GitHub Actions as the CI pipeline, and the Makefile. He also managed the observability of the project with the ELK stack and Prometheus/Grafana.
 
@@ -296,7 +296,7 @@ One row per registered account.
 | `email` | `text` | Not null, unique | Email address, used to log in. |
 | `username` | `text` | Not null, unique | Public name, used in the address of the profile page (`/users/<username>`). |
 | `displayName` | `text` | | Name shown to the other players. The username is shown when it is empty. |
-| `bio` | `text` | | Short text about the user. The API accepts it, but the interface does not display it yet. |
+| `bio` | `text` | | Short text about the user, 200 characters at most. It is written in the profile form and shown to the user's friends on the Friends page. |
 | `avatarUrl` | `text` | | Path of the profile picture (`/uploads/avatars/<file>`). The file itself is kept in a volume. |
 | `passwordHash` | `text` | | bcrypt hash of the password. The password itself is never stored. |
 | `sessionVersion` | `int4` | Not null, default `0` | Counter used to revoke sessions. It is copied into the session token at login and incremented when the user logs out or changes their email address or username: a token that carries an older value is refused. |
@@ -349,10 +349,10 @@ Game rooms and games in progress are kept in the memory of the application, and 
 | Feature | Description | Team member(s) |
 | :--- | :--- | :--- |
 | Registration and login | Create an account and log in with an email address and a password. | gpollast, bsuger |
-| Profile | Edit a username, an email address, a display name and a profile picture (JPEG, PNG or WebP, up to 2 MB). Changing the email address logs the user out, who then logs in again with the new one. | gpollast |
+| Profile | Edit a username, an email address, a display name, a short bio and a profile picture (JPEG, PNG or WebP, up to 2 MB). Changing the email address logs the user out, who then logs in again with the new one. | gpollast |
 | Public profile page | View the profile of another player. | gpollast |
 | Player search | Search for other players. | gpollast |
-| Friends | Add and remove friends, and see the list of friends. | gpollast |
+| Friends | Add and remove friends, and see the list of friends on a dedicated page, with their bio and online status. | gpollast, sbrochar |
 | Online status | See which players are currently online. | gpollast |
 
 ### Interface
@@ -436,7 +436,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 * **Major: Allow users to interact with other users.**
 
   A social game needs players to find each other outside of a match. Users can search for other players, view their profile, and add or remove friends.
-  A chat allowed player to communicate within the game.
+  A chat lets players communicate during a game.
 
   *Team member(s): gpollast, fmotte*
 
@@ -448,7 +448,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Minor: Custom-made design system with reusable components, including a proper color palette, typography, and icons (minimum: 10 reusable components).**
 
-  A shared set of components keeps the interface consistent and avoids rewriting the same elements on every page. It contains 30 reusable React components (`src/components/reusables`), a color palette defined as CSS variables, and three fonts (Manrope, Bebas Neue and Special Elite).
+  A shared set of components keeps the interface consistent and avoids rewriting the same elements on every page. It contains 29 reusable React components (`src/components/reusables`), a color palette defined as CSS variables, and three fonts (Manrope, Bebas Neue and Special Elite).
 
   *Team member(s): erpascua*
 
@@ -474,7 +474,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
   Players should not have to install a specific browser to join a game.
   No issue has been found on tested browsers (Chrome / Firefox / Safari / Brave).
-  The only limitation found concerned Tor browsing due to how the network is built, through the multiple bridges we go through this create some latency on response when a word is clicked more than once before server response.  
+  The only limitation found concerns browsing through Tor: every request crosses several relays, so the answer to a click takes longer to arrive. This is noticeable when a word is clicked several times before the server has answered.  
 
   *Team member(s): erpascua, sbrochar*
 
@@ -498,7 +498,7 @@ Implementation of Next, Next-dev and Tailwind. In charge of front and game compo
 
 ### Guillaume Pollastri
 
-Implemented the authentification and user management system, including (registration, login, logout, profile editing, avatar upload and persistence).
+Implemented the authentication and user management system, including (registration, login, logout, profile editing, avatar upload and persistence).
 I also worked on integrating user information and avatars throughout the application, especially in the navigation bar, waiting room, and game interface.
 
 **Challenges**: The main challenge was understanding how authentication and sessions work with Next.js and Auth.js, especially when dealing with redirects, cookies, user IDs, and persistent sessions. I also had to handle avatar storage and synchronization between the database, the filesystem, the user session, and the multiplayer lobby while avoiding cache-related issues.
