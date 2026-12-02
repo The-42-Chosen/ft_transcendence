@@ -916,6 +916,7 @@
     "loginLink": "Iniciar sesión",
     "email": "Correo electrónico",
     "username": "Apodo",
+    "usernameRule": "De 3 a 15 caracteres: letras sin acento, números, _ y -",
     "password": "Contraseña",
     "backHome": "← Volver al inicio",
     "errorCredentials": "Correo o contraseña inválidos",

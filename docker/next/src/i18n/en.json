@@ -916,6 +916,7 @@
     "loginLink": "Log in",
     "email": "Email",
     "username": "Username",
+    "usernameRule": "3 to 15 characters: letters, numbers, _ and -",
     "password": "Password",
     "backHome": "← Back to home",
     "errorCredentials": "Invalid email or password",
