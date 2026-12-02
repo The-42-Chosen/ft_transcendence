@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const parsed = friendshipSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -112,7 +112,7 @@ export async function DELETE(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const parsed = friendshipSchema.safeParse(body);
 
     if (!parsed.success) {
