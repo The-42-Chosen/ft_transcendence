@@ -171,6 +171,20 @@ export async function PATCH(
     const identifierChanged =
       (parsed.data.email !== undefined && parsed.data.email !== currentUser.email);
 
+    if (identifierChanged) {
+      const existingEmail = await db.orm.public.User
+        .where({ email: parsed.data.email })
+        .first();
+
+      if (existingEmail && existingEmail.id !== userId) {
+        log.info({ service: "user", msg: "user update refused", reason: "email_taken", user_id: userId });
+        return NextResponse.json(
+          { error: "Email already exists" },
+          { status: 409 }
+        );
+      }
+    }
+
     const updatePayload = identifierChanged
       ? { ...parsed.data, sessionVersion: (currentUser.sessionVersion ?? 0) + 1 }
       : parsed.data;
@@ -198,7 +212,6 @@ export async function PATCH(
     }
     return NextResponse.json(toPublicUser(updatedUser));
   } catch (error) {
-    console.error(error);
     log.error({ service: "user", msg: "user update failed", error: String(error) });
 
     return NextResponse.json(
