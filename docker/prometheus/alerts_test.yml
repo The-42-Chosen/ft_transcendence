@@ -52,6 +52,53 @@ tests:
             exp_annotations:
               summary: "La sonde HTTP http://next:3000/api/health echoue depuis 2 minutes"
 
+  # -------------------------------------------------------------------- TorDown
+  - interval: 15s
+    input_series:
+      - series: 'container_last_seen{name="tor", job="cadvisor", instance="cadvisor:8080"}'
+        values: '0 15 30x20'
+      - series: 'up{job="cadvisor", instance="cadvisor:8080"}'
+        values: '1x22'
+    alert_rule_test:
+      - eval_time: 1m30s
+        alertname: TorDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: TorDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              name: tor
+            exp_annotations:
+              summary: "Le conteneur tor n'est plus en marche depuis 1 minute"
+
+  - interval: 15s
+    input_series:
+      - series: 'container_last_seen{name="tor", job="cadvisor", instance="cadvisor:8080"}'
+        values: '0 15 stale'
+      - series: 'up{job="cadvisor", instance="cadvisor:8080"}'
+        values: '1x22'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: TorDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              name: tor
+            exp_annotations:
+              summary: "Le conteneur tor n'est plus en marche depuis 1 minute"
+
+  - interval: 15s
+    input_series:
+      - series: 'container_last_seen{name="tor", job="cadvisor", instance="cadvisor:8080"}'
+        values: '0 15 30x20'
+      - series: 'up{job="cadvisor", instance="cadvisor:8080"}'
+        values: '1 1 0x20'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: TorDown
+        exp_alerts: []
+
   # --------------------------------------------------------------- HighCpuUsage
   - interval: 15s
     input_series:

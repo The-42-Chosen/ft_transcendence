@@ -248,7 +248,7 @@ Prometheus (version 3.16.0) collects the metrics of the platform and Grafana (ve
   | elasticsearch-exporter | Elasticsearch |
   | blackbox-exporter | Availability probes on the application, Logstash, Kibana, Mailpit and the AI service |
 
-* **Alert rules** are evaluated by Prometheus: service down, failed probe, high CPU usage, high memory usage, disk almost full, PostgreSQL down, too many PostgreSQL connections, and Elasticsearch cluster in red state. These rules are unit-tested in the CI.
+* **Alert rules** are evaluated by Prometheus: service down, failed probe, Tor container stopped, high CPU usage, high memory usage, disk almost full, PostgreSQL down, too many PostgreSQL connections, and Elasticsearch cluster in red state. These rules are unit-tested in the CI.
 * **Grafana** is provisioned from files in the repository: the Prometheus data source, three dashboards (system, containers and PostgreSQL) and the alerting configuration are ready on first launch. When an alert fires, Grafana sends an email, which is caught by Mailpit.
 
 `make crisis` stops a service on purpose to show the chain at work: Prometheus sees the service down, then the service is started again. With `ALERT=1`, the service stays down until the alert fires.
@@ -405,7 +405,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Major: Monitoring system with Prometheus and Grafana.**
 
-  We wanted to know that a service is failing before a player tells us. Prometheus scrapes six exporters and evaluates eight alert rules, and Grafana displays three provisioned dashboards and sends the alerts by email.
+  We wanted to know that a service is failing before a player tells us. Prometheus scrapes six exporters and evaluates nine alert rules, and Grafana displays three provisioned dashboards and sends the alerts by email.
 
   *Team member(s): bsuger*
 

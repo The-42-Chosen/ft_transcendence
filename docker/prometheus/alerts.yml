@@ -22,6 +22,14 @@ groups:
         annotations:
           summary: "La sonde HTTP {{ $labels.instance }} echoue depuis 2 minutes"
 
+      - alert: TorDown
+        expr: (time() - max by (name) (container_last_seen{name="tor"}) > 60 or absent(container_last_seen{name="tor"})) and on() up{job="cadvisor"} == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Le conteneur tor n'est plus en marche depuis 1 minute"
+
   - name: resources
     rules:
       - alert: HighCpuUsage
