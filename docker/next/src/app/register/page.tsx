@@ -104,6 +104,8 @@ export default function RegisterPage() {
             onChange={(event) => setPassword(event.target.value)}
             required
             minLength={8}
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+            title="Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character"
           />
 
           <AuthInput
@@ -115,6 +117,8 @@ export default function RegisterPage() {
             onChange={(event) => setConfirmPassword(event.target.value)}
             required
             minLength={8}
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+            title="Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character"
           />
 
           {error && (
