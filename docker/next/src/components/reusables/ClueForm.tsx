@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { useClue } from "@/components/reusables/ClueContext";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { CLUE_MAX } from "@/lib/clue";
 
 export default function ClueForm() {
   const [word, setWord] = useState("");
@@ -44,6 +45,7 @@ export default function ClueForm() {
           type="text"
           name="clue"
           required
+          maxLength={CLUE_MAX}
           autoComplete="off"
           placeholder={g.oneWord}
           onChange={(event) => setWord(event.target.value)}
