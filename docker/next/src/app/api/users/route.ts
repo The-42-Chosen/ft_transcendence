@@ -5,10 +5,11 @@ import bcrypt from "bcryptjs";
 import { log } from "@/lib/log";
 import { currentAccount } from "@/lib/session";
 import { passwordSchema } from "@/lib/password";
+import { emailSchema } from "@/lib/email";
 import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 
 const createUserSchema = z.object({
-  email: z.email(),
+  email: emailSchema,
   username: usernameSchema,
   password: passwordSchema,
 }).strict();

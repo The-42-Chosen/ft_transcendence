@@ -4,9 +4,10 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { log } from "@/lib/log";
 import { passwordSchema } from "@/lib/password";
+import { emailSchema } from "@/lib/email";
 
 const loginSchema = z.object({
-    email: z.email(),
+    email: emailSchema,
     password: passwordSchema,
 }).strict();
 
