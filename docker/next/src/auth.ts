@@ -96,6 +96,7 @@ export const {
     async jwt({ token, user }) {
       if (user?.id) {
         token.sub = user.id;
+        token.sessionVersion = user.sessionVersion ?? 0;
       }
 
       return token;
@@ -112,7 +113,10 @@ export const {
         })
         .first();
 
-      if (!currentUser) {
+      const tokenVersion =
+        typeof token.sessionVersion === "number" ? token.sessionVersion : 0;
+
+      if (!currentUser || (currentUser.sessionVersion ?? 0) !== tokenVersion) {
         return session;
       }
 
@@ -123,13 +127,40 @@ export const {
         ? `/api/users/${currentUser.id}/avatar`
         : null;
 
-      (
-        session.user as typeof session.user & {
-          id: string;
-        }
-      ).id = String(currentUser.id);
+      session.user.id = String(currentUser.id);
+      session.user.sessionVersion = tokenVersion;
 
       return session;
+    },
+  },
+
+  events: {
+    async signOut(message) {
+      const token = "token" in message ? message.token : null;
+      const id = Number(token?.sub);
+
+      if (!Number.isInteger(id) || id <= 0) {
+        return;
+      }
+
+      const user = await db.orm.public.User
+        .where({ id })
+        .first();
+
+      const tokenVersion =
+        typeof token?.sessionVersion === "number" ? token.sessionVersion : 0;
+
+      if (user && (user.sessionVersion ?? 0) === tokenVersion) {
+        await db.orm.public.User
+          .where({ id })
+          .update({ sessionVersion: tokenVersion + 1 });
+
+        log.info({
+          service: "auth",
+          msg: "session revoked on signout",
+          user_id: id,
+        });
+      }
     },
   },
 });
