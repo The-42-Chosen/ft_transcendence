@@ -16,6 +16,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -24,6 +25,12 @@ export default function RegisterPage() {
     event.preventDefault();
 
     setError(null);
+
+    if (password != confirmPassword) {
+      setError("Passwords do not match");
+      return ;
+    }
+
     setLoading(true);
 
     try {
@@ -95,6 +102,17 @@ export default function RegisterPage() {
             placeholder="••••••••"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            required
+            minLength={8}
+          />
+
+          <AuthInput
+            id="confirmPassword"
+            type="password"
+            label="Confirm password"
+            placeholder="••••••••"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
             required
             minLength={8}
           />
