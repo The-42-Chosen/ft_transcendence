@@ -5,20 +5,13 @@ import { currentAccount } from "@/lib/session";
 import { log } from "@/lib/log";
 import { getPlayer } from "@/lib/player";
 import { updatePlayerInRooms } from "@/lib/rooms";
+import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 
 const MAX_BIO_LENGTH = 200;
 
 const updateUserSchema = z.object({
   email: z.email().optional(),
-  username: z
-    .string()
-    .min(3)
-    .max(20)
-    .regex(
-      /^[a-zA-Z0-9_-]+$/,
-      "Username can only contain letters, numbers, _ and -"
-    )
-    .optional(),
+  username: usernameSchema.optional(),
   displayName: z.string().nullable().optional(),
   bio: z
     .string()
@@ -158,6 +151,18 @@ export async function PATCH(
       return NextResponse.json(
         { error: "User not found" },
         { status: 404 }
+      );
+    }
+
+    if (
+      parsed.data.username !== undefined &&
+      parsed.data.username !== currentUser.username &&
+      (await usernameTaken(parsed.data.username, userId))
+    ) {
+      log.info({ service: "user", msg: "user update refused", reason: "username_taken", user_id: userId });
+      return NextResponse.json(
+        { error: "Username already exists" },
+        { status: 409 }
       );
     }
 

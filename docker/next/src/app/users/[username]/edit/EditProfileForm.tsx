@@ -8,6 +8,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -175,10 +176,11 @@ export default function EditProfileForm({
             label={t.editProfile.username}
             type="text"
             value={username}
-            minLength={3}
-            maxLength={15}
-            pattern="[A-Za-z0-9_\-]+"
-            title="Username can only contain letters, numbers, _ and -"
+            required
+            minLength={USERNAME_MIN}
+            maxLength={USERNAME_MAX}
+            pattern={USERNAME_PATTERN}
+            title={t.auth.usernameRule}
             onChange={(event) => setUsername(event.target.value)}
           />
 
