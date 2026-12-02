@@ -5,9 +5,10 @@ import { db } from "@/prisma/db";
 import { z } from "zod";
 import { log } from "@/lib/log";
 import { passwordSchema } from "@/lib/password";
+import { emailSchema } from "@/lib/email";
 
 const loginSchema = z.object({
-  email: z.email(),
+  email: emailSchema,
   password: passwordSchema,
 });
 

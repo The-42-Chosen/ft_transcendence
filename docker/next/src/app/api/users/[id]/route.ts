@@ -7,11 +7,12 @@ import { getPlayer } from "@/lib/player";
 import { updatePlayerInRooms } from "@/lib/rooms";
 import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 import { DISPLAY_NAME_MAX } from "@/lib/username";
+import { emailSchema } from "@/lib/email";
 
 const MAX_BIO_LENGTH = 200;
 
 const updateUserSchema = z.object({
-  email: z.email().optional(),
+  email: emailSchema.optional(),
   username: usernameSchema.optional(),
   displayName: z.string().trim().max(DISPLAY_NAME_MAX).nullable().optional(),
   bio: z
