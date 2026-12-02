@@ -106,10 +106,8 @@ down: storage
 
 re: fclean up
 
-# TEMPORARY BUILD_SERVICES FOR ERROR MESSAGES
 BUILD_SERVICES := postgres prisma-migrate nginx tor next realtime ia
 
-# TEMPORARY PRINT MY MESSAGES FOR DISCOVERING ISSUES
 build: storage
 	$(DC) build || { \
 		missing=$$(for s in $(BUILD_SERVICES); do \
