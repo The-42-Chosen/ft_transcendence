@@ -8,7 +8,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
+import { DISPLAY_NAME_MAX, USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -197,7 +197,7 @@ export default function EditProfileForm({
             label={t.editProfile.displayName}
             type="text"
             value={displayName}
-            maxLength={20}
+            maxLength={DISPLAY_NAME_MAX}
             onChange={(event) => setDisplayName(event.target.value)}
           />
           <div className="flex flex-col gap-1.5">
