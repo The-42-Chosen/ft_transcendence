@@ -9,11 +9,14 @@ import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+const MAX_BIO_LENGTH = 200;
+
 type EditProfileFormProps = {
   id: number;
   username: string;
   email: string;
   displayName: string | null;
+  bio: string | null;
 };
 
 export default function EditProfileForm({
@@ -21,6 +24,7 @@ export default function EditProfileForm({
   username: initialUsername,
   email: initialEmail,
   displayName: initialDisplayName,
+  bio: initialBio,
 }: EditProfileFormProps) {
   const router = useRouter();
   const { t } = useLanguage();
@@ -30,6 +34,7 @@ export default function EditProfileForm({
   const [displayName, setDisplayName] = useState(
     initialDisplayName ?? ""
   );
+  const [bio, setBio] = useState(initialBio ?? "");
 
   const [avatar, setAvatar] = useState<File | null>(null);
 
@@ -78,6 +83,7 @@ export default function EditProfileForm({
           username,
           email,
           displayName: displayName || null,
+          bio: bio.trim() || null,
         }),
       });
 
@@ -171,7 +177,7 @@ export default function EditProfileForm({
             value={username}
             minLength={3}
             maxLength={15}
-            pattern="[A-Za-z0-9_-]+"
+            pattern="[A-Za-z0-9_\-]+"
             title="Username can only contain letters, numbers, _ and -"
             onChange={(event) => setUsername(event.target.value)}
           />
@@ -192,7 +198,28 @@ export default function EditProfileForm({
             maxLength={20}
             onChange={(event) => setDisplayName(event.target.value)}
           />
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="bio"
+              className="font-agent text-sm uppercase tracking-widest text-amber-800"
+            >
+              {t.editProfile.bio}
+            </label>
 
+            <textarea
+              id="bio"
+              rows={4}
+              maxLength={MAX_BIO_LENGTH}
+              value={bio}
+              placeholder={t.editProfile.bioPlaceholder}
+              onChange={(event) => setBio(event.target.value)}
+              className="w-full resize-none rounded-2xl border-2 border-dashed border-amber-400 bg-white/70 px-4 py-3 font-sans text-sm text-amber-900 placeholder:text-amber-800/40 outline-none transition focus:border-solid focus:border-amber-600 focus:bg-white"
+            />
+
+            <span className="self-end font-agent text-xs text-amber-800/70">
+              {bio.length}/{MAX_BIO_LENGTH}
+            </span>
+          </div>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="avatar"
