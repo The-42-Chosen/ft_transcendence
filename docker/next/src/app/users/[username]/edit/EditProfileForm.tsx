@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import GameModal from "@/components/reusables/GameModal";
@@ -9,6 +9,7 @@ import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { DISPLAY_NAME_MAX, USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
+import { AVATAR_MAX_BYTES, AVATAR_TYPES } from "@/lib/avatar";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -38,6 +39,10 @@ export default function EditProfileForm({
   const [bio, setBio] = useState(initialBio ?? "");
 
   const [avatar, setAvatar] = useState<File | null>(null);
+  const [savedUsername, setSavedUsername] = useState(initialUsername);
+
+  const emailChanged =
+    email.trim().toLowerCase() !== initialEmail.toLowerCase();
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -45,11 +50,68 @@ export default function EditProfileForm({
   const [showReconnectModal, setShowReconnectModal] =
     useState(false);
 
+  function fail(message: string) {
+    setError(message);
+    setLoading(false);
+
+    return null;
+  }
+
+  function patchProfile(fields: Record<string, string | null>) {
+    return fetch(`/api/users/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(fields),
+    });
+  }
+
+  function chooseAvatar(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0] ?? null;
+
+    setError(null);
+
+    if (file && !AVATAR_TYPES.includes(file.type)) {
+      event.target.value = "";
+      setAvatar(null);
+      setError(t.editProfile.errorAvatarInvalid);
+      return;
+    }
+
+    if (file && file.size > AVATAR_MAX_BYTES) {
+      event.target.value = "";
+      setAvatar(null);
+      setError(t.editProfile.errorAvatarSize);
+      return;
+    }
+
+    setAvatar(file);
+  }
+
   async function updateProfile() {
     setError(null);
     setLoading(true);
 
     try {
+      const profileResponse = await patchProfile({
+        username,
+        displayName: displayName || null,
+        bio: bio.trim() || null,
+      });
+
+      if (!profileResponse.ok) {
+        return fail(
+          profileResponse.status === 409
+            ? t.editProfile.errorUsernameTaken
+            : t.editProfile.errorUpdate
+        );
+      }
+
+      const updatedUser = await profileResponse.json();
+
+      setSavedUsername(updatedUser.username);
+
       if (avatar) {
         const formData = new FormData();
 
@@ -64,42 +126,25 @@ export default function EditProfileForm({
         );
 
         if (!avatarResponse.ok) {
-          const data = await avatarResponse.json();
-
-          setError(
-            data.error ?? t.editProfile.errorAvatar
+          return fail(
+            avatarResponse.status === 400
+              ? t.editProfile.errorAvatarInvalid
+              : t.editProfile.errorAvatar
           );
-
-          setLoading(false);
-          return null;
         }
       }
 
-      const response = await fetch(`/api/users/${id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username,
-          email,
-          displayName: displayName || null,
-          bio: bio.trim() || null,
-        }),
-      });
+      if (emailChanged) {
+        const emailResponse = await patchProfile({ email });
 
-      if (!response.ok) {
-        const data = await response.json();
-
-        setError(
-          data.error ?? t.editProfile.errorUpdate
-        );
-
-        setLoading(false);
-        return null;
+        if (!emailResponse.ok) {
+          return fail(
+            emailResponse.status === 409
+              ? t.editProfile.errorEmailTaken
+              : t.editProfile.errorUpdate
+          );
+        }
       }
-
-      const updatedUser = await response.json();
 
       setLoading(false);
 
@@ -107,10 +152,7 @@ export default function EditProfileForm({
     } catch (error) {
       console.error(error);
 
-      setError(t.editProfile.errorGeneric);
-      setLoading(false);
-
-      return null;
+      return fail(t.editProfile.errorGeneric);
     }
   }
 
@@ -145,8 +187,6 @@ export default function EditProfileForm({
 
     setError(null);
 
-    const emailChanged = email !== initialEmail;
-
     if (emailChanged) {
       setShowReconnectModal(true);
       return;
@@ -168,7 +208,7 @@ export default function EditProfileForm({
         title={t.editProfile.title}
         footerText=""
         footerLinkText={t.editProfile.backToProfile}
-        footerHref={`/users/${initialUsername}`}
+        footerHref={`/users/${savedUsername}`}
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <AuthInput
@@ -233,11 +273,8 @@ export default function EditProfileForm({
             <input
               id="avatar"
               type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={(event) => {
-                const file = event.target.files?.[0] ?? null;
-                setAvatar(file);
-              }}
+              accept={AVATAR_TYPES.join(",")}
+              onChange={chooseAvatar}
               className="w-full cursor-pointer rounded-2xl border-2 border-dashed border-amber-400 bg-white/70 px-4 py-3 font-sans text-sm text-amber-900 outline-none transition file:mr-4 file:cursor-pointer file:rounded-xl file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:font-agent file:text-xs file:uppercase file:tracking-wider file:text-white hover:file:bg-amber-600 focus:border-solid focus:border-amber-600 focus:bg-white"
             />
 

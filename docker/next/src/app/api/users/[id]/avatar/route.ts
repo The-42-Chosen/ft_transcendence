@@ -11,16 +11,16 @@ import sharp from "sharp";
 
 import { currentAccount } from "@/lib/session";
 import { readFile } from "fs/promises";
+import { AVATAR_MAX_BYTES, AVATAR_TYPES } from "@/lib/avatar";
 
 
 export const runtime = "nodejs";
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 const MAX_INPUT_PIXELS = 4096 * 4096;
 const AVATAR_SIZE = 256;
 
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const ALLOWED_TYPES = new Set(AVATAR_TYPES);
 const ALLOWED_FORMATS = new Set(["jpeg", "png", "webp"]);
 
 async function encodeAvatar(input: Buffer) {
@@ -111,7 +111,7 @@ export async function POST(
       );
     }
 
-    if (file.size === 0 || file.size > MAX_FILE_SIZE) {
+    if (file.size === 0 || file.size > AVATAR_MAX_BYTES) {
       log.info({service:'user', msg:'error avatar', reason: 'size avatar too big', user_id: currentUser.id})
       return NextResponse.json(
         { error: "Avatar must be between 1 byte and 2 MB" },
