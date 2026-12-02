@@ -16,7 +16,7 @@ export default function Profile({
   avatarUrl,
 }: ProfileProps) {
   return (
-    <section className="w-full max-w-md rounded-xl border p-6 text-left">
+    <section className="w-full max-w-md rounded-3xl border-2 border-amber-400 bg-amber-100 p-6 text-left shadow-md">
       <div className="flex items-center gap-4">
         <Avatar
           userId={userId}
@@ -25,17 +25,17 @@ export default function Profile({
           size={80}
         />
 
-        <div>
-          <h2 className="text-2xl font-semibold">
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate font-agent text-2xl font-bold text-amber-950">
             {displayName ?? username}
           </h2>
 
-          <p className="text-sm text-gray-500">
+          <p className="truncate text-sm font-medium text-amber-800">
             @{username}
           </p>
 
           {email && (
-            <p className="text-sm">
+            <p className="mt-1 truncate text-sm text-amber-900/80">
               {email}
             </p>
           )}
