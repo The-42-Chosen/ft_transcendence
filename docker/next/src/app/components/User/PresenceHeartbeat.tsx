@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+const HEARTBEAT_INTERVAL = 10_000;
+
 type PresenceHeartbeatProps = {
   userId: number;
 };
@@ -18,10 +20,7 @@ export default function PresenceHeartbeat({
 
     updatePresence();
 
-    const interval = setInterval(
-      updatePresence,
-      30000
-    );
+    const interval = setInterval(updatePresence, HEARTBEAT_INTERVAL);
 
     return () => {
       clearInterval(interval);

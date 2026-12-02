@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+const ONLINE_TIMEOUT = 25_000;
+const STATUS_CHECK_INTERVAL = 5_000;
+
 type OnlineStatusProps = {
   userId: number;
 };
@@ -42,7 +45,7 @@ export default function OnlineStatus({
         const difference =
           Date.now() - lastSeenTime;
 
-        setOnline(difference < 60_000);
+        setOnline(difference < ONLINE_TIMEOUT);
       } catch {
         setOnline(false);
       }
@@ -50,10 +53,7 @@ export default function OnlineStatus({
 
     checkStatus();
 
-    const interval = setInterval(
-      checkStatus,
-      5_000
-    );
+    const interval = setInterval(checkStatus, STATUS_CHECK_INTERVAL);
 
     return () => clearInterval(interval);
   }, [userId]);
