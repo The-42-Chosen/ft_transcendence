@@ -4,9 +4,10 @@ import { log } from "@/lib/log";
 import { getPlayer } from "@/lib/player";
 import { updatePlayerInRooms } from "@/lib/rooms";
 
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, unlink, writeFile } from "fs/promises";
 import { randomUUID } from "crypto";
 import path from "path";
+import sharp from "sharp";
 
 import { currentAccount } from "@/lib/session";
 import { readFile } from "fs/promises";
@@ -16,11 +17,32 @@ export const runtime = "nodejs";
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
-const ALLOWED_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
+const MAX_INPUT_PIXELS = 4096 * 4096;
+const AVATAR_SIZE = 256;
+
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const ALLOWED_FORMATS = new Set(["jpeg", "png", "webp"]);
+
+async function encodeAvatar(input: Buffer) {
+  try {
+    const image = sharp(input, { limitInputPixels: MAX_INPUT_PIXELS });
+    const { format } = await image.metadata();
+
+    if (!ALLOWED_FORMATS.has(format)) {
+      return null;
+    }
+
+    const data = await image
+      .autoOrient()
+      .resize(AVATAR_SIZE, AVATAR_SIZE, { fit: "cover" })
+      .webp({ quality: 85 })
+      .toBuffer();
+
+    return { data, format };
+  } catch {
+    return null;
+  }
+}
 
 // POST
 
@@ -81,9 +103,7 @@ export async function POST(
       );
     }
 
-    const extension = ALLOWED_TYPES[file.type];
-
-    if (!extension) {
+    if (!ALLOWED_TYPES.has(file.type)) {
       log.info({service:'user', msg:'error avatar', reason: 'unknown extension', user_id: currentUser.id})
       return NextResponse.json(
         { error: "Only JPEG, PNG and WebP are allowed" },
@@ -99,7 +119,17 @@ export async function POST(
       );
     }
 
-    const filename = `${userId}-${randomUUID()}.${extension}`;
+    const avatar = await encodeAvatar(Buffer.from(await file.arrayBuffer()));
+
+    if (!avatar) {
+      log.info({service:'user', msg:'error avatar', reason: 'invalid image', user_id: currentUser.id})
+      return NextResponse.json(
+        { error: "Avatar must be a valid JPEG, PNG or WebP image of 4096 x 4096 pixels at most" },
+        { status: 400 }
+      );
+    }
+
+    const filename = `${userId}-${randomUUID()}.webp`;
 
     const uploadDir = path.join(
       process.cwd(),
@@ -110,11 +140,9 @@ export async function POST(
 
     await mkdir(uploadDir, { recursive: true });
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-
     await writeFile(
       path.join(uploadDir, filename),
-      buffer
+      avatar.data
     );
 
     const avatarUrl = `/uploads/avatars/${filename}`;
@@ -122,7 +150,13 @@ export async function POST(
     const updatedUser = await db.orm.public.User
       .where({ id: userId })
       .update({ avatarUrl });
-    log.info({service: 'user', msg: 'new avatar uploaded', user_id: userId, extension});	
+    log.info({service: 'user', msg: 'new avatar uploaded', user_id: userId, format: avatar.format});
+
+    const previous = user.avatarUrl ? path.basename(user.avatarUrl) : null;
+
+    if (previous && previous !== filename && previous.startsWith(`${userId}-`)) {
+      await unlink(path.join(uploadDir, previous)).catch(() => undefined);
+    }
     
     const player = await getPlayer();
     if (player && !player.guest) {
