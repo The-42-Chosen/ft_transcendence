@@ -954,5 +954,11 @@
     "removeError": "Impossible de supprimer cet ami.",
     "bioLabel": "BIO",
     "noBio": "Aucune bio pour le moment."
+  },
+  "profile": {
+    "editProfile": "Modifier le profil",
+    "logout": "Déconnexion",
+    "addFriend": "Ajouter en ami",
+    "adding": "Ajout..."
   }
 }

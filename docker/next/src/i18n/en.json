@@ -954,5 +954,11 @@
     "removeError": "Could not remove this friend.",
     "bioLabel": "BIO",
     "noBio": "No bio yet."
+  },
+  "profile": {
+    "editProfile": "Edit profile",
+    "logout": "Log out",
+    "addFriend": "Add friend",
+    "adding": "Adding..."
   }
 }
