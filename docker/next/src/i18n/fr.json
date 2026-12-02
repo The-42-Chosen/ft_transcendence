@@ -938,7 +938,9 @@
     "reconnectTitle": "Email modifié",
     "reconnectConfirm": "Se reconnecter",
     "reconnectCancel": "Annuler",
-    "reconnectAction": "Continuer"
+    "reconnectAction": "Continuer",
+    "bio": "Bio",
+    "bioPlaceholder": "Parle un peu de toi..."
   },
   "friends": {
     "title": "Mes amis",

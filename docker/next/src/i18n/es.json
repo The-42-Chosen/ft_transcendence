@@ -938,7 +938,9 @@
     "reconnectTitle": "Correo modificado",
     "reconnectConfirm": "Volver a iniciar sesión",
     "reconnectCancel": "Cancelar",
-    "reconnectAction": "Continuar"
+    "reconnectAction": "Continuar",
+    "bio": "Biografía",
+    "bioPlaceholder": "Cuéntanos un poco sobre ti..."
   },
   "friends": {
     "title": "Mis amigos",
