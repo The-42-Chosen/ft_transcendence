@@ -6,13 +6,14 @@ import { log } from "@/lib/log";
 import { getPlayer } from "@/lib/player";
 import { updatePlayerInRooms } from "@/lib/rooms";
 import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
+import { DISPLAY_NAME_MAX } from "@/lib/username";
 
 const MAX_BIO_LENGTH = 200;
 
 const updateUserSchema = z.object({
   email: z.email().optional(),
   username: usernameSchema.optional(),
-  displayName: z.string().nullable().optional(),
+  displayName: z.string().trim().max(DISPLAY_NAME_MAX).nullable().optional(),
   bio: z
     .string()
     .trim()
