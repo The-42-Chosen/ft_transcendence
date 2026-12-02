@@ -306,7 +306,7 @@ One row per registered account.
 
 ### Table `Friendship`
 
-One row per pair of friends.
+One row each time a user adds another user as a friend.
 
 | Column | Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
@@ -320,7 +320,7 @@ Other constraints: the pair (`userId`, `friendId`) is unique, and both columns a
 ### Relationships
 
 * `Friendship` links two rows of `User`: it is a many-to-many relation between users. A user can appear in any number of friendships, either as `userId` or as `friendId`.
-* A friendship is mutual and stored only once. Before adding a row, the API checks that the pair does not already exist in either direction, and the list of friends of a user is read from both columns.
+* A friendship goes one way. When Alice adds Bob, one row is stored (`userId` is Alice, `friendId` is Bob): Bob appears in Alice's list of friends, and Alice appears in Bob's list only if Bob adds her too, which stores a second row. The list of friends of a user is read from the `userId` column, and the unique constraint on the pair prevents adding the same friend twice.
 * Both foreign keys use the default behavior of PostgreSQL (`NO ACTION`): a user who still has friendships cannot be deleted.
 
 ### Where the schema comes from
@@ -352,7 +352,7 @@ Game rooms and games in progress are kept in the memory of the application, and 
 | Profile | Edit a username, an email address, a display name, a short bio and a profile picture (JPEG, PNG or WebP, up to 2 MB). Changing the email address logs the user out, who then logs in again with the new one. | gpollast |
 | Public profile page | View the profile of another player. | gpollast |
 | Player search | Search for other players. | gpollast |
-| Friends | Add and remove friends, and see the list of friends on a dedicated page, with their bio and online status. | gpollast, sbrochar |
+| Friends | Add and remove friends, and see the list of friends on a dedicated page, with their bio and online status. Adding goes one way: a player appears in the list of the one who added them, not the other way round. | gpollast, sbrochar |
 | Online status | See which players are currently online. | gpollast |
 
 ### Interface

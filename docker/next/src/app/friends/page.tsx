@@ -16,18 +16,11 @@ export default async function FriendsPage() {
 		redirect("/login");
 	}
 
-	const friendshipsAsUser = await db.orm.public.Friendship
+	const friendships = await db.orm.public.Friendship
 		.where({ userId: currentUser.id })
 		.all();
 
-	const friendshipsAsFriend = await db.orm.public.Friendship
-		.where({ friendId: currentUser.id })
-		.all();
-
-	const friendIds = [
-		...friendshipsAsUser.map((f) => f.friendId),
-		...friendshipsAsFriend.map((f) => f.userId),
-	];
+	const friendIds = friendships.map((f) => f.friendId);
 
 	const rawFriends = await Promise.all(
 		friendIds.map((friendId) =>
