@@ -147,6 +147,7 @@ export default function FriendsList({
 				<div className="flex flex-col gap-3 border-b border-amber-300/70 pb-3">
 					<input
 						type="text"
+						name="q"
 						autoFocus
 						value={addQuery}
 						onChange={(event) => setAddQuery(event.target.value)}
@@ -209,6 +210,7 @@ export default function FriendsList({
 			) : (
 				<input
 					type="text"
+					name="q"
 					value={search}
 					onChange={(event) => setSearch(event.target.value)}
 					placeholder={t.friends.searchPlaceholder}

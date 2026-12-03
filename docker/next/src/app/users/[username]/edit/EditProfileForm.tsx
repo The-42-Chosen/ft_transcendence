@@ -221,6 +221,7 @@ export default function EditProfileForm({
             maxLength={USERNAME_MAX}
             pattern={USERNAME_PATTERN}
             title={t.auth.usernameRule}
+            autoComplete="username"
             onChange={(event) => setUsername(event.target.value)}
           />
 
@@ -231,6 +232,7 @@ export default function EditProfileForm({
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             maxLength={EMAIL_MAX}
+            autoComplete="email"
           />
 
           <AuthInput

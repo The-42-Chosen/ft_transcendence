@@ -30,6 +30,7 @@ export default function LoginForm({ action, error }: LoginFormProps) {
           placeholder="TontonsForkers@mail.com"
           required
           maxLength={EMAIL_MAX}
+          autoComplete="email"
         />
 
         <AuthInput
@@ -39,6 +40,7 @@ export default function LoginForm({ action, error }: LoginFormProps) {
           label={t.auth.password}
           placeholder="••••••••"
           required
+          autoComplete="current-password"
         />
 
         {error === "CredentialsSignin" && (
