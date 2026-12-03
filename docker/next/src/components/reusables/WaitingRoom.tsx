@@ -29,7 +29,7 @@ type Parameters = {
   initialLobby: LobbyView;
 };
 
-// WR Update players - POLL_INTERVAL: Check every 200ms
+// WR Update players - POLL_INTERVAL: Check every 500ms
 const POLL_INTERVAL = 500;
 
 const toolButtonClass =
