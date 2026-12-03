@@ -163,8 +163,11 @@ export default function WaitingRoom({
         }
         if (next) {
           applyLobby(next);
-        } else if (res?.status === 404) {
+        } else if (res?.status === 404 || res?.status === 401) {
           router.replace("/");
+          return;
+        } else if (res?.status === 403) {
+          router.replace("/play");
           return;
         }
       }
