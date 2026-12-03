@@ -178,6 +178,60 @@ function announce(code: string, event: "left" | "renamed", { playerId, name, sea
   });
 }
 
+// PICKS Room code -> card index -> ids of the players who picked it
+type Picks = Record<number, string[]>;
+
+const roomPicks = new Map<string, Picks>();
+const roomTurn = new Map<string, string>();
+
+function roomKey(code: string): string {
+  return code.trim().toUpperCase();
+}
+
+// PICKS Evry PICKS_INTERVAL we update all boards
+const PICKS_INTERVAL = 100;
+const picksTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+function sendPicks(code: string) {
+  const picks = roomPicks.get(roomKey(code)) ?? {};
+  for (const audience of AUDIENCES) {
+    io.to(channel(code, audience)).emit("picks", picks);
+  }
+}
+
+function emitPicks(code: string) {
+  const key = roomKey(code);
+  if (picksTimers.has(key)) {
+    return;
+  }
+  picksTimers.set(key, setTimeout(() => {
+    picksTimers.delete(key);
+    sendPicks(code);
+  }, PICKS_INTERVAL));
+}
+
+// PICKS Send to server once something change on picked Words
+function filterPicks(code: string, keep: (index: number, playerId: string) => boolean) {
+  const picks = roomPicks.get(roomKey(code));
+  if (!picks) {
+    return;
+  }
+  let changed = false;
+  for (const [key, ids] of Object.entries(picks)) {
+    const index = Number(key);
+    const kept = ids.filter((id) => keep(index, id));
+    changed ||= kept.length !== ids.length;
+    if (kept.length) {
+      picks[index] = kept;
+    } else {
+      delete picks[index];
+    }
+  }
+  if (changed) {
+    emitPicks(code);
+  }
+}
+
 async function readJson(req: IncomingMessage): Promise<unknown> {
   let data = "";
   for await (const chunk of req) {
@@ -254,6 +308,8 @@ const httpServer = createServer(async (req, res) => {
     for (const audience of AUDIENCES) {
       io.to(channel(body.code, audience)).emit("lobby", body.lobby);
     }
+    // PICKS Players who left lose their picks
+    filterPicks(body.code, (_, id) => names.has(id));
     if (body.left) {
       announce(body.code, "left", body.left);
     }
@@ -329,6 +385,14 @@ const httpServer = createServer(async (req, res) => {
       io.to(channelName).emit("state", body.views[audience]);
     }
 
+    // PICKS Revealed cards -> clear the picks
+    const state = body.views.agent;
+    if (state) {
+      const turnChanged = roomTurn.get(roomKey(body.code)) !== state.turn;
+      roomTurn.set(roomKey(body.code), state.turn);
+      filterPicks(body.code, (index) => !turnChanged && !state.gameOver && state.cards?.[index] == null);
+    }
+
 
     res.writeHead(200, {
 		"Content-Type": "application/json"
@@ -399,11 +463,45 @@ io.on("connection", (socket) => {
     });
   });
 
+  // PICK WORD
+  socket.on("picks:get", (reply: unknown) => {
+    if (typeof reply === "function") {
+      reply(roomPicks.get(roomKey(code)) ?? {});
+    }
+  });
+
+  socket.on("pick", (payload: unknown) => {
+    const { index, on } = (payload ?? {}) as { index?: unknown; on?: unknown };
+    const turn = roomTurn.get(roomKey(code));
+    if (!playerId || !Number.isInteger(index) || (index as number) < 0 || (index as number) >= 100 || typeof on !== "boolean") {
+      return;
+    }
+    if (on && (!seat.endsWith("-operative") || (turn && seat !== `${turn}-operative`))) {
+      return;
+    }
+    const picks = roomPicks.get(roomKey(code)) ?? {};
+    const ids = (picks[index as number] ?? []).filter((id) => id !== playerId);
+    if (on) {
+      ids.push(playerId);
+    }
+    if (ids.length) {
+      picks[index as number] = ids;
+    } else {
+      delete picks[index as number];
+    }
+    roomPicks.set(roomKey(code), picks);
+    emitPicks(code);
+  });
+
   socket.on("disconnect", () => {
     if (!io.sockets.adapter.rooms.get(chatChannel(code, "room"))?.size) {
       for (const chat of CHAT_CHANNELS) {
         chatHistory.delete(chatChannel(code, chat));
       }
+      roomPicks.delete(roomKey(code));
+      roomTurn.delete(roomKey(code));
+      clearTimeout(picksTimers.get(roomKey(code)));
+      picksTimers.delete(roomKey(code));
     }
   });
 });
