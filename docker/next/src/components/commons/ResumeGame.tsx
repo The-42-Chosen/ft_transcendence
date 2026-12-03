@@ -80,7 +80,7 @@ export default function ResumeGame() {
 			<RoomCodeChip code={room.code} className="max-sm:hidden"/>
 			<Leave
 				roomCode={room.code}
-				seat={room.seat}
+				seat={room.status === "playing" ? room.seat : undefined}
 				onLeft={() => setRoom(null)}
 				className="h-9 px-3"
 				labelClassName="sr-only sm:not-sr-only"
