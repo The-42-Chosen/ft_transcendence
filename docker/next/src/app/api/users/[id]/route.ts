@@ -8,6 +8,7 @@ import { updatePlayerInRooms } from "@/lib/rooms";
 import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 import { DISPLAY_NAME_MAX } from "@/lib/username";
 import { emailSchema } from "@/lib/email";
+import { duplicateMessage } from "@/lib/duplicate";
 
 const MAX_BIO_LENGTH = 200;
 
@@ -213,6 +214,15 @@ export async function PATCH(
     }
     return NextResponse.json(toPublicUser(updatedUser));
   } catch (error) {
+    const duplicate = duplicateMessage(error);
+
+    if (duplicate) {
+      log.info({ service: "user", msg: "user update refused", reason: "duplicate" });
+      return NextResponse.json(
+        { error: duplicate },
+        { status: 409 }
+      );
+    }
     log.error({ service: "user", msg: "user update failed", error: String(error) });
 
     return NextResponse.json(
