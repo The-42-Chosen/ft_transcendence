@@ -22,7 +22,7 @@ export default function WinnerBadge({ winner }: WinnerBadgeProps) {
   const { t } = useLanguage();
   const g = t.game;
   const wr = t.waitingRoom;
-  const teamName = wr.team.replace("{team}", wr[winner]);
+  const teamName = winner === "red" ? wr.redTeam : wr.blueTeam;
 
   return (
     <div className="@container my-6 flex w-full flex-col items-center gap-2">

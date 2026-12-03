@@ -29,10 +29,10 @@ export default function RemainingWords({ layout = "row", className }: Parameters
 				{(["red", "blue"] as TeamTurn[]).map((team) => (
 					<div key={team} className={cn("flex items-center justify-between rounded-full px-6 py-2 shadow-md", teamClasses[team])}>
 						<span className="font-display text-xl tracking-widest uppercase">
-							{wr.team.replace("{team}", wr[team])}
+							{team === "red" ? wr.redTeam : wr.blueTeam}
 						</span>
 						<span
-							aria-label={g.wordsLeftAria.replace("{count}", String(remaining[team])).replace("{team}", wr[team])}
+							aria-label={g.wordsLeftAria.replace("{count}", String(remaining[team])).replace("{team}", team === "red" ? wr.redAdj : wr.blueAdj)}
 							className="text-2xl font-bold"
 						>
 							{remaining[team]}

@@ -40,7 +40,7 @@ export default function TurnIndicator({ className }: { className?: string }) {
 			</span>
 			<span className={cn("flex h-9 items-center whitespace-nowrap rounded-full px-3 font-display text-base @2xl:px-4 tracking-widest uppercase shadow-sm", teamChipClass[team], myTurn && "ring-2 ring-amber-400 ring-offset-2 ring-offset-white")}>
 				<span className="@2xl:hidden">{wr[team]}</span>
-				<span className="hidden @2xl:inline">{wr.team.replace("{team}", wr[team])}</span>
+				<span className="hidden @2xl:inline">{team === "red" ? wr.redTeam : wr.blueTeam}</span>
 			</span>
 			{!over && (
 				<span className={cn("hidden whitespace-nowrap pr-3 pl-2 font-agent text-sm @md:inline", myTurn ? "font-semibold text-amber-950" : "text-amber-900/70")}>

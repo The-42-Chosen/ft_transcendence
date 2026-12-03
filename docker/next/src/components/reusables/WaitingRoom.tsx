@@ -399,7 +399,9 @@ export default function WaitingRoom({
                     )
                     .replace(
                       "{team}",
-                      wr[team]
+                      team === "red"
+                        ? wr.redAdj
+                        : wr.blueAdj
                     );
 
                   return (

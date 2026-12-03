@@ -75,7 +75,7 @@ export default function ResumeGame() {
 				<span className="block truncate font-display text-lg tracking-widest uppercase sm:text-xl">
 					{room.status === "playing" ? g.resumePlaying : g.resumeWaiting}
 				</span>
-				<span className="block truncate font-agent text-xs text-amber-900/60">{wr.team.replace("{team}", wr[team])}</span>
+				<span className="block truncate font-agent text-xs text-amber-900/60">{team === "red" ? wr.redTeam : wr.blueTeam}</span>
 			</p>
 			<RoomCodeChip code={room.code} className="max-sm:hidden"/>
 			<Leave

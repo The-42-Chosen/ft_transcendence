@@ -27,7 +27,7 @@ export default function BoardFooter({ roomCode, type, team }: Parameters) {
 		: revealed
 			? g.gameOver
 			: team !== turn
-				? g.teamPlaying.replace("{team}", wr[turn])
+				? g.teamPlaying.replace("{team}", turn === "red" ? wr.redAdj : wr.blueAdj)
 				: !clue
 					? g.waitClue
 					: g.doneGuessing;

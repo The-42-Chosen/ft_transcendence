@@ -39,7 +39,7 @@ export default function Leave({ roomCode, seat, gameOver = false, className, lab
 			return "";
 		}
 		const operatives = lobby.players.filter((p) => p.seat === seat).length;
-		return operatives <= 1 ? g.leaveLastOperative.replace("{team}", t.waitingRoom[team]) : "";
+		return operatives <= 1 ? g.leaveLastOperative.replace("{team}", team === "red" ? t.waitingRoom.redAdj : t.waitingRoom.blueAdj) : "";
 	}
 
 	async function askConfirmation() {
