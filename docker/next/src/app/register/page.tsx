@@ -8,7 +8,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
+import { EMAIL_MAX, USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -88,6 +88,7 @@ export default function RegisterPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
+            maxLength={EMAIL_MAX}
           />
 
           <AuthInput
