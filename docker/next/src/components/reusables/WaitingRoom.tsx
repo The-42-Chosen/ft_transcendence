@@ -29,8 +29,8 @@ type Parameters = {
   initialLobby: LobbyView;
 };
 
-// TODO: Replace polling with the "lobby" event of the realtime service
-const POLL_INTERVAL = 2000;
+// WR Update players - POLL_INTERVAL: Check every 200ms
+const POLL_INTERVAL = 500;
 
 const toolButtonClass =
   "flex h-9 items-center gap-2 rounded-full bg-transparent px-4 font-agent text-sm text-amber-950 transition-colors hover:bg-amber-100 active:bg-amber-200";
@@ -138,23 +138,54 @@ export default function WaitingRoom({
   }
 
   useEffect(() => {
-    const id = setInterval(async () => {
-      const res = await fetch(
-        `/api/rooms/${roomCode}/lobby`,
-        {
-          cache: "no-store",
-        }
-      ).catch(() => null);
+    let stopped = false;
+    let busy = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-      if (res?.ok) {
-        applyLobby(await res.json());
-      } else if (res?.status === 404) {
-        clearInterval(id);
-        router.replace("/");
+    // WR Update players - One request at a time
+    const poll = async () => {
+      if (busy) {
+        return;
       }
-    }, POLL_INTERVAL);
+      if (!document.hidden) {
+        busy = true;
+        const res = await fetch(
+          `/api/rooms/${roomCode}/lobby`,
+          {
+            cache: "no-store",
+          }
+        ).catch(() => null);
+        const next = res?.ok ? await res.json().catch(() => null) : null;
+        busy = false;
 
-    return () => clearInterval(id);
+        if (stopped) {
+          return;
+        }
+        if (next) {
+          applyLobby(next);
+        } else if (res?.status === 404) {
+          router.replace("/");
+          return;
+        }
+      }
+      timer = setTimeout(poll, POLL_INTERVAL);
+    };
+
+    const onVisible = () => {
+      if (!document.hidden) {
+        clearTimeout(timer);
+        void poll();
+      }
+    };
+
+    timer = setTimeout(poll, POLL_INTERVAL);
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [roomCode, router]);
 
   useEffect(() => {
