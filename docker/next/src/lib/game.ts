@@ -549,8 +549,6 @@ export class Game {
 			);
 		}
 
-		// TODO: The AI spymaster does not send its clue yet,
-		// so its team can guess without one
 		if (
 			!this.clue &&
 			!this.aiTeams.includes(
