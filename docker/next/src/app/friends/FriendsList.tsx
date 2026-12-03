@@ -85,8 +85,7 @@ export default function FriendsList({
 			});
 
 			if (!res.ok) {
-				const data = await res.json().catch(() => ({}));
-				setAddError(data.error ?? t.friends.addError);
+				setAddError(t.friends.addError);
 				return;
 			}
 
@@ -233,11 +232,10 @@ export default function FriendsList({
 								key={friend.id}
 								type="button"
 								onClick={() => onSelectFriend(friend.id)}
-								className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${
-									isSelected
-										? "border-amber-600 bg-amber-200/80 shadow-sm"
-										: "border-amber-300/80 bg-white/60 hover:border-amber-500 hover:bg-white/90"
-								}`}
+								className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${isSelected
+									? "border-amber-600 bg-amber-200/80 shadow-sm"
+									: "border-amber-300/80 bg-white/60 hover:border-amber-500 hover:bg-white/90"
+									}`}
 							>
 								<Avatar
 									userId={friend.id}

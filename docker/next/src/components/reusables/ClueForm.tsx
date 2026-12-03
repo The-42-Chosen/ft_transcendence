@@ -17,18 +17,38 @@ export default function ClueForm() {
 
   const canGive = seat === `${turn}-spymaster` && !clue && !revealed;
 
+  function translateClueError(serverError: string) {
+    if (serverError === "The clue must be one word") {
+      return g.clueErrorOneWord;
+    }
+    if (serverError === "The clue cannot be a word of the board") {
+      return g.clueErrorBoardWord;
+    }
+    if (serverError.startsWith("The clue cannot be longer than")) {
+      return g.clueErrorTooLong;
+    }
+    return g.clueErrorGeneric;
+  }
+
   async function sendClue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = word.trim();
     if (!trimmed || !canGive) {
       return;
     }
+    if (!/^[\p{L}'-]+$/u.test(trimmed)) {
+      setError(g.clueErrorOneWord);
+      return;
+    }
+    setError(null);
     setSending(true);
     // The server checks the clue and sends it to every player of the room
     const result = await giveClue(trimmed, count);
     setSending(false);
-    setError(result.error ?? null);
-    if (!result.error) {
+    if (result.error) {
+      setError(translateClueError(result.error));
+    } else {
+      setError(null);
       setWord("");
     }
   }

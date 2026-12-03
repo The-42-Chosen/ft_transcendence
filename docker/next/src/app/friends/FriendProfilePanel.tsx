@@ -35,8 +35,7 @@ export default function FriendProfilePanel({
 			});
 
 			if (!response.ok) {
-				const data = await response.json();
-				setError(data.error ?? t.friends.removeError);
+				setError(t.friends.removeError);
 				return;
 			}
 

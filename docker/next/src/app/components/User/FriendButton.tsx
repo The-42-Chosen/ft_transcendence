@@ -33,8 +33,7 @@ export default function FriendButton({
 			});
 
 			if (!response.ok) {
-				const data = await response.json().catch(() => ({}));
-				setError(data.error ?? t.auth.errorDefault);
+				setError(isFriend ? t.friends.removeError : t.friends.addError);
 				return;
 			}
 
@@ -54,8 +53,8 @@ export default function FriendButton({
 				onClick={handleClick}
 				disabled={loading}
 				className={`cursor-pointer rounded-2xl px-7 py-3.5 font-agent text-sm font-bold uppercase tracking-wider text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${isFriend
-						? "bg-(--color-brand-red) hover:opacity-90"
-						: "bg-amber-500 shadow-sm hover:bg-amber-600"
+					? "bg-(--color-brand-red) hover:opacity-90"
+					: "bg-amber-500 shadow-sm hover:bg-amber-600"
 					}`}
 			>
 				{loading

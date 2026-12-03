@@ -1,9 +1,9 @@
 import { db } from "@/prisma/db";
 import EditProfileForm from "./EditProfileForm";
 import { currentAccount } from "@/lib/session";
-import { redirect } from "next/navigation";
-import Footer from '@/components/commons/Footer';
-import Header from '@/components/commons/Header';
+import { notFound, redirect } from "next/navigation";
+import Footer from "@/components/commons/Footer";
+import Header from "@/components/commons/Header";
 
 export default async function EditProfilePage({
   params,
@@ -27,15 +27,7 @@ export default async function EditProfilePage({
     .first();
 
   if (!user) {
-    return (
-      <div className="flex min-h-dvh flex-col">
-        <Header />
-        <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 pt-6">
-          <p>User not found</p>
-        </main>
-        <Footer />
-      </div>
-    );
+    notFound();
   }
 
   return (
@@ -46,7 +38,8 @@ export default async function EditProfilePage({
         username={user.username}
         email={user.email}
         displayName={user.displayName}
-        bio={user.bio} />
+        bio={user.bio}
+      />
       <Footer />
     </div>
   );
