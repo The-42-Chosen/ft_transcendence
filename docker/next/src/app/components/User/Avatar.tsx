@@ -1,3 +1,8 @@
+"use client";
+
+import { useContext } from "react";
+import { LanguageContext } from "@/i18n/LanguageContext";
+
 type AvatarProps = {
   userId: number;
   username: string;
@@ -32,11 +37,17 @@ export default function Avatar({
   avatarUrl,
   size = 64,
 }: AvatarProps) {
+  const context = useContext(LanguageContext);
+  const avatarAlt = (context?.t.commons.avatarAlt ?? "{username}'s avatar").replace(
+    "{username}",
+    username
+  );
+
   if (avatarUrl) {
     return (
       <img
         src={`/api/users/${userId}/avatar?v=${encodeURIComponent(avatarUrl)}`}
-        alt={`${username} avatar`}
+        alt={avatarAlt}
         width={size}
         height={size}
         className="shrink-0 rounded-full object-cover"

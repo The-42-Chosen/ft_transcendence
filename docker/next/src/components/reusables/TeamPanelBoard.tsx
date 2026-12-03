@@ -45,6 +45,7 @@ function PlayerChip({
   member: TeamMember;
   team: TeamColor;
 }) {
+  const { t } = useLanguage();
   const isAi = name === AI_PLAYER;
 
   return (
@@ -52,7 +53,7 @@ function PlayerChip({
       {isAi ? (
         <Image
           src="/assets/images/agent_fmotte.png"
-          alt="Agent Fmotte avatar"
+          alt={t.game.aiAvatarAlt}
           width={32}
           height={32}
           className="size-8 shrink-0 rounded-full object-cover"
@@ -107,10 +108,7 @@ export default function TeamPanelBoard({
             teamStyles[team].label
           )}
         >
-          {wr.team.replace(
-            "{team}",
-            wr[team]
-          )}
+          {team === "red" ? wr.redTeam : wr.blueTeam}
         </h3>
 
         {/* Words left to find for this team */}
@@ -123,7 +121,7 @@ export default function TeamPanelBoard({
             )
             .replace(
               "{team}",
-              wr[team]
+              team === "red" ? wr.redAdj : wr.blueAdj
             )}
           title={t.game.wordsLeft}
           className={cn(
