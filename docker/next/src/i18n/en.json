@@ -925,7 +925,10 @@
     "backHome": "← Back to home",
     "errorCredentials": "Invalid email or password",
     "errorCreate": "Unable to create account",
-    "errorDefault": "Something went wrong"
+    "errorDefault": "Something went wrong",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match",
+    "passwordRule": "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character"
   },
   "editProfile": {
     "title": "Edit profile",
