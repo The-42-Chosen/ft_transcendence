@@ -87,6 +87,9 @@ export function ClueProvider({ children, roomCode, seat, initialState, initialLo
     
     // Changes missed while disconnected (only the players of the room may read it, spectators keep the last one)
     const reload = async () => {
+      if (!playerId) {
+        return;
+      }
       const res = await fetch(`/api/rooms/${roomCode}/lobby`, { cache: "no-store" }).catch(() => null);
       if (res?.ok) {
         applyLobby(await res.json());
@@ -94,11 +97,14 @@ export function ClueProvider({ children, roomCode, seat, initialState, initialLo
     };
     socket.on("lobby", applyLobby);
     socket.on("connect", reload);
+    if (socket.connected) {
+      reload();
+    }
     return () => {
       socket.off("lobby", applyLobby);
       socket.off("connect", reload);
     };
-  }, [socket, roomCode]);
+  }, [socket, roomCode, playerId]);
 
   async function play(move: string, body: object = {}): Promise<MoveResult> {
     const res = await fetch(`/api/rooms/${roomCode}/${move}`, {
