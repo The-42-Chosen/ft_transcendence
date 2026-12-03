@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useClue } from "@/components/reusables/ClueContext";
+import RoomCodeChip from "@/components/reusables/RoomCodeChip";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 
@@ -89,9 +90,10 @@ function RoleLabel({ children }: { children: ReactNode }) {
 
 type ChatProps = {
   className?: string;
+  roomCode: string;
 };
 
-export default function Chat({ className }: ChatProps) {
+export default function Chat({ className, roomCode }: ChatProps) {
   const { socket, playerId, seat } = useClue();
   const { t } = useLanguage();
   const c = t.game.chat;
@@ -221,7 +223,10 @@ export default function Chat({ className }: ChatProps) {
 
   return (
     <aside className={cn("flex flex-col rounded-2xl bg-amber-100 p-6 text-left", className)}>
-      <h3 className="mb-3 font-display text-2xl tracking-widest uppercase text-amber-900">{c.title}</h3>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="font-display text-2xl tracking-widest uppercase text-amber-900">{c.title}</h3>
+        <RoomCodeChip code={roomCode} className="shrink-0"/>
+      </div>
       {channels.length > 1 && (
         <div role="tablist" className="mb-3 flex gap-2">
           {channels.map((channel) => (

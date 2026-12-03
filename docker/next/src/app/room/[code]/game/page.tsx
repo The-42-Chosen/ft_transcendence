@@ -39,7 +39,7 @@ export default async function GamePage({ params }: Parameters) {
             buttonClassName="md:col-start-2 md:row-start-1"
           />
           <Board className="md:col-start-1 md:row-span-2 md:row-start-1 xl:col-start-2 xl:row-span-1" roomCode={room.code} type={board.type} team={board.team} words={room.words} colors={room.colors}/>
-          <Chat className="md:col-start-2 md:row-start-2 md:min-h-0 xl:col-start-3 xl:row-start-1"/>
+          <Chat className="md:col-start-2 md:row-start-2 md:min-h-0 xl:col-start-3 xl:row-start-1" roomCode={room.code}/>
         </div>
         <GameOverModal words={room.words}/>
       </ClueProvider>
