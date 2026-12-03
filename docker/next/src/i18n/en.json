@@ -3,7 +3,10 @@
     "play": "Play",
     "tutorial": "Tutorial",
     "friends": "Friends",
-    "login": "Login"
+    "login": "Login",
+    "homeTooltip": "Back to home",
+    "logoAlt": "The Forker Uncles: Happy End - Logo",
+    "toggleMenu": "Toggle navigation menu"
   },
   "home": {
     "title": "The Forker Uncles: Happy End",
@@ -172,7 +175,11 @@
     "shareCode": "Share this code with your friends so they can join",
     "spymasters": "Spymasters",
     "operatives": "Operatives",
-    "you": "You"
+    "you": "You",
+    "redTeam": "Red team",
+    "blueTeam": "Blue team",
+    "redAdj": "Red",
+    "blueAdj": "Blue"
   },
   "setup": {
     "whatToDo": "What do you wanna do?",
@@ -238,6 +245,11 @@
     "yourTurn": "Your turn!",
     "wordDiscovered": "The word {word} has been discovered",
     "close": "Close",
+    "aiAvatarAlt": "Agent Fmotte avatar",
+    "clueErrorOneWord": "The clue must be one word.",
+    "clueErrorBoardWord": "The clue cannot be a word on the board.",
+    "clueErrorTooLong": "The clue is too long.",
+    "clueErrorGeneric": "Unable to send this clue.",
     "chat": {
       "title": "Chat",
       "placeholder": "Write a message…",
@@ -901,7 +913,8 @@
     "lastUpdated": "Last updated:",
     "tableOfContents": "Table of Contents",
     "online": "Online",
-    "offline": "Offline"
+    "offline": "Offline",
+    "avatarAlt": "{username}'s avatar"
   },
   "notFound": {
     "title": "Page not found",

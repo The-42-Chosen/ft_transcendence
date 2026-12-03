@@ -3,7 +3,10 @@
     "play": "Jouer",
     "tutorial": "Tutoriel",
     "friends": "Amis",
-    "login": "Connexion"
+    "login": "Connexion",
+    "homeTooltip": "Retour à l'accueil",
+    "logoAlt": "Les Tontons Forkers : Happy End - Logo",
+    "toggleMenu": "Ouvrir ou fermer le menu de navigation"
   },
   "home": {
     "title": "Les Tontons Forkers : Happy End",
@@ -149,8 +152,8 @@
     "title": "Salle d'attente",
     "spectators": "Spectateurs",
     "shuffle": "Mélanger les équipes",
-    "removeAi": "Retirer l'IA {name} des {team}",
-    "addAiTo": "Ajouter l'IA {name} à",
+    "removeAi": "Retirer l'IA {name} de l'équipe {team}",
+    "addAiTo": "Ajouter l'IA {name} à l'équipe",
     "addAi": "Ajouter une IA {name}",
     "cancel": "Annuler",
     "play": "Jouer",
@@ -172,7 +175,11 @@
     "shareCode": "Partagez ce code avec vos amis pour qu'ils rejoignent",
     "spymasters": "Maîtres Espions",
     "operatives": "Agents",
-    "you": "Vous"
+    "you": "Vous",
+    "redTeam": "Équipe rouge",
+    "blueTeam": "Équipe bleue",
+    "redAdj": "rouge",
+    "blueAdj": "bleue"
   },
   "setup": {
     "whatToDo": "Que voulez-vous faire ?",
@@ -238,6 +245,11 @@
     "yourTurn": "À vous !",
     "wordDiscovered": "Le mot {word} a été découvert",
     "close": "Fermer",
+    "aiAvatarAlt": "Avatar de l'Agent Fmotte",
+    "clueErrorOneWord": "L'indice doit être un seul mot.",
+    "clueErrorBoardWord": "L'indice ne peut pas être un mot du plateau.",
+    "clueErrorTooLong": "L'indice est trop long.",
+    "clueErrorGeneric": "Impossible d'envoyer cet indice.",
     "chat": {
       "title": "Discussion",
       "placeholder": "Écrire un message…",
@@ -901,7 +913,8 @@
     "lastUpdated": "Dernière mise à jour :",
     "tableOfContents": "Table des matières",
     "online": "En ligne",
-    "offline": "Hors ligne"
+    "offline": "Hors ligne",
+    "avatarAlt": "Avatar de {username}"
   },
   "notFound": {
     "title": "Page introuvable",
