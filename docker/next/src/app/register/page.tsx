@@ -47,10 +47,16 @@ export default function RegisterPage() {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
       if (!response.ok) {
-        setError(data.error ?? t.auth.errorCreate);
+        if (response.status === 409 && data?.error === "Email already exists") {
+          setError(t.editProfile.errorEmailTaken);
+        } else if (response.status === 409 && data?.error === "Username already exists") {
+          setError(t.editProfile.errorUsernameTaken);
+        } else {
+          setError(t.auth.errorCreate);
+        }
         return;
       }
 
