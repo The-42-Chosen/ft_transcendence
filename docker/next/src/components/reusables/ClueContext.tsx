@@ -14,6 +14,8 @@ export type Clue = {
 
 export type TeamTurn = "red" | "blue";
 
+export type Picks = Record<number, string[]>;
+
 export type Remaining = Record<TeamTurn, number>;
 
 export type MoveResult = {
@@ -37,6 +39,8 @@ type ClueContextValue = {
   socket: Socket | null;
   playerId: string | null;
   lobby: LobbyView;
+  picks: Picks;
+  pick: (index: number, on: boolean) => void;
   giveClue: (word: string, count: number) => Promise<MoveResult>;
   guess: (word: string) => Promise<MoveResult>;
   endTurn: () => Promise<MoveResult>;
@@ -55,6 +59,24 @@ const ClueContext = createContext<ClueContextValue | null>(null);
 export function ClueProvider({ children, roomCode, seat, initialState, initialLobby }: ClueProviderProps) {
   const { state, applyState, connected, socket, playerId } = useGame(roomCode, seat, initialState);
   const [lobby, setLobby] = useState(initialLobby);
+  const [picks, setPicks] = useState<Picks>({});
+
+  // PICKS UseEffect when a user pick a word and connection with sockets
+  useEffect(() => {
+    if (!socket) {
+      return;
+    }
+    const load = () => socket.emit("picks:get", setPicks);
+    socket.on("picks", setPicks);
+    socket.on("connect", load);
+    if (socket.connected) {
+      load();
+    }
+    return () => {
+      socket.off("picks", setPicks);
+      socket.off("connect", load);
+    };
+  }, [socket]);
 
   // Rosters: a player leaves or renames during the game
   useEffect(() => {
@@ -106,6 +128,17 @@ export function ClueProvider({ children, roomCode, seat, initialState, initialLo
     socket,
     playerId,
     lobby,
+    picks,
+    pick: (index, on) => {
+      if (!playerId) {
+        return;
+      }
+      setPicks((current) => {
+        const ids = (current[index] ?? []).filter((id) => id !== playerId);
+        return { ...current, [index]: on ? [...ids, playerId] : ids };
+      });
+      socket?.emit("pick", { index, on });
+    },
     giveClue: (word, count) => play("clue", { word, count }),
     guess: (word) => play("guess", { word }),
     endTurn: () => play("end-turn"),
