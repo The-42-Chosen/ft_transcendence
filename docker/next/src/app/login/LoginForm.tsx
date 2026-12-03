@@ -4,6 +4,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { EMAIL_MAX } from "@/lib/username";
 
 type LoginFormProps = {
   action: (formData: FormData) => Promise<void>;
@@ -28,6 +29,7 @@ export default function LoginForm({ action, error }: LoginFormProps) {
           label={t.auth.email}
           placeholder="TontonsForkers@mail.com"
           required
+          maxLength={EMAIL_MAX}
         />
 
         <AuthInput

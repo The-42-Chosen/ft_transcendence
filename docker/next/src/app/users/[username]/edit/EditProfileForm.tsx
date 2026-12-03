@@ -8,7 +8,7 @@ import AuthCard from "@/components/reusables/AuthCard";
 import AuthInput from "@/components/reusables/AuthInput";
 import Button from "@/components/reusables/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { DISPLAY_NAME_MAX, USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
+import { DISPLAY_NAME_MAX, EMAIL_MAX, USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "@/lib/username";
 import { AVATAR_MAX_BYTES, AVATAR_TYPES } from "@/lib/avatar";
 
 const MAX_BIO_LENGTH = 200;
@@ -230,6 +230,7 @@ export default function EditProfileForm({
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            maxLength={EMAIL_MAX}
           />
 
           <AuthInput
