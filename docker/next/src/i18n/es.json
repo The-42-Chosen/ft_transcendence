@@ -3,7 +3,10 @@
     "play": "Jugar",
     "tutorial": "Tutorial",
     "friends": "Amigos",
-    "login": "Iniciar sesión"
+    "login": "Iniciar sesión",
+    "homeTooltip": "Volver al inicio",
+    "logoAlt": "Los Tíos Forkers: Happy End - Logo",
+    "toggleMenu": "Abrir o cerrar el menú de navegación"
   },
   "home": {
     "title": "Los Tíos Forkers: Happy End",
@@ -149,8 +152,8 @@
     "title": "Sala de espera",
     "spectators": "Espectadores",
     "shuffle": "Mezclar equipos",
-    "removeAi": "Eliminar IA {name} de {team}",
-    "addAiTo": "Añadir IA {name} a",
+    "removeAi": "Eliminar IA {name} del equipo {team}",
+    "addAiTo": "Añadir IA {name} al equipo",
     "addAi": "Añadir IA {name}",
     "cancel": "Cancelar",
     "play": "Jugar",
@@ -172,7 +175,11 @@
     "shareCode": "Comparte este código con tus amigos para que se unan",
     "spymasters": "Espías Maestros",
     "operatives": "Agentes",
-    "you": "Tú"
+    "you": "Tú",
+    "redTeam": "Equipo rojo",
+    "blueTeam": "Equipo azul",
+    "redAdj": "rojo",
+    "blueAdj": "azul"
   },
   "setup": {
     "whatToDo": "¿Qué quieres hacer?",
@@ -215,7 +222,7 @@
     "wordsLeftAria": "{count} palabras restantes para el equipo {team}",
     "newGame": "Nueva partida",
     "backToBoard": "Volver al tablero",
-    "giveClue": "Dar un indice",
+    "giveClue": "Dar una pista",
     "oneWord": "Una palabra…",
     "numberOfWords": "Número de palabras",
     "send": "Enviar",
@@ -238,6 +245,11 @@
     "yourTurn": "¡Tu turno!",
     "wordDiscovered": "La palabra {word} ha sido descubierta",
     "close": "Cerrar",
+    "aiAvatarAlt": "Avatar del Agente Fmotte",
+    "clueErrorOneWord": "La pista debe ser una sola palabra.",
+    "clueErrorBoardWord": "La pista no puede ser una palabra del tablero.",
+    "clueErrorTooLong": "La pista es demasiado larga.",
+    "clueErrorGeneric": "No se pudo enviar esta pista.",
     "chat": {
       "title": "Chat",
       "placeholder": "Escribe un mensaje…",
@@ -901,7 +913,8 @@
     "lastUpdated": "Última actualización:",
     "tableOfContents": "Tabla de contenido",
     "online": "En línea",
-    "offline": "Desconectado"
+    "offline": "Desconectado",
+    "avatarAlt": "Avatar de {username}"
   },
   "notFound": {
     "title": "Página no encontrada",
