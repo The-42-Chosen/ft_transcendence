@@ -6,6 +6,7 @@ import { log } from "@/lib/log";
 import { currentAccount } from "@/lib/session";
 import { passwordSchema } from "@/lib/password";
 import { emailSchema } from "@/lib/email";
+import { duplicateMessage } from "@/lib/duplicate";
 import { usernameSchema, usernameTaken } from "@/lib/usernameSchema";
 
 const createUserSchema = z.object({
@@ -103,6 +104,15 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
+    const duplicate = duplicateMessage(error);
+
+    if (duplicate) {
+      log.info({ service: "user", msg: "registration refused", reason: "duplicate" });
+      return NextResponse.json(
+        { error: duplicate },
+        { status: 409 }
+      );
+    }
     log.error({ service: "user", msg: "user creation failed", error: String(error) });
 
     return NextResponse.json(
