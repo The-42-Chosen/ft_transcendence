@@ -51,6 +51,22 @@ export function createRoom(language: Language, host: SessionPlayer): Game {
 	return room;
 }
 
+// RESUMEGAME Check is there is an active room and save the room
+export function findActiveRoom(playerId: string): Game | null {
+	const now = Date.now();
+	let found: Game | null = null;
+	for (const room of rooms.values()) {
+		const active = room.status === "waiting" || (room.status === "playing" && !room.isOver());
+		if (!active || now - room.lastActivity > roomTtl(room) || room.seatOf(playerId) === "spectator") {
+			continue;
+		}
+		if (!found || room.lastActivity > found.lastActivity) {
+			found = room;
+		}
+	}
+	return found;
+}
+
 export function getRoom(code: string): Game | null {
 	const room = rooms.get(code.trim().toUpperCase()) ?? null;
 	if (room) {

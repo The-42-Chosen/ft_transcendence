@@ -15,9 +15,10 @@ type Parameters = {
 	gameOver?: boolean;
 	className?: string;
 	labelClassName?: string;
+	onLeft?: () => void;
 }
 
-export default function Leave({ roomCode, seat, gameOver = false, className, labelClassName }: Parameters) {
+export default function Leave({ roomCode, seat, gameOver = false, className, labelClassName, onLeft }: Parameters) {
 	const router = useRouter();
 	const { t } = useLanguage();
 	const g = t.game;
@@ -48,7 +49,12 @@ export default function Leave({ roomCode, seat, gameOver = false, className, lab
 	async function leave() {
 		setLeaving(true);
 		await fetch(`/api/rooms/${roomCode}/leave`, { method: "POST" }).catch(() => null);
-		router.push("/play");
+		if (onLeft) {
+			setWarning(null);
+			onLeft();
+		} else {
+			router.push("/play");
+		}
 	}
 
 	return (
