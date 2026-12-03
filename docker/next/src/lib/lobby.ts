@@ -21,7 +21,6 @@ export type Side = TeamColor | "spectator";
 
 export const TEAM_COLORS: TeamColor[] = ["red", "blue"];
 
-// TODO: Name of the AI player in the rosters, until it gets a real account
 export const AI_PLAYER = "Agent Fmotte";
 
 export type Role = "game_master" | "player" | "spectator";

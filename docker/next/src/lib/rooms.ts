@@ -124,7 +124,6 @@ export async function lobbyRoute(
 
 		await action(room, player);
 
-		// TODO: Send the lobby through the realtime service instead of polling
 		return NextResponse.json(
 			room.lobbyView()
 		);
