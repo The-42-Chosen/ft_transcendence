@@ -46,11 +46,6 @@ export default function UserProfileView({
 							<p className="truncate text-lg font-medium text-amber-800">
 								@{user.username}
 							</p>
-
-							<div className="mt-2 text-base">
-								<OnlineStatus userId={user.id} />
-							</div>
-
 							{user.email && (
 								<p className="mt-2 truncate text-base text-amber-900/80">
 									{user.email}
