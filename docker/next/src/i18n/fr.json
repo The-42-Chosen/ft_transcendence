@@ -925,7 +925,10 @@
     "backHome": "← Retour à l'accueil",
     "errorCredentials": "Email ou mot de passe invalide",
     "errorCreate": "Impossible de créer le compte",
-    "errorDefault": "Une erreur est survenue"
+    "errorDefault": "Une erreur est survenue",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordRule": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial"
   },
   "editProfile": {
     "title": "Modifier le profil",

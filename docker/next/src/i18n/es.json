@@ -925,7 +925,10 @@
     "backHome": "← Volver al inicio",
     "errorCredentials": "Correo o contraseña inválidos",
     "errorCreate": "No se pudo crear la cuenta",
-    "errorDefault": "Algo salió mal"
+    "errorDefault": "Algo salió mal",
+    "confirmPassword": "Confirmar la contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "passwordRule": "La contraseña debe contener al menos 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial"
   },
   "editProfile": {
     "title": "Editar perfil",
