@@ -40,12 +40,13 @@ function rosterOf(team: TeamColor, players: LobbyView["players"], aiTeams: TeamC
 }
 
 export function MemberAvatar({ member, size = 28 }: { member: SideMember; size?: number }) {
+	const { t } = useLanguage();
 	const box = { width: size, height: size };
 	if (member.name === AI_PLAYER) {
 		return (
 			<Image
 				src="/assets/images/agent_fmotte.png"
-				alt="Agent Fmotte avatar"
+				alt={t.game.aiAvatarAlt}
 				width={size}
 				height={size}
 				style={box}
@@ -74,6 +75,11 @@ export default function TeamPanelSide({ className, buttonClassName }: Parameters
 	const { seat } = useClue();
 	const playerName = usePlayerName();
 	const myTeam = seat === "spectator" ? "spectator" : (seat.split("-")[0] as TeamColor);
+	const teamLabel: Record<TeamColor | "spectator", string> = {
+		red: wr.redTeam,
+		blue: wr.blueTeam,
+		spectator: wr.spectator,
+	};
 	const sheet = useRef<HTMLDialogElement>(null);
 
 	const rosters = TEAM_COLORS.map((team) => ({ team, ...rosterOf(team, players, aiTeams) }));
@@ -105,7 +111,7 @@ export default function TeamPanelSide({ className, buttonClassName }: Parameters
 				</span>
 				<span className="min-w-0 flex-1 truncate font-display text-lg tracking-widest uppercase">
 					{playerName && <>{playerName} <span aria-hidden className="opacity-60">·</span> </>}
-					{wr.team.replace("{team}", wr[myTeam])}
+					{teamLabel[myTeam]}
 				</span>
 				<span className="shrink-0 font-agent text-xs opacity-80">{g.playersCount.replace("{count}", String(members.length))}</span>
 				<span aria-hidden className="shrink-0 opacity-80">▴</span>

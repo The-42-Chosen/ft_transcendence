@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/cn";
 import { AI_PLAYER } from "@/lib/lobby";
 
@@ -19,6 +22,7 @@ export default function PlayerSlot({
   avatarUrl,
   isYou = false,
 }: Parameters) {
+  const { t } = useLanguage();
   const isAi = name === AI_PLAYER;
 
   return (
@@ -43,7 +47,7 @@ export default function PlayerSlot({
               width={200}
               height={200}
               className="h-auto w-auto overflow-hidden rounded-full"
-              alt="Agent Fmotte avatar"
+              alt={t.game.aiAvatarAlt}
               loading="eager"
             />
           </div>

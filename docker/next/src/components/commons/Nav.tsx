@@ -82,6 +82,7 @@ export default function Nav() {
     tutorial: "Tutorial",
     friends: "Friends",
     login: "Login",
+    toggleMenu: "Toggle navigation menu",
   };
 
   const isLogged = Boolean(user?.name && user.id);
@@ -90,14 +91,12 @@ export default function Nav() {
     "cursor-pointer rounded-lg px-3 py-1.5 text-sm uppercase tracking-wider text-(--color-text-primary) transition-colors hover:bg-(--color-bg-elevated) hover:text-(--color-accent-gold) font-agent";
 
   const flagButtonClass = (targetLang: Language) =>
-    `!rounded-md px-1.5 py-0.5 text-lg ${
-      enableTransition
-        ? "transition duration-150"
-        : "transition-none"
-    } hover:scale-110 ${
-      lang === targetLang
-        ? "!bg-(--color-bg-subtle) ring-1 ring-(--color-accent-gold)"
-        : "!bg-transparent opacity-60 hover:!bg-white/10 hover:opacity-100"
+    `!rounded-md px-1.5 py-0.5 text-lg ${enableTransition
+      ? "transition duration-150"
+      : "transition-none"
+    } hover:scale-110 ${lang === targetLang
+      ? "!bg-(--color-bg-subtle) ring-1 ring-(--color-accent-gold)"
+      : "!bg-transparent opacity-60 hover:!bg-white/10 hover:opacity-100"
     }`;
 
   return (
@@ -105,7 +104,7 @@ export default function Nav() {
       <button
         type="button"
         onClick={toggleMenu}
-        aria-label="Toggle navigation menu"
+        aria-label={t.toggleMenu}
         aria-expanded={isOpen}
         className="flex h-10 w-10 items-center justify-center !rounded-xl border border-(--color-border-default) !bg-(--color-bg-elevated) text-xl text-(--color-text-primary) transition hover:!bg-(--color-bg-subtle) hover:text-(--color-accent-gold) md:hidden"
       >
