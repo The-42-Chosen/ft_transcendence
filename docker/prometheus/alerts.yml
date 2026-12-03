@@ -1,7 +1,4 @@
 # Regles d'alerte evaluees par Prometheus toutes les 15s.
-# Visibles dans l'onglet "Alerts" de Prometheus et via la metrique ALERTS
-# (affichable dans Grafana). L'envoi de notifications passerait par
-# Alertmanager ou par l'alerting integre de Grafana.
 
 groups:
   - name: availability
@@ -58,8 +55,6 @@ groups:
 
   - name: postgres
     rules:
-      # ServiceDown ne suffit pas : quand PostgreSQL tombe, postgres-exporter
-      # repond toujours (up = 1), seul pg_up passe a 0.
       - alert: PostgresDown
         expr: pg_up == 0
         for: 1m

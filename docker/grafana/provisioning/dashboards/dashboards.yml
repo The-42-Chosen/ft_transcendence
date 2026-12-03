@@ -1,5 +1,4 @@
-# Provisioning des dashboards : Grafana charge au demarrage tous les JSON
-# presents dans /var/lib/grafana/dashboards (monte depuis docker/grafana/dashboards).
+# Provisioning des dashboards
 apiVersion: 1
 
 providers:
