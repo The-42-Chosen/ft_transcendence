@@ -89,6 +89,7 @@ export default function RegisterPage() {
             onChange={(event) => setEmail(event.target.value)}
             required
             maxLength={EMAIL_MAX}
+            autoComplete="email"
           />
 
           <AuthInput
@@ -103,6 +104,7 @@ export default function RegisterPage() {
             maxLength={USERNAME_MAX}
             pattern={USERNAME_PATTERN}
             title={t.auth.usernameRule}
+            autoComplete="username"
           />
 
           <AuthInput
@@ -114,6 +116,7 @@ export default function RegisterPage() {
             onChange={(event) => setPassword(event.target.value)}
             required
             minLength={8}
+            autoComplete="new-password"
             pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
             title={t.auth.passwordRule}
           />
@@ -127,6 +130,7 @@ export default function RegisterPage() {
             onChange={(event) => setConfirmPassword(event.target.value)}
             required
             minLength={8}
+            autoComplete="new-password"
             pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
             title={t.auth.passwordRule}
           />
