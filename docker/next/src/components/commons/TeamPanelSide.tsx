@@ -39,23 +39,28 @@ function rosterOf(team: TeamColor, players: LobbyView["players"], aiTeams: TeamC
 	};
 }
 
-function MemberAvatar({ member }: { member: SideMember }) {
+export function MemberAvatar({ member, size = 28 }: { member: SideMember; size?: number }) {
+	const box = { width: size, height: size };
 	if (member.name === AI_PLAYER) {
 		return (
 			<Image
 				src="/assets/images/agent_fmotte.png"
 				alt="Agent Fmotte avatar"
-				width={28}
-				height={28}
-				className="size-7 rounded-full object-cover"
+				width={size}
+				height={size}
+				style={box}
+				className="rounded-full object-cover"
 			/>
 		);
 	}
 	if (member.userId) {
-		return <Avatar userId={member.userId} username={member.name} avatarUrl={member.avatarUrl} size={28} />;
+		return <Avatar userId={member.userId} username={member.name} avatarUrl={member.avatarUrl} size={size} />;
 	}
 	return (
-		<div className={`flex size-7 items-center justify-center rounded-full text-[10px] font-semibold text-white ${getAvatarColor(member.name)}`}>
+		<div
+			style={{ ...box, fontSize: size * 0.36 }}
+			className={`flex items-center justify-center rounded-full font-semibold text-white ${getAvatarColor(member.name)}`}
+		>
 			{member.name.slice(0, 2).toUpperCase()}
 		</div>
 	);
