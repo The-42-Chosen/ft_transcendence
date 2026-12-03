@@ -23,7 +23,7 @@ export default function GameOverModal({ words }: Parameters) {
   const assassinFound = revealed.some((color, i) => color === "assassin" && found[i]);
   const lastWord = lastFound !== null ? words[lastFound]?.toUpperCase() : null;
   const subtitle = forfeit
-    ? g.teamForfeit.replace("{team}", t.waitingRoom[forfeit])
+    ? g.teamForfeit.replace("{team}", forfeit === "red" ? t.waitingRoom.redAdj : t.waitingRoom.blueAdj)
     : assassinFound ? g.assassinFound : g.allWordsRevealed;
 
   return (

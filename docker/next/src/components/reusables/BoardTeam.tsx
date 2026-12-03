@@ -21,12 +21,17 @@ export default function BoardTeam({ display, team }: Parameters) {
     const { t } = useLanguage();
     const wr = t.waitingRoom;
     const playerName = usePlayerName();
+    const teamLabel: Record<Team, string> = {
+        red: wr.redTeam,
+        blue: wr.blueTeam,
+        spectator: wr.spectator,
+    };
 
     return (                  
         <>
             {display === "lobby" && (
                 <p className={cn("font-display text-2xl tracking-widest uppercase rounded-4xl py-1.5 mb-3", teamClasses[team])}>
-                    {wr.team.replace("{team}", wr[team])}
+                    {teamLabel[team]}
                 </p>
             )}
             {
@@ -34,7 +39,7 @@ export default function BoardTeam({ display, team }: Parameters) {
                     <div className={cn("hidden justify-around font-display text-2xl tracking-widest uppercase rounded-4xl py-1.5 mb-3 xl:flex", teamClasses[team])}>
                         <p>{playerName}</p>
                         <p>
-                            {wr.team.replace("{team}", wr[team])}
+                            {teamLabel[team]}
                         </p>
                     </div>
                 )
