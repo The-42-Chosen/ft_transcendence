@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { Audiowide, Bebas_Neue, Manrope, Special_Elite } from "next/font/google";
+import ResumeGame from "@/components/commons/ResumeGame";
 import { LanguageProvider, type Language } from "@/i18n/LanguageContext";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="font-sans antialiased">
         <LanguageProvider initialLang={initialLang}>
           {children}
+          <ResumeGame/>
         </LanguageProvider>
       </body>
     </html>
