@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MemberAvatar } from "@/components/commons/TeamPanelSide";
 import { cn } from "@/lib/cn";
 import CardLabel, { cardShapeClass } from "@/components/reusables/CardLabel";
 import { useClue } from "@/components/reusables/ClueContext";
@@ -13,8 +14,11 @@ type WordProps = {
 };
 
 export default function Word({ text, readOnly = false, index }: WordProps) {
-  const [selected, setSelected] = useState(false);
-  const { seat, turn, cards, guess } = useClue();
+  const { seat, turn, cards, guess, picks, pick, playerId, lobby } = useClue();
+  const pickers = (picks[index] ?? [])
+    .map((id) => lobby.players.find((player) => player.id === id))
+    .filter((player): player is NonNullable<typeof player> => player !== undefined);
+  const selected = playerId !== null && pickers.some((player) => player.id === playerId);
 
   const shownColor = cards[index] ?? null;
   const [revealedOnLoad] = useState(shownColor !== null);
@@ -23,7 +27,7 @@ export default function Word({ text, readOnly = false, index }: WordProps) {
 
   return (
     <article
-      onClick={locked ? undefined : () => setSelected((prev) => !prev)}
+      onClick={locked ? undefined : () => pick(index, !selected)}
       className={cn(
         cardShapeClass, "relative flex items-center justify-center overflow-hidden transition",
         locked ? "cursor-default select-none" : "word cursor-pointer",
@@ -37,11 +41,20 @@ export default function Word({ text, readOnly = false, index }: WordProps) {
           onClick={async (e) => {
             e.stopPropagation();
             await guess(text);
-            setSelected(false);
+            pick(index, false);
           }}
         >
           ✔
         </p>
+      )}
+      {!shownColor && pickers.length > 0 && (
+        <span className="absolute bottom-0.5 left-0.5 z-10 flex -space-x-1.5 sm:bottom-1.5 sm:left-1.5 sm:-space-x-2">
+          {pickers.slice(0, 4).map((player) => (
+            <span key={player.id} title={player.name} className="rounded-full ring-2 ring-white/80">
+              <MemberAvatar member={player} size={20} />
+            </span>
+          ))}
+        </span>
       )}
       <CardLabel text={text}/>
     </article>
