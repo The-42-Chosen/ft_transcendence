@@ -14,7 +14,7 @@ type WordProps = {
 };
 
 export default function Word({ text, readOnly = false, index }: WordProps) {
-  const { seat, turn, cards, guess, picks, pick, playerId, lobby } = useClue();
+  const { seat, turn, clue, cards, guess, picks, pick, playerId, lobby } = useClue();
   const pickers = (picks[index] ?? [])
     .map((id) => lobby.players.find((player) => player.id === id))
     .filter((player): player is NonNullable<typeof player> => player !== undefined);
@@ -23,7 +23,8 @@ export default function Word({ text, readOnly = false, index }: WordProps) {
   const shownColor = cards[index] ?? null;
   const [revealedOnLoad] = useState(shownColor !== null);
   const isMyTurn = seat === `${turn}-operative`;
-  const locked = readOnly || shownColor !== null || !isMyTurn;
+  const waitingForClue = !clue && !lobby.aiTeams.includes(turn);
+  const locked = readOnly || shownColor !== null || !isMyTurn || waitingForClue;
 
   return (
     <article
