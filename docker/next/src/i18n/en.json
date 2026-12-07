@@ -5,7 +5,7 @@
     "friends": "Friends",
     "login": "Login",
     "homeTooltip": "Back to home",
-    "logoAlt": "The Forker Uncles: Happy End - Logo",
+    "logoAlt": "SynClues - Logo",
     "toggleMenu": "Toggle navigation menu"
   },
   "home": {
@@ -14,7 +14,7 @@
   },
   "cover": {
     "kicker": "The Forker Uncles present",
-    "title": "Transcendance",
+    "title": "SynClues",
     "play": "Enter the mission",
     "rules": "Discover the rules",
     "teams": "teams",
@@ -277,7 +277,7 @@
   "terms": {
     "label": "Legal Information",
     "title": "Terms of Service",
-    "intro": "The rules that apply when you use Transcendence, create an account, or play as a guest.",
+    "intro": "The rules that apply when you use SynClues, create an account, or play as a guest.",
     "tableOfContents": "Table of Contents",
     "lastUpdated": "Last updated",
     "privacyPolicy": "Privacy Policy",
@@ -287,7 +287,7 @@
         "title": "1. Acceptance of the Terms",
         "blocks": [
           {
-            "p": "These Terms of Service govern your access to and use of the Transcendence website and game, operated by {company}. By creating an account, joining a game as a guest, or otherwise using the service, you agree to these Terms. If you do not agree, please do not use the service."
+            "p": "These Terms of Service govern your access to and use of the SynClues website and game, operated by {company}. By creating an account, joining a game as a guest, or otherwise using the service, you agree to these Terms. If you do not agree, please do not use the service."
           }
         ]
       },
@@ -295,7 +295,7 @@
         "title": "2. Description of the Service",
         "blocks": [
           {
-            "p": "Transcendence is a free, online multiplayer word game developed as an educational project at 42 Paris. The service allows you to:"
+            "p": "SynClues is a free, online multiplayer word game developed as an educational project at 42 Paris. The service allows you to:"
           },
           {
             "ul": [
@@ -440,7 +440,7 @@
         "title": "The project",
         "blocks": [
           {
-            "p": "Transcendence, also known as **Happy End**, is an online adaptation of the board game Codenames. Two teams, red and blue, face each other: each spymaster gives one-word clues to help the operatives of the team find their words on the board, while avoiding the assassin."
+            "p": "SynClues, also known as **Happy End**, is an online adaptation of the board game Codenames. Two teams, red and blue, face each other: each spymaster gives one-word clues to help the operatives of the team find their words on the board, while avoiding the assassin."
           },
           {
             "p": "It is our version of ft_transcendence, the final project of the 42 common core: a complete web application, built as a team, from the database to the interface."
@@ -495,13 +495,13 @@
   "privacyPage": {
     "label": "Legal Information",
     "title": "Privacy Policy",
-    "intro": "What data Transcendence collects when you play, why, for how long, and how to exercise your rights.",
+    "intro": "What data SynClues collects when you play, why, for how long, and how to exercise your rights.",
     "sections": [
       {
         "title": "1. Who we are",
         "blocks": [
           {
-            "p": "Transcendence is an online word game built by five students of 42 Paris as a school project. It is free and non-commercial. The team is responsible for the personal data processed on this website (the \"data controller\"):"
+            "p": "SynClues is an online word game built by five students of 42 Paris as a school project. It is free and non-commercial. The team is responsible for the personal data processed on this website (the \"data controller\"):"
           },
           {
             "ul": [
@@ -581,7 +581,7 @@
         "title": "6. Where your data is stored",
         "blocks": [
           {
-            "p": "The whole service (website, database, avatar files, logs) runs in containers on a single machine, a computer of the 42 Paris school, in France. Your data is stored on that machine only: no cloud provider is involved and nothing is transferred outside the European Union."
+            "p": "The whole service (website, database, avatar files, logs) runs in containers on a single virtual private server (VPS) rented from OVHcloud, in a data center located in Singapore. Your data is stored on that server only (see the section on transfers outside the European Union)."
           },
           {
             "p": "The site can also be reached through an onion address of the Tor network. In that case, your connection goes through the Tor network and our server never sees your IP address."
@@ -672,13 +672,13 @@
   "gdprPage": {
     "label": "Legal & Compliance",
     "title": "GDPR Compliance Policy",
-    "intro": "How Transcendence applies the General Data Protection Regulation (GDPR), principle by principle.",
+    "intro": "How SynClues applies the General Data Protection Regulation (GDPR), principle by principle.",
     "sections": [
       {
         "title": "1. Introduction",
         "blocks": [
           {
-            "p": "{company} is the team of five students of 42 Paris who built Transcendence and keep it running. This page explains how the project complies with the General Data Protection Regulation (EU) 2016/679 (GDPR) and with the French Data Protection Act. It complements our {privacyPolicy}, which lists the data we hold, why and for how long."
+            "p": "{company} is the team of five students of 42 Paris who built SynClues and keep it running. This page explains how the project complies with the General Data Protection Regulation (EU) 2016/679 (GDPR) and with the French Data Protection Act. It complements our {privacyPolicy}, which lists the data we hold, why and for how long."
           }
         ]
       },
@@ -686,10 +686,10 @@
         "title": "2. Scope of this policy",
         "blocks": [
           {
-            "p": "This policy applies to all the personal data processed by the Transcendence website and game: accounts and profiles, guest sessions, games, chat and technical logs."
+            "p": "This policy applies to all the personal data processed by the SynClues website and game: accounts and profiles, guest sessions, games, chat and technical logs."
           },
           {
-            "p": "Transcendence is a non-commercial school project. It has no employees, no customers and no subcontractors: the server and the data are managed by the five members of the team only."
+            "p": "SynClues is a non-commercial school project. It has no employees, no customers and no subcontractors: the server and the data are managed by the five members of the team only."
           }
         ]
       },
@@ -767,7 +767,7 @@
               "Isolation: each component runs in its own container. Only the web server is exposed; the database, the log system and the administration tools cannot be reached from outside the server and require a password.",
               "Browser protection: a strict Content Security Policy (CSP) with a new nonce for each page, no third-party script, and no display of the site inside a frame.",
               "Pseudonymous identifiers: in a room, players are identified by an opaque identifier; their email address is never sent to the other people.",
-              "Monitoring: logs and metrics are watched (ELK, Prometheus, Grafana) and an alert is raised when a service goes down."
+              "Monitoring: the health of every service is checked continuously (container health checks) and a service that goes down is restarted automatically."
             ]
           }
         ]
@@ -795,10 +795,10 @@
         "title": "8. Processors and third parties",
         "blocks": [
           {
-            "p": "We have not entrusted your data to any processor within the meaning of Article 28 of the GDPR. There is no cloud provider, no analytics service, no customer support tool and no payment provider: the service is free and takes no payment."
+            "p": "Our only processor within the meaning of Article 28 of the GDPR is the hosting provider OVHcloud (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France), which provides the server the site runs on. It has no access to the content of your data in the normal course of the service. There is no analytics service, no customer support tool and no payment provider: the service is free and takes no payment."
           },
           {
-            "p": "All the components (web server, database, real-time server, AI, logging and monitoring tools) run in containers on a single computer of the 42 Paris school, which the team operates itself. Fonts, images and scripts are served by our server: your browser does not contact any third party when you use the site."
+            "p": "All the components (web server, database, real-time server, AI) run in containers on a single server rented from OVHcloud, which the team administers itself. Fonts, images and scripts are served by our server: your browser does not contact any third party when you use the site."
           }
         ]
       },
@@ -806,7 +806,7 @@
         "title": "9. International data transfers",
         "blocks": [
           {
-            "p": "There are none. Your data is stored on a computer of the 42 Paris school, in France, and is not transferred outside the European Union."
+            "p": "The server that stores your data is located in Singapore, outside the European Union. As Singapore is not covered by an adequacy decision of the European Commission, this transfer is governed by OVHcloud's data processing agreement, which includes the standard contractual clauses adopted by the Commission (Article 46 of the GDPR). Your data is not transferred to any other country."
           },
           {
             "p": "If you use the Tor address, the Tor network relays your encrypted connection to our server; the data itself is still stored on that machine only."

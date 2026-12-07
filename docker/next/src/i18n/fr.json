@@ -5,7 +5,7 @@
     "friends": "Amis",
     "login": "Connexion",
     "homeTooltip": "Retour à l'accueil",
-    "logoAlt": "Les Tontons Forkers : Happy End - Logo",
+    "logoAlt": "SynClues - Logo",
     "toggleMenu": "Ouvrir ou fermer le menu de navigation"
   },
   "home": {
@@ -14,7 +14,7 @@
   },
   "cover": {
     "kicker": "Les Tontons Forkers présentent",
-    "title": "Transcendance",
+    "title": "SynClues",
     "play": "Entrer en mission",
     "rules": "Découvrir les règles",
     "teams": "équipes",
@@ -277,7 +277,7 @@
   "terms": {
     "label": "Informations légales",
     "title": "Conditions générales d'utilisation",
-    "intro": "Les règles qui s'appliquent lorsque vous utilisez Transcendence, créez un compte ou jouez en tant qu'invité.",
+    "intro": "Les règles qui s'appliquent lorsque vous utilisez SynClues, créez un compte ou jouez en tant qu'invité.",
     "tableOfContents": "Sommaire",
     "lastUpdated": "Dernière mise à jour",
     "privacyPolicy": "Politique de confidentialité",
@@ -287,7 +287,7 @@
         "title": "1. Acceptation des conditions",
         "blocks": [
           {
-            "p": "Les présentes conditions générales d'utilisation (CGU) encadrent l'accès au site et au jeu Transcendence, édités par {company}, ainsi que leur utilisation. En créant un compte, en rejoignant une partie en tant qu'invité ou en utilisant le service de toute autre manière, vous acceptez les présentes CGU. Si vous ne les acceptez pas, merci de ne pas utiliser le service."
+            "p": "Les présentes conditions générales d'utilisation (CGU) encadrent l'accès au site et au jeu SynClues, édités par {company}, ainsi que leur utilisation. En créant un compte, en rejoignant une partie en tant qu'invité ou en utilisant le service de toute autre manière, vous acceptez les présentes CGU. Si vous ne les acceptez pas, merci de ne pas utiliser le service."
           }
         ]
       },
@@ -295,7 +295,7 @@
         "title": "2. Description du service",
         "blocks": [
           {
-            "p": "Transcendence est un jeu de mots multijoueur en ligne et gratuit, développé dans le cadre d'un projet pédagogique à 42 Paris. Le service vous permet de :"
+            "p": "SynClues est un jeu de mots multijoueur en ligne et gratuit, développé dans le cadre d'un projet pédagogique à 42 Paris. Le service vous permet de :"
           },
           {
             "ul": [
@@ -440,7 +440,7 @@
         "title": "Le projet",
         "blocks": [
           {
-            "p": "Transcendence, alias **Happy End**, est une adaptation en ligne du jeu de société Codenames. Deux équipes, la rouge et la bleue, s'affrontent : chaque maître-espion donne des indices d'un seul mot pour aider les agents de son équipe à retrouver leurs mots sur le plateau, en évitant l'assassin."
+            "p": "SynClues, alias **Happy End**, est une adaptation en ligne du jeu de société Codenames. Deux équipes, la rouge et la bleue, s'affrontent : chaque maître-espion donne des indices d'un seul mot pour aider les agents de son équipe à retrouver leurs mots sur le plateau, en évitant l'assassin."
           },
           {
             "p": "C'est notre version de ft_transcendence, le dernier projet du tronc commun de 42 : une application web complète, réalisée en équipe, de la base de données à l'interface."
@@ -495,13 +495,13 @@
   "privacyPage": {
     "label": "Informations légales",
     "title": "Politique de confidentialité",
-    "intro": "Quelles données Transcendence collecte quand vous jouez, pourquoi, pendant combien de temps, et comment exercer vos droits.",
+    "intro": "Quelles données SynClues collecte quand vous jouez, pourquoi, pendant combien de temps, et comment exercer vos droits.",
     "sections": [
       {
         "title": "1. Qui nous sommes",
         "blocks": [
           {
-            "p": "Transcendence est un jeu de mots en ligne réalisé par cinq étudiants de 42 Paris dans le cadre d'un projet d'école. Il est gratuit et sans but commercial. L'équipe est responsable des données personnelles traitées sur ce site (le « responsable de traitement ») :"
+            "p": "SynClues est un jeu de mots en ligne réalisé par cinq étudiants de 42 Paris dans le cadre d'un projet d'école. Il est gratuit et sans but commercial. L'équipe est responsable des données personnelles traitées sur ce site (le « responsable de traitement ») :"
           },
           {
             "ul": [
@@ -581,7 +581,7 @@
         "title": "6. Où vos données sont stockées",
         "blocks": [
           {
-            "p": "L'ensemble du service (site, base de données, fichiers d'avatar, journaux) tourne dans des conteneurs sur une seule machine, un ordinateur de l'école 42 Paris, en France. Vos données ne sont stockées que sur cette machine : aucun hébergeur cloud n'intervient et rien n'est transféré hors de l'Union européenne."
+            "p": "L'ensemble du service (site, base de données, fichiers d'avatar, journaux) tourne dans des conteneurs sur un seul serveur privé virtuel (VPS) loué à OVHcloud, dans un centre de données situé à Singapour. Vos données ne sont stockées que sur ce serveur (voir la section sur les transferts hors de l'Union européenne)."
           },
           {
             "p": "Le site est aussi accessible par une adresse onion du réseau Tor. Dans ce cas, votre connexion passe par le réseau Tor et notre serveur ne voit jamais votre adresse IP."
@@ -672,13 +672,13 @@
   "gdprPage": {
     "label": "Légal & Conformité",
     "title": "Politique de conformité RGPD",
-    "intro": "Comment Transcendence applique le Règlement général sur la protection des données (RGPD), principe par principe.",
+    "intro": "Comment SynClues applique le Règlement général sur la protection des données (RGPD), principe par principe.",
     "sections": [
       {
         "title": "1. Introduction",
         "blocks": [
           {
-            "p": "{company} est l'équipe de cinq étudiants de 42 Paris qui a conçu Transcendence et le fait fonctionner. Cette page explique comment le projet respecte le Règlement général sur la protection des données (UE) 2016/679 (RGPD) et la loi Informatique et Libertés. Elle complète notre {privacyPolicy}, qui liste les données que nous détenons, pourquoi et pendant combien de temps."
+            "p": "{company} est l'équipe de cinq étudiants de 42 Paris qui a conçu SynClues et le fait fonctionner. Cette page explique comment le projet respecte le Règlement général sur la protection des données (UE) 2016/679 (RGPD) et la loi Informatique et Libertés. Elle complète notre {privacyPolicy}, qui liste les données que nous détenons, pourquoi et pendant combien de temps."
           }
         ]
       },
@@ -686,10 +686,10 @@
         "title": "2. Champ d'application de cette politique",
         "blocks": [
           {
-            "p": "Cette politique s'applique à toutes les données personnelles traitées par le site et le jeu Transcendence : comptes et profils, sessions d'invités, parties, chat et journaux techniques."
+            "p": "Cette politique s'applique à toutes les données personnelles traitées par le site et le jeu SynClues : comptes et profils, sessions d'invités, parties, chat et journaux techniques."
           },
           {
-            "p": "Transcendence est un projet d'école sans but commercial. Il n'a ni salariés, ni clients, ni sous-traitants : le serveur et les données sont gérés uniquement par les cinq membres de l'équipe."
+            "p": "SynClues est un projet d'école sans but commercial. Il n'a ni salariés, ni clients, ni sous-traitants : le serveur et les données sont gérés uniquement par les cinq membres de l'équipe."
           }
         ]
       },
@@ -767,7 +767,7 @@
               "Cloisonnement : chaque composant tourne dans son propre conteneur. Seul le serveur web est exposé ; la base de données, le système de journaux et les outils d'administration ne sont pas joignables depuis l'extérieur du serveur et exigent un mot de passe.",
               "Protection du navigateur : une politique de sécurité du contenu (CSP) stricte avec un nonce renouvelé à chaque page, aucun script tiers, et l'interdiction d'afficher le site dans un cadre.",
               "Identifiants pseudonymes : dans un salon, les joueurs sont désignés par un identifiant opaque ; leur adresse e-mail n'est jamais envoyée aux autres personnes.",
-              "Supervision : les journaux et les métriques sont surveillés (ELK, Prometheus, Grafana) et une alerte est émise lorsqu'un service tombe."
+              "Supervision : l'état des services est vérifié en continu (contrôles de santé des conteneurs) et un service qui tombe est relancé automatiquement."
             ]
           }
         ]
@@ -795,10 +795,10 @@
         "title": "8. Sous-traitants et tiers",
         "blocks": [
           {
-            "p": "Nous n'avons confié vos données à aucun sous-traitant au sens de l'article 28 du RGPD. Il n'y a ni hébergeur cloud, ni service de mesure d'audience, ni outil de support client, ni prestataire de paiement : le service est gratuit et n'encaisse aucun paiement."
+            "p": "Notre seul sous-traitant au sens de l'article 28 du RGPD est l'hébergeur OVHcloud (OVH SAS, 2 rue Kellermann, 59100 Roubaix, France), qui fournit le serveur sur lequel tourne le site. Il n'a pas accès au contenu de vos données dans le cadre normal du service. Il n'y a ni service de mesure d'audience, ni outil de support client, ni prestataire de paiement : le service est gratuit et n'encaisse aucun paiement."
           },
           {
-            "p": "Tous les composants (serveur web, base de données, serveur temps réel, IA, outils de journalisation et de supervision) tournent dans des conteneurs sur un seul ordinateur de l'école 42 Paris, que l'équipe exploite elle-même. Les polices, les images et les scripts sont servis par notre serveur : votre navigateur ne contacte aucun tiers lorsque vous utilisez le site."
+            "p": "Tous les composants (serveur web, base de données, serveur temps réel, IA) tournent dans des conteneurs sur un seul serveur loué à OVHcloud, que l'équipe administre elle-même. Les polices, les images et les scripts sont servis par notre serveur : votre navigateur ne contacte aucun tiers lorsque vous utilisez le site."
           }
         ]
       },
@@ -806,7 +806,7 @@
         "title": "9. Transferts internationaux de données",
         "blocks": [
           {
-            "p": "Il n'y en a aucun. Vos données sont stockées sur un ordinateur de l'école 42 Paris, en France, et ne sont pas transférées hors de l'Union européenne."
+            "p": "Le serveur qui stocke vos données est situé à Singapour, hors de l'Union européenne. Singapour ne bénéficiant pas d'une décision d'adéquation de la Commission européenne, ce transfert est encadré par le contrat de sous-traitance d'OVHcloud, qui intègre les clauses contractuelles types adoptées par la Commission (article 46 du RGPD). Vos données ne sont transférées vers aucun autre pays."
           },
           {
             "p": "Si vous utilisez l'adresse Tor, le réseau Tor relaie votre connexion chiffrée jusqu'à notre serveur ; les données, elles, restent stockées uniquement sur cette machine."
