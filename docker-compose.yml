@@ -35,7 +35,7 @@ services:
       DATABASE_URL: "postgresql://${POSTGRES_USER:-transcendence}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-transcendence}"
     command: ["pnpm", "prisma", "db", "migrate"]
     volumes:
-      - ./docker/next:/app
+      - ./docker/next:/app:z
       - prisma_migrate_node_modules:/app/node_modules
     depends_on:
       postgres:
@@ -53,18 +53,21 @@ services:
       NGINX_ENTRYPOINT_LOCAL_RESOLVERS: "1"
       SERVER_IP: "${SERVER_IP:-127.0.0.1}"
       SERVER_HOST: "${SERVER_HOST:-localhost}"
+      DOMAIN: "${DOMAIN:-synclues.com}"
     ports:
       - "${NGINX_PORT:-8080}:80"
       - "${NGINX_SSL_PORT:-8443}:443"
       - "127.0.0.1:${NGINX_ADMIN_PORT:-8444}:8444"
     volumes:
-      - ./docker/nginx/templates:/etc/nginx/templates:ro
+      - ./docker/nginx/templates:/etc/nginx/templates:ro,z
       - nginx_logs:/var/log/nginx
+      - letsencrypt:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot:ro
+    # grafana / kibana / mailpit ne sont pas des dependances : nginx les
+    # resout a la demande, ce qui permet make deploy-light sans eux
     depends_on:
       - next
       - realtime
-      - grafana
-      - kibana
     networks:
       - transcendence
       - onion
@@ -85,6 +88,26 @@ services:
     # Reseau reserve : tor ne voit que nginx, pas la base ni les autres services
     networks:
       - onion
+    restart: unless-stopped
+
+  # Certificat Let's Encrypt de ${DOMAIN} (make deploy-light uniquement).
+  # Obtention initiale : make cert. Ici, tentative de renouvellement toutes
+  # les 12 h (certbot ne fait rien tant que l'echeance est a plus de 30 jours) ;
+  # nginx relit le certificat toutes les 12 h (docker/nginx/15-certs.sh).
+  certbot:
+    profiles:
+      - deploy
+    image: docker.io/certbot/certbot:v5.10.0
+    container_name: certbot
+    entrypoint:
+      - /bin/sh
+      - -c
+      - "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    networks:
+      - acme
     restart: unless-stopped
 
   # ------------------------------------------------------------------
@@ -147,7 +170,7 @@ services:
     ports:
       - "${NEXT_DEV_PORT:-3000}:3000"
     volumes:
-      - ./docker/next:/app
+      - ./docker/next:/app:z
       - next_dev_node_modules:/app/node_modules
       - next_dev_build:/app/.next
     networks:
@@ -227,7 +250,7 @@ services:
       KIBANA_USER_PASSWORD: "${KIBANA_USER_PASSWORD}"
       ES_MONITORING_PASSWORD: "${ES_MONITORING_PASSWORD}"
     volumes:
-      - ./docker/elk/setup:/setup:ro
+      - ./docker/elk/setup:/setup:ro,z
     entrypoint: ["bash", "/setup/setup.sh"]
     depends_on:
       - elasticsearch
@@ -243,7 +266,7 @@ services:
       LS_JAVA_OPTS: "-Xms256m -Xmx256m"
       XPACK_MONITORING_ENABLED: "false"
     volumes:
-      - ./docker/elk/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./docker/elk/logstash/pipeline:/usr/share/logstash/pipeline:ro,z
       - nginx_logs:/var/log/nginx:ro
       - logstash_data:/usr/share/logstash/data
     depends_on:
@@ -284,8 +307,8 @@ services:
       - "--storage.tsdb.retention.time=15d"
       - "--web.enable-lifecycle"
     volumes:
-      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./docker/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro,z
+      - ./docker/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro,z
       - prometheus_data:/prometheus
     networks:
       - transcendence
@@ -302,13 +325,13 @@ services:
       GF_SERVER_SERVE_FROM_SUB_PATH: "true"
       GF_SMTP_ENABLED: "true"
       GF_SMTP_HOST: "mailpit:1025"
-      GF_SMTP_FROM_ADDRESS: "grafana@transcendence.local"
-      GF_SMTP_FROM_NAME: "Grafana Transcendence"
+      GF_SMTP_FROM_ADDRESS: "grafana@synclues.local"
+      GF_SMTP_FROM_NAME: "Grafana SynClues"
       GF_SMTP_STARTTLS_POLICY: "NoStartTLS"
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro,z
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro,z
     depends_on:
       - prometheus
     networks:
@@ -426,6 +449,9 @@ networks:
     driver: bridge
     driver_opts:
       isolate: "strict"
+  # certbot seul : acces sortant vers Let's Encrypt, aucun autre conteneur
+  acme:
+    driver: bridge
 
 volumes:
   avatars_data:
@@ -440,3 +466,5 @@ volumes:
   logstash_data:
   nginx_logs:
   tor_data:
+  letsencrypt:
+  certbot_www:
