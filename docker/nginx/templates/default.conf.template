@@ -10,6 +10,8 @@ map $host $redirect_allowed {
     ~^(localhost|127\.0\.0\.1)$ 1;
     ${SERVER_IP}   1;
     ${SERVER_HOST} 1;
+    ${DOMAIN}      1;
+    www.${DOMAIN}  1;
 }
 
 # Logs d'erreur
@@ -31,8 +33,10 @@ log_format json_logs escape=json '{'
 
 server_tokens off;
 
-ssl_certificate     /etc/nginx/certs/cert.pem;
-ssl_certificate_key /etc/nginx/certs/key.pem;
+# Liens poses au demarrage par /docker-entrypoint.d/15-certs.sh :
+# Let's Encrypt si un certificat existe pour ${DOMAIN}, sinon auto-signe
+ssl_certificate     /etc/nginx/certs/active/cert.pem;
+ssl_certificate_key /etc/nginx/certs/active/key.pem;
 
 ssl_protocols       TLSv1.2 TLSv1.3;
 ssl_ciphers         ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
@@ -48,12 +52,26 @@ server {
 
     access_log /var/log/nginx/access.json.log json_logs;
 
-    # Host inconnu on ne redirige pas
-    if ($redirect_allowed = 0) {
-        return 421;
+    # Defi HTTP-01 de Let's Encrypt (fichiers ecrits par le conteneur certbot)
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type text/plain;
     }
 
-    return 301 https://$host:${NGINX_SSL_PORT}$request_uri;
+    location / {
+        # Host inconnu on ne redirige pas
+        if ($redirect_allowed = 0) {
+            return 421;
+        }
+
+        # Pas de ":443" dans l'URL quand nginx est publie sur le port standard
+        set $https_port ":${NGINX_SSL_PORT}";
+        if ($https_port = ":443") {
+            set $https_port "";
+        }
+
+        return 301 https://$host$https_port$request_uri;
+    }
 }
 
 server {
@@ -67,6 +85,11 @@ server {
     set $realtime_upstream http://realtime:3001;
 
     proxy_hide_header X-Powered-By;
+
+    # www.${DOMAIN} -> ${DOMAIN}
+    if ($host = "www.${DOMAIN}") {
+        return 301 https://${DOMAIN}$request_uri;
+    }
 
     location / {
         proxy_pass $next_upstream;
@@ -117,6 +140,10 @@ server {
 
     access_log /var/log/nginx/access.json.log json_logs;
 
+    # Upstreams en variables : nginx demarre meme si grafana / kibana / mailpit
+    # ne tournent pas (make deploy-light), la requete repond alors 502.
+    set $grafana_upstream  http://grafana:3000;
+    set $kibana_upstream   http://kibana:5601;
     set $mailpit_upstream  http://mailpit:8025;
 
     location = /grafana/metrics {
@@ -125,7 +152,7 @@ server {
 
     # Grafana, servi en sous-chemin
     location /grafana/ {
-        proxy_pass http://grafana:3000;
+        proxy_pass $grafana_upstream;
 
         proxy_set_header Host              $host;
         proxy_set_header X-Real-IP         $remote_addr;
@@ -139,7 +166,7 @@ server {
 
     # Kibana, servi en sous-chemin derriere le proxy SSL
     location /kibana/ {
-        proxy_pass http://kibana:5601;
+        proxy_pass $kibana_upstream;
 
         proxy_http_version 1.1;
 
