@@ -4,7 +4,7 @@ import Header from '@/components/commons/Header';
 import PrivacyPolicy from '@/components/commons/PrivacyPolicy';
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Transcendence",
+  title: "Privacy Policy - SynClues",
 };
 
 export default function PolicyPage() {

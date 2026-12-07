@@ -4,7 +4,7 @@ import Header from '@/components/commons/Header';
 import TermsOfService from '@/components/commons/TermsOfService';
 
 export const metadata: Metadata = {
-  title: "Terms of Service - Transcendence",
+  title: "Terms of Service - SynClues",
 };
 
 export default function TermsPage() {

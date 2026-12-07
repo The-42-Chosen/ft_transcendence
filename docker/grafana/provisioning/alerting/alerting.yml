@@ -7,7 +7,7 @@ contactPoints:
       - uid: mailpit-email
         type: email
         settings:
-          addresses: alerts@transcendence.local
+          addresses: alerts@synclues.local
           singleEmail: true
         disableResolveMessage: false
 

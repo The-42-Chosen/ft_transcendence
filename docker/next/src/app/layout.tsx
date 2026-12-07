@@ -12,8 +12,17 @@ const audiowide = Audiowide({ weight: "400", subsets: ["latin"], variable: "--fo
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", preload: false });
 
 export const metadata: Metadata = {
-  title: "Transcendence",
-  description: "ATAB Codename",
+  metadataBase: new URL("https://synclues.com"),
+  title: "SynClues",
+  description: "SynClues : le jeu d'espions multijoueur en ligne. Serez-vous assez synchro pour trouver les bons indices ?",
+  applicationName: "SynClues",
+  openGraph: {
+    title: "SynClues",
+    description: "Le jeu d'espions multijoueur en ligne : deux équipes, vingt-cinq mots de code, un assassin.",
+    url: "https://synclues.com",
+    siteName: "SynClues",
+    type: "website",
+  },
 };
 
 const VALID_LANGUAGES: Language[] = ["fr", "en", "es"];

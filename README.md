@@ -94,6 +94,29 @@ With the default ports:
 * The TLS certificate is self-signed (it is generated when the nginx image is built), so the browser shows a warning on the first visit.
 * PostgreSQL, Elasticsearch and Prometheus are not published on the host. They are only reachable from the containers of the project.
 
+### Production deployment (synclues.com)
+
+The public instance, **SynClues**, runs on a 4 GB OVH VPS. Since the full stack does not fit in that memory, `make deploy-light` starts only what the website needs: PostgreSQL, Next.js, the real-time server, the AI, nginx, Tor and certbot. ELK, Kibana, Prometheus, Grafana, Mailpit and the exporters are not built, pulled or started; if a full `make up` ran before, their containers are removed.
+
+1. In the DNS zone of `synclues.com`, point the `A` record of `synclues.com` (and of `www.synclues.com` if you want it) to the IP address of the VPS. Remove any `AAAA` record that does not point to the VPS, because Let's Encrypt checks IPv6 first.
+2. On the VPS, as a regular user with `sudo`:
+
+```sh
+git clone git@github.com:The-42-Chosen/ft_transcendence.git synclues
+cd synclues
+cp .env.example .env
+vim .env              # strong passwords; optionally DOMAIN and LETSENCRYPT_EMAIL
+make deploy-setup     # once: podman, ports 80/443 for rootless podman, start on boot, firewall, swap
+make deploy-light
+```
+
+`make deploy-light` serves the website on ports 80 and 443, asks Let's Encrypt for a certificate on the first run (until then nginx uses its self-signed certificate) and prints the `.onion` address. The `certbot` container renews the certificate automatically and nginx reloads it every 12 hours. To update the website, run `git pull` then `make deploy-light` again. `make cert` asks for the certificate again by hand (`CERT_STAGING=1` uses the Let's Encrypt test server).
+
+| Variable | Default value | Description |
+| :--- | :--- | :--- |
+| `DOMAIN` | `synclues.com` | Domain served by nginx and certified by Let's Encrypt. |
+| `LETSENCRYPT_EMAIL` | *(empty)* | Address that Let's Encrypt warns before the certificate expires. |
+
 ### Storage location
 
 We are not root on the 42 school computers, and by default Podman stores everything in `~/.local/share/containers/storage`. Since the 42 home directory has a size quota, the Makefile uses `/goinfre` instead whenever it is available, and falls back to the default path otherwise.

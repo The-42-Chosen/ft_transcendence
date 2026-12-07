@@ -64,7 +64,8 @@ function LogoTitle({ text }: { text: string }) {
 	return (
 		<span aria-hidden className="bg-linear-to-b from-white via-[#dfe6f3] to-[#8a97b3] bg-clip-text text-transparent">
 			{text.split("").map((letter, index) => {
-				if (letter.toUpperCase() !== "A") {
+				// Lights under the capitals of the name: SynClues -> S and C
+				if (letter === letter.toLowerCase()) {
 					return letter;
 				}
 				const blue = lights++ % 2 === 0;
@@ -73,7 +74,7 @@ function LogoTitle({ text }: { text: string }) {
 						{letter}
 						<span
 							className={cn(
-								"absolute bottom-[0.3em] left-1/2 size-[0.09em] -translate-x-1/2 rounded-full",
+								"absolute -bottom-[0.14em] left-1/2 size-[0.09em] -translate-x-1/2 rounded-full",
 								blue
 									? "bg-(--color-brand-blue) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-blue))]"
 									: "bg-(--color-brand-red) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-red))]",

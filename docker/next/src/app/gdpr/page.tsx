@@ -4,7 +4,7 @@ import GDPRPolicy from '@/components/commons/GDPR';
 import Header from '@/components/commons/Header';
 
 export const metadata: Metadata = {
-  title: "GDPR Compliance Policy - Transcendence",
+  title: "GDPR Compliance Policy - SynClues",
 };
 
 export default function GDPRPage() {
