@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { MemberAvatar } from "@/components/commons/TeamPanelSide";
 import { cn } from "@/lib/cn";
 import CardLabel, { cardShapeClass } from "@/components/reusables/CardLabel";
 import { useClue } from "@/components/reusables/ClueContext";
 import { cardColorClasses } from "@/lib/lobby";
+import ShotgunReveal, { cardShakeAnimation, useShotgunBlast } from "@/components/reusables/ShotgunReveal";
 
 type WordProps = {
   text: string;
@@ -14,26 +15,29 @@ type WordProps = {
 };
 
 export default function Word({ text, readOnly = false, index }: WordProps) {
-  const { seat, turn, clue, cards, guess, picks, pick, playerId, lobby } = useClue();
+  const { seat, turn, clue, cards, found, guess, picks, pick, playerId, lobby } = useClue();
+  const cardRef = useRef<HTMLElement>(null);
+  const [blasting, blastDone] = useShotgunBlast(found[index] ?? false);
   const pickers = (picks[index] ?? [])
     .map((id) => lobby.players.find((player) => player.id === id))
     .filter((player): player is NonNullable<typeof player> => player !== undefined);
   const selected = playerId !== null && pickers.some((player) => player.id === playerId);
 
   const shownColor = cards[index] ?? null;
-  const [revealedOnLoad] = useState(shownColor !== null);
   const isMyTurn = seat === `${turn}-operative`;
   const waitingForClue = !clue && !lobby.aiTeams.includes(turn);
   const locked = readOnly || shownColor !== null || !isMyTurn || waitingForClue;
 
   return (
     <article
+      ref={cardRef}
+      style={blasting ? { animation: cardShakeAnimation } : undefined}
       onClick={locked ? undefined : () => pick(index, !selected)}
       className={cn(
         cardShapeClass, "relative flex items-center justify-center overflow-hidden transition",
         locked ? "cursor-default select-none" : "word cursor-pointer",
         shownColor ? cardColorClasses[shownColor] : cn("word-card word-hidden", selected && "outline-2 -outline-offset-2 outline-amber-400 sm:outline-4 sm:-outline-offset-4"),
-        shownColor && !revealedOnLoad && "animate-flip-horizontal motion-reduce:animate-none"
+        blasting && "spas-card-shake"
       )}
     >
       {selected && !locked && (
@@ -58,6 +62,9 @@ export default function Word({ text, readOnly = false, index }: WordProps) {
         </span>
       )}
       <CardLabel text={text}/>
+      {blasting && (
+        <ShotgunReveal anchorRef={cardRef} text={text} coverClassName="word-card word-hidden" onDone={blastDone} />
+      )}
     </article>
   );
 }
