@@ -9,7 +9,7 @@
     "toggleMenu": "Abrir o cerrar el menú de navegación"
   },
   "home": {
-    "title": "Los Tíos Forkers: Happy End",
+    "title": "Los Tíos Forkers: SynClues",
     "imageAlt": "Los queridos tutores Atab"
   },
   "cover": {
@@ -440,7 +440,7 @@
         "title": "El proyecto",
         "blocks": [
           {
-            "p": "SynClues, también conocido como **Happy End**, es una adaptación en línea del juego de mesa Codenames. Dos equipos, el rojo y el azul, se enfrentan: cada espía maestro da pistas de una sola palabra para ayudar a los agentes de su equipo a encontrar sus palabras en el tablero, evitando al asesino."
+            "p": "SynClues es un juego en línea de palabras y deducción por equipos. Dos equipos, el rojo y el azul, se enfrentan: cada espía maestro da pistas de una sola palabra para ayudar a los agentes de su equipo a encontrar sus palabras en el tablero, evitando al asesino."
           },
           {
             "p": "Es nuestra versión de ft_transcendence, el último proyecto del tronco común de 42: una aplicación web completa, hecha en equipo, desde la base de datos hasta la interfaz."
@@ -486,11 +486,11 @@
           },
           {
             "ul": [
-              "**erpascua**: Product Owner.",
-              "**gpollast**: Technical Lead (back-end y gestión de usuarios).",
-              "**fmotte**: especialista en IA. La IA del juego lleva el nombre de este login.",
-              "**sbrochar**: especialista en Tor (y también traducciones y front-end).",
-              "**bsuger**: Project Manager y DevOps (contenedores, registros y supervisión)."
+              "{erpascua}: Product Owner y Game Developer (motor del juego, interfaz React, tiempo real).",
+              "{gpollast}: Technical Lead (back-end y gestión de usuarios).",
+              "{fmotte}: especialista en IA. La IA del juego lleva el nombre de este login.",
+              "{sbrochar}: especialista en Tor (y también traducciones y front-end).",
+              "{bsuger}: Project Manager y DevOps (contenedores, registros y supervisión)."
             ]
           },
           {

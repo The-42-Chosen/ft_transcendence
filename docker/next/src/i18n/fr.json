@@ -9,7 +9,7 @@
     "toggleMenu": "Ouvrir ou fermer le menu de navigation"
   },
   "home": {
-    "title": "Les Tontons Forkers : Happy End",
+    "title": "Les Tontons Forkers : SynClues",
     "imageAlt": "Les chers tuteurs Atab"
   },
   "cover": {
@@ -440,7 +440,7 @@
         "title": "Le projet",
         "blocks": [
           {
-            "p": "SynClues, alias **Happy End**, est une adaptation en ligne du jeu de société Codenames. Deux équipes, la rouge et la bleue, s'affrontent : chaque maître-espion donne des indices d'un seul mot pour aider les agents de son équipe à retrouver leurs mots sur le plateau, en évitant l'assassin."
+            "p": "SynClues est un jeu de mots et de déduction en ligne, en équipes. Deux équipes, la rouge et la bleue, s'affrontent : chaque maître-espion donne des indices d'un seul mot pour aider les agents de son équipe à retrouver leurs mots sur le plateau, en évitant l'assassin."
           },
           {
             "p": "C'est notre version de ft_transcendence, le dernier projet du tronc commun de 42 : une application web complète, réalisée en équipe, de la base de données à l'interface."
@@ -486,11 +486,11 @@
           },
           {
             "ul": [
-              "**erpascua** : Product Owner.",
-              "**gpollast** : Technical Lead (back-end et gestion des utilisateurs).",
-              "**fmotte** : spécialiste IA. L'IA du jeu porte le nom de ce login.",
-              "**sbrochar** : spécialiste Tor (et aussi traductions et front-end).",
-              "**bsuger** : Project Manager et DevOps (conteneurs, journaux et supervision)."
+              "{erpascua} : Product Owner et Game Developer (moteur de jeu, interface React, temps réel).",
+              "{gpollast} : Technical Lead (back-end et gestion des utilisateurs).",
+              "{fmotte} : spécialiste IA. L'IA du jeu porte le nom de ce login.",
+              "{sbrochar} : spécialiste Tor (et aussi traductions et front-end).",
+              "{bsuger} : Project Manager et DevOps (conteneurs, journaux et supervision)."
             ]
           },
           {

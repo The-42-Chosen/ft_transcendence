@@ -9,7 +9,7 @@
     "toggleMenu": "Toggle navigation menu"
   },
   "home": {
-    "title": "The Forker Uncles: Happy End",
+    "title": "The Forker Uncles: SynClues",
     "imageAlt": "The dear Atab Tutors"
   },
   "cover": {
@@ -440,7 +440,7 @@
         "title": "The project",
         "blocks": [
           {
-            "p": "SynClues, also known as **Happy End**, is an online adaptation of the board game Codenames. Two teams, red and blue, face each other: each spymaster gives one-word clues to help the operatives of the team find their words on the board, while avoiding the assassin."
+            "p": "SynClues is an online team game of words and deduction. Two teams, red and blue, face each other: each spymaster gives one-word clues to help the operatives of the team find their words on the board, while avoiding the assassin."
           },
           {
             "p": "It is our version of ft_transcendence, the final project of the 42 common core: a complete web application, built as a team, from the database to the interface."
@@ -486,11 +486,11 @@
           },
           {
             "ul": [
-              "**erpascua**: Product Owner.",
-              "**gpollast**: Technical Lead (back end and user management).",
-              "**fmotte**: AI specialist. The AI of the game is named after this login.",
-              "**sbrochar**: Tor specialist (also translations and front end).",
-              "**bsuger**: Project Manager and DevOps (containers, logs and monitoring)."
+              "{erpascua}: Product Owner and Game Developer (game engine, React interface, real-time).",
+              "{gpollast}: Technical Lead (back end and user management).",
+              "{fmotte}: AI specialist. The AI of the game is named after this login.",
+              "{sbrochar}: Tor specialist (also translations and front end).",
+              "{bsuger}: Project Manager and DevOps (containers, logs and monitoring)."
             ]
           },
           {
