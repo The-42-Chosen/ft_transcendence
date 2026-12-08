@@ -471,6 +471,14 @@
         ]
       },
       {
+        "title": "Código fuente",
+        "blocks": [
+          {
+            "p": "El código de SynClues es público en GitHub: {repository}. Allí puedes seguir el proyecto, informar de un error o proponer una mejora."
+          }
+        ]
+      },
+      {
         "title": "El equipo",
         "blocks": [
           {

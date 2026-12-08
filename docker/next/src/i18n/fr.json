@@ -471,6 +471,14 @@
         ]
       },
       {
+        "title": "Code source",
+        "blocks": [
+          {
+            "p": "Le code de SynClues est libre de consultation sur GitHub : {repository}. Vous pouvez y suivre l'évolution du projet, signaler un bug ou proposer une amélioration."
+          }
+        ]
+      },
+      {
         "title": "L'équipe",
         "blocks": [
           {
