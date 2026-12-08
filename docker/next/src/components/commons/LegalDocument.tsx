@@ -32,6 +32,15 @@ export const LEGAL_CONTACT = {
   repository: "https://github.com/The-42-Chosen/ft_transcendence",
 };
 
+// 42 login -> GitHub account, shown as {erpascua}... in the About page team list.
+export const TEAM_GITHUB: Record<string, string> = {
+  erpascua: "RicoWD",
+  gpollast: "Guillaume-Polllastri",
+  fmotte: "minicube707",
+  sbrochar: "Everchild",
+  bsuger: "BenjaminSuger",
+};
+
 export function ContactEmail() {
   return <a href={`mailto:${LEGAL_CONTACT.email}`}>{LEGAL_CONTACT.email}</a>;
 }
@@ -51,6 +60,14 @@ export function useLegalValues(): Record<string, ReactNode> {
     termsOfService: <Link href="/terms">{t.terms.title}</Link>,
     privacyPolicy: <Link href="/policy">{t.terms.privacyPolicy}</Link>,
     gdprPolicy: <Link href="/gdpr">{t.terms.gdprPolicy}</Link>,
+    ...Object.fromEntries(
+      Object.entries(TEAM_GITHUB).map(([login, github]) => [
+        login,
+        <a href={`https://github.com/${github}`} target="_blank" rel="noopener noreferrer">
+          <strong>{login}</strong>
+        </a>,
+      ]),
+    ),
   };
 }
 
