@@ -28,7 +28,8 @@ type Parameters = {
 export const LEGAL_CONTACT = {
   company: "The 42 Chosen",
   address: "96 boulevard Bessières, 75017 Paris, France",
-  email: "the42chosen@complain.fr",
+  email: "contact@synclues.com",
+  repository: "https://github.com/The-42-Chosen/ft_transcendence",
 };
 
 export function ContactEmail() {
@@ -42,6 +43,11 @@ export function useLegalValues(): Record<string, ReactNode> {
     company: LEGAL_CONTACT.company,
     address: LEGAL_CONTACT.address,
     email: <ContactEmail/>,
+    repository: (
+      <a href={LEGAL_CONTACT.repository} target="_blank" rel="noopener noreferrer">
+        {LEGAL_CONTACT.repository.replace(/^https:\/\//, "")}
+      </a>
+    ),
     termsOfService: <Link href="/terms">{t.terms.title}</Link>,
     privacyPolicy: <Link href="/policy">{t.terms.privacyPolicy}</Link>,
     gdprPolicy: <Link href="/gdpr">{t.terms.gdprPolicy}</Link>,

@@ -74,7 +74,7 @@ function LogoTitle({ text }: { text: string }) {
 						{letter}
 						<span
 							className={cn(
-								"absolute -bottom-[0.14em] left-1/2 size-[0.09em] -translate-x-1/2 rounded-full",
+								"absolute bottom-[0.17em] left-1/2 size-[0.09em] -translate-x-1/2 rounded-full",
 								blue
 									? "bg-(--color-brand-blue) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-blue))]"
 									: "bg-(--color-brand-red) shadow-[0_0_0.25em_0.05em_rgb(var(--rgb-brand-red))]",
@@ -113,22 +113,15 @@ export default function Cover() {
 					<LogoTitle text={c.title} />
 				</h1>
 
-				{/* Red / gold / blue rule, as under the logo */}
+				{/* Blue / gold / red rule, as under the logo: blue on the S side, red on the C side */}
 				<div className="mt-6 flex w-full max-w-md items-center gap-3 motion-safe:animate-rise" style={{ animationDelay: "240ms" }}>
-					<span className="h-px flex-1 bg-linear-to-r from-transparent to-(--color-brand-red)" />
+					<span className="h-px flex-1 bg-linear-to-r from-transparent to-(--color-brand-blue)" />
 					<span className="size-1.5 rotate-45 bg-(--color-accent-gold) shadow-[0_0_12px_rgb(var(--rgb-accent-gold))]" />
-					<span className="h-px flex-1 bg-linear-to-l from-transparent to-(--color-brand-blue)" />
+					<span className="h-px flex-1 bg-linear-to-l from-transparent to-(--color-brand-red)" />
 				</div>
 
 				<p
-					className="mt-5 font-display text-[clamp(1.25rem,4vw,2rem)] uppercase tracking-[0.5em] pl-[0.5em] text-(--color-accent-gold) motion-safe:animate-rise"
-					style={{ animationDelay: "300ms" }}
-				>
-					Happy End
-				</p>
-
-				<p
-					className="mt-3 max-w-xl text-balance font-agent text-sm leading-relaxed text-(--color-text-secondary) motion-safe:animate-rise sm:text-base"
+					className="mt-6 max-w-xl text-balance font-agent text-sm leading-relaxed text-(--color-text-secondary) motion-safe:animate-rise sm:text-base"
 					style={{ animationDelay: "360ms" }}
 				>
 					{c.pitch}
