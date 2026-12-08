@@ -1,12 +1,12 @@
 *This project has been created as part of the 42 curriculum by gpollast, erpascua, fmotte, sbrochar, bsuger*
 
-# ft_transcendence
+# SynClues (ft_transcendence)
 
 
 ## Description
 
 <p align="center">
-  <img src="./docker/next/public/assets/images/logo.png" alt="Happy End logo" width="300">
+  <img src="./docker/next/public/assets/images/logo.png" alt="SynClues logo" width="300">
 </p>
 
 ft_transcendence is the final group project of the 42 school Common Core.
@@ -14,11 +14,11 @@ ft_transcendence is the final group project of the 42 school Common Core.
 The goal of the project is to build a complete web application, from front end to back end.
 Its educational purpose is to push students to work with technologies they have not encountered in the previous projects of the curriculum.
 
-Our project, **Happy End**, is an online adaptation of the tabletop game [Codenames](https://www.codenamesgame.com/).
+Our project, **SynClues**, is an online team game of words and deduction. It is live at [synclues.com](https://synclues.com).
 
 Play with your friends the way you want: create an account, or jump straight into a quick game as a guest.
 
-A classic game of Codenames needs four players. One or two short? No problem: **Fmotte**, our AI agent, has your back.
+A game of SynClues needs four players. One or two short? No problem: **Fmotte**, our AI agent, has your back.
 Our state-of-the-art AI can take on the role of Spymaster, leaving you free to guess the words and, who knows, maybe even win a few games. Think you're good enough? Bring your friends and find out who the best spy really is.
 
 Blocked in your country? Restricted internet access? A spy getting bored in the middle of a mission? Don't worry: our platform is also reachable over the Tor network, so players from all over the world can play together. Come and play, and share your secrets with us.
@@ -139,23 +139,23 @@ export CONTAINERS_STORAGE_CONF="$PWD/.podman/storage.conf"
 
 The subject requires three roles to be assigned: Product Owner, Project Manager and Technical Lead. Every member is also a Developer by default, and members can take on custom roles in addition to the mandatory ones.
 
-* **Eric Pascual** (`erpascua`): Product Owner, Developer
+* **Eric Pascual** (`erpascua`, [RicoWD](https://github.com/RicoWD)): Product Owner, Game Developer
 
-  Drawing on his experience with web projects before 42, Eric managed the backlog and helped prioritize the work to be done. He prioritized the features, made the final call when the team had to choose between them, and validated the completed work against the requirements of the subject.
+  Drawing on his experience with web projects before 42, Eric managed the backlog and helped prioritize the work to be done. He prioritized the features, made the final call when the team had to choose between them, and validated the completed work against the requirements of the subject. As Game Developer, he built the game engine on the server, the React interface of the game and its real-time play with Socket.IO.
 
-* **Guillaume Pollastri** (`gpollast`): Technical Lead, Developer
+* **Guillaume Pollastri** (`gpollast`, [Guillaume-Polllastri](https://github.com/Guillaume-Polllastri)): Technical Lead, Developer
 
   Guillaume handled a large part of the back-end development, including its most sensitive part: user management. He also helped choose the technical stack of the application and the tools used by the team.
 
-* **Florent Motte** (`fmotte`): AI Specialist, Developer
+* **Florent Motte** (`fmotte`, [minicube707](https://github.com/minicube707)): AI Specialist, Developer
 
   Florent, a respected member of the 42 AI association, was our AI specialist. His intra login gave its name to our AI. He also set up the communication channel between his service and the back end.
 
-* **Salomé Brochard** (`sbrochar`): Tor Specialist, Developer
+* **Salomé Brochard** (`sbrochar`, [Rehxco](https://github.com/Rehxco)): Tor Specialist, Developer
 
   Salomé made the service available over Tor, added support for several languages, and built the front end of several parts of the project.
 
-* **Benjamin Suger** (`bsuger`): Project Manager, DevOps, Developer
+* **Benjamin Suger** (`bsuger`, [BenjaminSuger](https://github.com/BenjaminSuger)): Project Manager, DevOps, Developer
 
   Benjamin set up the environment with Podman, GitHub Actions as the CI pipeline, and the Makefile. He also managed the observability of the project with the ELK stack and Prometheus/Grafana.
 
@@ -360,7 +360,7 @@ Game rooms and games in progress are kept in the memory of the application, and 
 | :--- | :--- | :--- |
 | Game rooms | Create a room in English, French or Spanish and share its code so that other players can join. | erpascua |
 | Waiting room | Every player enters the room as a spectator, then picks a team and a role (Spymaster or agent). The host of the room can shuffle the teams, give the Spymaster role to the AI, and start the game once each team has a Spymaster and an agent. | erpascua |
-| Codenames gameplay | The Spymaster gives a one-word clue and a number, the agents guess words on the board, and the teams take turns until one of them wins. | erpascua |
+| Gameplay | The Spymaster gives a one-word clue and a number, the agents guess words on the board, and the teams take turns until one of them wins. | erpascua |
 | Real-time play | Every move is sent instantly to all the players of the room. | fmotte, erpascua |
 | AI Spymaster | An AI can replace the Spymaster of one or both teams and gives its clues in the language of the room. | fmotte |
 | Guest play | Join a quick game with just a name, without creating an account. | erpascua |
@@ -434,7 +434,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Major: Introduce an AI Opponent for games.**
 
-  Codenames needs four players, so an AI Spymaster lets smaller groups play. It is a Python service that scores candidate clues with pre-trained fastText word vectors and NumPy, in English, French and Spanish.
+  A game needs four players, so an AI Spymaster lets smaller groups play. It is a Python service that scores candidate clues with pre-trained fastText word vectors and NumPy, in English, French and Spanish.
 
   *Team member(s): fmotte*
 
@@ -446,13 +446,13 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Major: Implement a complete web-based game where users can play against each other.**
 
-  The game is the heart of the project: an online adaptation of Codenames, with its rules and win conditions. The rules run on the server (`src/lib/game.ts`) behind a REST API, and the hidden colors of the cards are only sent to the Spymasters, so an agent cannot cheat.
+  The game is the heart of the project: a team game of words and deduction, with its rules and win conditions. The rules run on the server (`src/lib/game.ts`) behind a REST API, and the hidden colors of the cards are only sent to the Spymasters, so an agent cannot cheat.
 
   *Team member(s): erpascua*
 
 * **Major: Remote players — Enable two players on separate computers to play the same game in real-time.**
 
-  Codenames is meant to be played with friends who are not in the same room, each on their own computer. Every client keeps a Socket.IO connection to the real-time service, which pushes the new state of the game to the room after each move.
+  SynClues is meant to be played with friends who are not in the same room, each on their own computer. Every client keeps a Socket.IO connection to the real-time service, which pushes the new state of the game to the room after each move.
 
   *Team member(s): erpascua*
 
@@ -465,7 +465,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Major: Multiplayer game (more than two players).**
 
-  Codenames is a team game: two teams, each with a Spymaster and one or more agents, so at least four players share the same match. All the clients of a room receive the same state from the real-time service, each with the view allowed by their role.
+  SynClues is a team game: two teams, each with a Spymaster and one or more agents, so at least four players share the same match. All the clients of a room receive the same state from the real-time service, each with the view allowed by their role.
 
   *Team member(s): erpascua*
 
@@ -483,7 +483,7 @@ Each Major module adds 2 points and each Minor module adds 1 point.
 
 * **Minor: Support for multiple languages (at least 3 languages).**
 
-  Codenames is a word game, so the language matters as much for the game as for the interface. The website is translated into English, French and Spanish with JSON files and a language selector, and the word lists and the AI exist in the three languages too.
+  SynClues is a word game, so the language matters as much for the game as for the interface. The website is translated into English, French and Spanish with JSON files and a language selector, and the word lists and the AI exist in the three languages too.
 
   *Team member(s): sbrochar*
 
