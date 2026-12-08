@@ -301,14 +301,20 @@ cert: storage
 	fi; \
 	doms="-d $(DOMAIN)"; \
 	getent hosts 'www.$(DOMAIN)' >/dev/null && doms="$$doms -d www.$(DOMAIN)"; \
-	if [ -n '$(LETSENCRYPT_EMAIL)' ]; then mail="--email $(LETSENCRYPT_EMAIL)"; \
+	if [ -n '$(LETSENCRYPT_EMAIL)' ]; then \
+		case '$(LETSENCRYPT_EMAIL)' in ?*@?*.?*) ;; *) \
+			printf '\033[1;101mErreur : LETSENCRYPT_EMAIL="%s" n est pas une adresse email complete (ex. contact@$(DOMAIN))\033[0m\n' '$(LETSENCRYPT_EMAIL)'; exit 1;; \
+		esac; \
+		mail="--email $(LETSENCRYPT_EMAIL)"; \
 	else mail="--register-unsafely-without-email"; fi; \
 	echo "certbot certonly $$doms"; \
 	podman exec certbot certbot certonly --webroot -w /var/www/certbot \
 		$$doms $$mail --agree-tos --non-interactive --keep-until-expiring \
 		--cert-name '$(DOMAIN)' $(if $(CERT_STAGING),--staging) || exit 1
-	@# 15-certs.sh rebranche nginx sur le nouveau certificat au demarrage
-	podman restart nginx >/dev/null
+	@# 15-certs.sh rebranche nginx sur le nouveau certificat au demarrage.
+	@# Pas de `podman restart` : il refuse car nginx depend (via next) de
+	@# prisma-migrate, arrete par conception ; `start` relance les dependances.
+	podman stop nginx >/dev/null && podman start nginx >/dev/null
 	@printf '\033[1;42mCertificat Let'\''s Encrypt installe pour %s\033[0m\n' '$(DOMAIN)'
 
 # Preparation unique du serveur (demande sudo)
