@@ -37,7 +37,7 @@ export const TEAM_GITHUB: Record<string, string> = {
   erpascua: "RicoWD",
   gpollast: "Guillaume-Polllastri",
   fmotte: "minicube707",
-  sbrochar: "Everchild",
+  sbrochar: "Rehxco",
   bsuger: "BenjaminSuger",
 };
 
